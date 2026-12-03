@@ -3,88 +3,292 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>【團體名稱】官方網站</title>
+  <title>【團體名稱】互動官方網站</title>
   <style>
-    :root { --primary: #2563eb; --bg: #f8fafc; --text: #1e293b; }
+    :root {
+      --bg: #050814;
+      --accent: #38bdf8;
+      --accent-2: #a855f7;
+      --text: #f1f5f9;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
-    header { background: #ffffff; padding: 16px 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; }
-    nav a { margin-left: 20px; text-decoration: none; color: var(--text); font-weight: 500; }
-    nav a:hover { color: var(--primary); }
-    .hero { background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: white; text-align: center; padding: 80px 20px; }
-    .hero h1 { font-size: 2.2rem; margin-bottom: 12px; }
-    .btn { display: inline-block; background: #ffffff; color: #1e3a8a; padding: 10px 24px; border-radius: 6px; text-decoration: none; font-weight: bold; margin-top: 20px; }
-    section { max-width: 900px; margin: 50px auto; padding: 0 20px; }
-    h2 { font-size: 1.6rem; margin-bottom: 20px; border-left: 4px solid var(--primary); padding-left: 12px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
-    .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
-    footer { text-align: center; padding: 30px; background: #e2e8f0; margin-top: 60px; font-size: 0.9rem; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* 動態粒子背景畫布 */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* 懸浮毛玻璃導覽列 */
+    header {
+      position: fixed;
+      top: 20px; left: 50%;
+      transform: translateX(-50%);
+      width: 90%; max-width: 900px;
+      padding: 14px 28px;
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      display: flex; justify-content: space-between; align-items: center;
+      z-index: 100;
+    }
+    .logo { font-weight: 800; letter-spacing: 2px; color: var(--accent); }
+    nav a {
+      color: #cbd5e1; text-decoration: none; margin-left: 20px;
+      font-size: 0.9rem; transition: color 0.3s;
+    }
+    nav a:hover { color: var(--accent); }
+
+    /* 主視覺區 */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      text-align: center; padding: 120px 20px 60px;
+    }
+    .badge {
+      padding: 6px 16px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--accent); font-size: 0.85rem; margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 4.5rem);
+      font-weight: 900;
+      background: linear-gradient(90deg, #fff, #38bdf8, #c084fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 16px;
+    }
+    .hero p { max-width: 600px; color: #94a3b8; font-size: 1.1rem; margin-bottom: 36px; }
+
+    /* 磁吸發光按鈕 */
+    .magnetic-btn {
+      position: relative;
+      display: inline-block;
+      padding: 16px 36px;
+      font-size: 1rem; font-weight: 700; color: #050814;
+      background: linear-gradient(135deg, #38bdf8, #818cf8);
+      border-radius: 12px; text-decoration: none;
+      box-shadow: 0 0 25px rgba(56, 189, 248, 0.5);
+      transition: transform 0.15s ease-out, box-shadow 0.3s;
+    }
+    .magnetic-btn:hover { box-shadow: 0 0 40px rgba(168, 85, 247, 0.8); }
+
+    /* 3D 聚光燈卡片區塊 */
+    section { max-width: 1000px; margin: 40px auto 100px; padding: 0 20px; }
+    .section-title { font-size: 1.8rem; margin-bottom: 32px; text-align: center; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      perspective: 1000px;
+    }
+    .tilt-card {
+      position: relative;
+      background: rgba(30, 41, 59, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 32px;
+      transform-style: preserve-3d;
+      transition: transform 0.1s ease-out;
+      overflow: hidden;
+    }
+    /* 滑鼠聚光燈光暈層 */
+    .tilt-card::before {
+      content: "";
+      position: absolute; inset: 0;
+      background: radial-gradient(
+        400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(56, 189, 248, 0.22),
+        transparent 60%
+      );
+      opacity: 0; transition: opacity 0.3s; pointer-events: none;
+    }
+    .tilt-card:hover::before { opacity: 1; }
+    .card-inner { transform: translateZ(30px); }
+    .card-tag { color: var(--accent); font-size: 0.8rem; font-weight: 700; letter-spacing: 1px; }
+    .tilt-card h3 { font-size: 1.4rem; margin: 10px 0; }
+    .tilt-card p { color: #94a3b8; font-size: 0.95rem; }
+
+    footer {
+      text-align: center; padding: 40px; color: #64748b;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
   </style>
 </head>
 <body>
 
+  <canvas id="bg-canvas"></canvas>
+
   <header>
-    <strong>團體名稱 Logo</strong>
+    <div class="logo scramble" data-text="NEXUS CREW">NEXUS CREW</div>
     <nav>
-      <a href="#about">關於我們</a>
+      <a href="#features">核心特色</a>
       <a href="#events">最新活動</a>
-      <a href="#members">核心成員</a>
       <a href="#join">加入我們</a>
     </nav>
   </header>
 
   <div class="hero">
-    <h1>歡迎來到【你的團體名稱】</h1>
-    <p>一句話寫出你們的核心精神、創立宗旨或主打特色</p>
-    <a href="#join" class="btn">立即報名 / 聯絡我們</a>
+    <div class="badge">✨ 2026 全新企劃啟動中</div>
+    <h1 class="scramble" data-text="打破常規的創作團體">打破常規的創作團體</h1>
+    <p>把滑鼠移到畫面與下方卡片上體驗互動特效！這裡是我們集結靈感、發布活動與招募新血的秘密基地。</p>
+    <a href="#join" class="magnetic-btn scramble" data-text="立即加入行動 →">立即加入行動 →</a>
   </div>
 
-  <section id="about">
-    <h2>關於我們</h2>
-    <div class="card">
-      <p>這裡填寫團體的成立背景、平常的聚會時間與地點，以及你們正在推動的目標。</p>
-    </div>
-  </section>
-
-  <section id="events">
-    <h2>最新公告與活動</h2>
+  <section id="features">
+    <h2 class="section-title">團體亮點與近期動態（滑鼠移過卡片試試）</h2>
     <div class="grid">
-      <div class="card">
-        <h3>📅 2026 冬季迎新茶會</h3>
-        <p>時間：12月20日 14:00<br>地點：活動中心 201 室</p>
+      <div class="tilt-card">
+        <div class="card-inner">
+          <span class="card-tag">01 / IDENTITY</span>
+          <h3>關於我們</h3>
+          <p>由一群熱愛實驗與設計的夥伴組成，每週固定舉辦線上腦力激盪與線下快閃聚會。</p>
+        </div>
       </div>
-      <div class="card">
-        <h3>📢 年度成果發表徵件</h3>
-        <p>歡迎所有成員投稿作品，截止日期至本月底。</p>
+      <div class="tilt-card">
+        <div class="card-inner">
+          <span class="card-tag">02 / NEXT EVENT</span>
+          <h3>冬季跨界工作坊</h3>
+          <p>12 月 20 日正式登場！現場開放實作體驗與作品交流，名額有限。</p>
+        </div>
+      </div>
+      <div class="tilt-card">
+        <div class="card-inner">
+          <span class="card-tag">03 / RECRUIT</span>
+          <h3>招募新成員</h3>
+          <p>無論你擅長企劃、程式、音樂或視覺設計，只要有熱情都歡迎加入我們的行列。</p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="members">
-    <h2>幹部與成員</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>團長 / 負責人</h3>
-        <p>負責統籌規劃與對外聯繫。</p>
-      </div>
-      <div class="card">
-        <h3>活動長</h3>
-        <p>負責規劃每月的例行聚會與大型活動。</p>
+  <section id="join" style="text-align:center;">
+    <div class="tilt-card" style="max-width:600px; margin:0 auto;">
+      <div class="card-inner">
+        <span class="card-tag">CONNECT</span>
+        <h3>準備好一起玩了嗎？</h3>
+        <p style="margin-bottom:20px;">點擊下方按鈕填寫入社表單，或直接透過 Discord / IG 聯繫幹部。</p>
+        <a href="mailto:example@email.com" class="magnetic-btn">發送聯絡訊息</a>
       </div>
     </div>
   </section>
 
-  <section id="join">
-    <h2>加入與聯絡方式</h2>
-    <div class="card">
-      <p>有興趣加入或合作嗎？歡迎透過以下方式聯繫：</p>
-      <p style="margin-top:10px;">📧 Email：example@email.com ｜ 💬 IG / Discord：@your_group</p>
-    </div>
-  </section>
+  <footer>© 2026 【團體名稱】 Interactive Web Experience</footer>
 
-  <footer>
-    © 2026 【團體名稱】 All Rights Reserved.
-  </footer>
+  <script>
+    // 1. 3D 卡片傾斜 + 聚光燈追蹤特效
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--mouse-x', `${x}px`);
+        card.style.setProperty('--mouse-y', `${y}px`);
+        const rotateX = ((y / rect.height) - 0.5) * -16;
+        const rotateY = ((x / rect.width) - 0.5) * 16;
+        card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'rotateX(0deg) rotateY(0deg)';
+      });
+    });
 
+    // 2. 磁吸按鈕特效
+    document.querySelectorAll('.magnetic-btn').forEach(btn => {
+      btn.addEventListener('mousemove', e => {
+        const rect = btn.getBoundingClientRect();
+        const x = (e.clientX - rect.left - rect.width / 2) * 0.3;
+        const y = (e.clientY - rect.top - rect.height / 2) * 0.3;
+        btn.style.transform = `translate(${x}px, ${y}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = 'translate(0, 0)';
+      });
+    });
+
+    // 3. 駭客解碼文字特效
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*';
+    document.querySelectorAll('.scramble').forEach(el => {
+      el.addEventListener('mouseenter', () => {
+        const original = el.dataset.text;
+        let iteration = 0;
+        clearInterval(el.timer);
+        el.timer = setInterval(() => {
+          el.innerText = original.split('').map((char, idx) => {
+            if (idx < iteration) return original[idx];
+            return chars[Math.floor(Math.random() * chars.length)];
+          }).join('');
+          if (iteration >= original.length) clearInterval(el.timer);
+          iteration += 1 / 2;
+        }, 25);
+      });
+    });
+
+    // 4. 動態互動粒子星網背景
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    const mouse = { x: null, y: null };
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    window.addEventListener('mousemove', e => { mouse.x = e.x; mouse.y = e.y; });
+
+    for (let i = 0; i < 65; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.8,
+        vy: (Math.random() - 0.5) * 0.8,
+        size: Math.random() * 2 + 1
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, i) => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+        if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+        ctx.fillStyle = 'rgba(56, 189, 248, 0.7)';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 與滑鼠連線
+        if (mouse.x) {
+          const dx = p.x - mouse.x, dy = p.y - mouse.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 150) {
+            ctx.strokeStyle = `rgba(56, 189, 248, ${1 - dist / 150})`;
+            ctx.lineWidth = 0.8;
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.stroke();
+          }
+        }
+      });
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
 </body>
 </html>
