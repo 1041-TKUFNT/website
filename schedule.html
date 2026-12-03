@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>社課時間表 | 機器人研究社</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="circuit-canvas"></canvas>
+
+  <header>
+    <a href="index.html" class="brand">
+      <span class="status-dot"></span>
+      <span class="scramble" data-text="ROBOTICS CLUB">ROBOTICS CLUB</span>
+    </a>
+    <nav>
+      <a href="index.html">首頁與領域</a>
+      <a href="schedule.html" class="active">社課時間表</a>
+      <a href="resources.html">講義與程式庫</a>
+      <a href="faq.html">常見問題 / 入社</a>
+      <button class="mode-btn" id="blueprint-toggle">切換藍圖視角</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="sec-header">
+      <span class="sec-code">[02]</span>
+      <h2>學期社課時間表 // MISSION SCHEDULE</h2>
+    </div>
+    <p style="color: var(--muted); margin-bottom: 24px;">
+      固定社課時間為<strong>每週三 18:30 – 21:00</strong>，歡迎帶筆電前來旁聽與實作。
+    </p>
+
+    <div class="table-wrapper">
+      <table class="schedule-table">
+        <thead>
+          <tr>
+            <th>週次 / 日期</th>
+            <th>課程主題</th>
+            <th>負責組別</th>
+            <th>地點</th>
+            <th>狀態</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="week-badge">W01</span> 03/04 (三)</td>
+            <td><strong>期初迎新茶會 & 機器人實機展示</strong></td>
+            <td>全體幹部</td>
+            <td>創客實驗室 101</td>
+            <td><span class="status-pill">開放體驗</span></td>
+          </tr>
+          <tr>
+            <td><span class="week-badge">W02</span> 03/11 (三)</td>
+            <td>開發環境建置 & Arduino 感測器實戰</td>
+            <td>電控組</td>
+            <td>創客實驗室 101</td>
+            <td><span class="status-pill upcoming">即將開課</span></td>
+          </tr>
+          <tr>
+            <td><span class="week-badge">W03</span> 03/18 (三)</td>
+            <td>Fusion 360 3D 建模與雷射切割機構設計</td>
+            <td>機構組</td>
+            <td>機工廠 203</td>
+            <td><span class="status-pill upcoming">即將開課</span></td>
+          </tr>
+          <tr>
+            <td><span class="week-badge">W04</span> 03/25 (三)</td>
+            <td>輪型自走車組裝 & PID 循跡控制調校</td>
+            <td>電控 × 機構</td>
+            <td>創客實驗室 101</td>
+            <td><span class="status-pill upcoming">即將開課</span></td>
+          </tr>
+          <tr>
+            <td><span class="week-badge">W05</span> 04/01 (三)</td>
+            <td>Python OpenCV 影像辨識與鏡頭追蹤</td>
+            <td>AI 視覺組</td>
+            <td>電腦教室 305</td>
+            <td><span class="status-pill upcoming">即將開課</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top: 32px; text-align: center;">
+      <a href="resources.html" class="btn-outline">前往下載社課簡報與程式碼 →</a>
+    </div>
+  </main>
+
+  <footer>SYSTEM STATUS: NORMAL // © 2026 【學校/團體名稱】機器人研究社</footer>
+  <script src="script.js"></script>
+</body>
+</html>
