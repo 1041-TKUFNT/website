@@ -2,6 +2,22 @@
 // 淡江機器人研究社 (@tku_fnt) 全站共用互動與功能腳本 (script.js)
 // =====================================================================
 
+// 0. 自動為手機版導覽列加入「漢堡收合按鈕 (☰)」
+const headerEl = document.querySelector('header');
+const navEl = document.querySelector('header nav');
+if (headerEl && navEl && !document.querySelector('.mobile-menu-btn')) {
+  const menuBtn = document.createElement('button');
+  menuBtn.className = 'mobile-menu-btn';
+  menuBtn.setAttribute('aria-label', '切換導覽選單');
+  menuBtn.textContent = '☰';
+  headerEl.insertBefore(menuBtn, navEl);
+
+  menuBtn.addEventListener('click', () => {
+    const isOpen = navEl.classList.toggle('nav-open');
+    menuBtn.textContent = isOpen ? '✕' : '☰';
+  });
+}
+
 // 1. 工程藍圖視角切換（使用 localStorage 記住跨頁面狀態）
 const toggleBtn = document.getElementById('blueprint-toggle');
 if (localStorage.getItem('blueprint') === 'on') {
@@ -112,7 +128,7 @@ if (canvas) {
     mouse.y = e.clientY;
   });
 
-  for (let i = 0; i < 50; i++) {
+  for (let i = 0; i < 45; i++) {
     nodes.push({
       x: Math.random() * canvas.width,
       y: Math.random() * canvas.height,
@@ -246,7 +262,6 @@ if (liveFeedContainer) {
 
 // =====================================================================
 // 8. 講義與程式庫頁面：公開 / 社員專區切換 + Google 試算表雲端驗證
-//    （離開或切換分頁即自動登出）
 // =====================================================================
 const GAS_API_URL = "https://script.google.com/macros/s/AKfycbw3YuxxVYaIeTxjsRYNDSAsITzyfnBwJCwmk4i01exnys6NRI1nHYvcLWMvqApRPUS1hg/exec";
 
@@ -344,7 +359,6 @@ if (lockAgainBtn) {
   });
 }
 
-// 離開、重新整理或切換分頁時自動登出
 window.addEventListener('beforeunload', () => {
   currentMember = null;
 });
