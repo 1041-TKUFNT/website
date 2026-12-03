@@ -131,3 +131,64 @@ if (canvas) {
   }
   draw();
 }
+// ===== 公開 / 社員專區切換與密碼解鎖 =====
+const MEMBER_PASSCODE = "ROBO2026"; // ← 在這裡修改你們社團的通行碼
+
+const tabBtns = document.querySelectorAll('.tab-btn');
+const zonePanels = document.querySelectorAll('.zone-panel');
+const lockBox = document.getElementById('member-lock-box');
+const memberContent = document.getElementById('member-content');
+const passInput = document.getElementById('member-passcode');
+const unlockBtn = document.getElementById('unlock-btn');
+const lockAgainBtn = document.getElementById('lock-again-btn');
+const passError = document.getElementById('passcode-error');
+
+// 切換公開 / 社員頁籤
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    tabBtns.forEach(b => b.classList.remove('active'));
+    zonePanels.forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const target = document.getElementById(btn.dataset.target);
+    if (target) target.classList.add('active');
+  });
+});
+
+// 檢查瀏覽器是否已經驗證過社員身份
+function checkMemberAuth() {
+  if (!lockBox || !memberContent) return;
+  if (localStorage.getItem('robotics_member_auth') === 'true') {
+    lockBox.style.display = 'none';
+    memberContent.style.display = 'block';
+  } else {
+    lockBox.style.display = 'block';
+    memberContent.style.display = 'none';
+  }
+}
+checkMemberAuth();
+
+// 執行密碼驗證
+function handleUnlock() {
+  if (!passInput) return;
+  if (passInput.value.trim() === MEMBER_PASSCODE) {
+    localStorage.setItem('robotics_member_auth', 'true');
+    if (passError) passError.style.display = 'none';
+    passInput.value = '';
+    checkMemberAuth();
+  } else {
+    if (passError) passError.style.display = 'block';
+  }
+}
+
+if (unlockBtn) unlockBtn.addEventListener('click', handleUnlock);
+if (passInput) {
+  passInput.addEventListener('keypress', e => {
+    if (e.key === 'Enter') handleUnlock();
+  });
+}
+if (lockAgainBtn) {
+  lockAgainBtn.addEventListener('click', () => {
+    localStorage.removeItem('robotics_member_auth');
+    checkMemberAuth();
+  });
+}
