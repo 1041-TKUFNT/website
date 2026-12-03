@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>專題競賽雷達 | 淡江機器人研究社</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="circuit-canvas"></canvas>
+
+  <header>
+    <a href="index.html" class="brand">
+      <span class="status-dot"></span>
+      <span class="scramble" data-text="TKU FNT ROBOTICS">TKU FNT ROBOTICS</span>
+    </a>
+    <nav>
+      <a href="index.html">首頁與領域</a>
+      <a href="schedule.html">社課時間表</a>
+      <a href="resources.html">講義與程式庫</a>
+      <a href="competitions.html" class="active">專題競賽</a>
+      <a href="camp.html">機器人營隊</a>
+      <a href="faq.html">常見問題 / 入社</a>
+      <button class="mode-btn" id="blueprint-toggle">切換藍圖視角</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 區塊 1：社團精選大專機器人專題競賽（內建自動截止日倒數） -->
+    <div class="sec-header">
+      <span class="sec-code">[COMP-01]</span>
+      <h2>大專機器人與專題競賽雷達 // TARGET RADAR</h2>
+    </div>
+    <p style="color: var(--muted); margin-bottom: 24px;">
+      系統會依據今日日期自動計算各賽事報名倒數狀態。歡迎社員組隊挑戰，社辦提供研發空間與器材支援！
+    </p>
+
+    <div class="grid" id="curated-comp-grid">
+      <!-- 賽事 1：2026-2027 Robofest 台灣選拔賽（截止 2026/12/30） -->
+      <div class="mech-card comp-card" data-deadline="2026-12-30">
+        <div class="card-content">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span class="module-id" style="margin:0;">INTERNATIONAL // AI & ROBOT</span>
+            <span class="countdown-badge">計算中...</span>
+          </div>
+          <h3>2026-2027 Robofest 國際機器人大賽台灣選拔賽</h3>
+          <p>設有「科展創意賽（大專組）」與主題賽，鼓勵大專生打造具互動功能的智慧科技機器人（2027/03/06-07 於元智大學比賽）。</p>
+          <div class="tags">
+            <span class="tag">大專組</span>
+            <span class="tag">1～5人組隊</span>
+            <span class="tag">截止：2026/12/30</span>
+          </div>
+        </div>
+        <a href="https://robofest.me/" target="_blank" class="resource-link-text">前往官方簡章與報名 →</a>
+      </div>
+
+      <!-- 賽事 2：全國大專校院智慧創新暨跨域整合創作競賽 -->
+      <div class="mech-card comp-card" data-deadline="2027-07-10">
+        <div class="card-content">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span class="module-id" style="margin:0;">MOE // INNOVATION</span>
+            <span class="countdown-badge">計算中...</span>
+          </div>
+          <h3>全國大專校院智慧創新暨跨域整合創作競賽</h3>
+          <p>教育部指標性大型專題賽，涵蓋「智慧機器與自動化」、「物聯網與資通安全」等組別，非常適合社團年度專題投稿。</p>
+          <div class="tags">
+            <span class="tag">教育部競賽</span>
+            <span class="tag">軟硬體整合</span>
+            <span class="tag">每年 5～7 月報名</span>
+          </div>
+        </div>
+        <a href="https://niicc.cilab.csie.ncu.edu.tw/" target="_blank" class="resource-link-text">瀏覽競賽官網 →</a>
+      </div>
+
+      <!-- 賽事 3：台灣仿生設計競賽 - 仿生機器人組 -->
+      <div class="mech-card comp-card" data-deadline="2027-07-05">
+        <div class="card-content">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span class="module-id" style="margin:0;">BIOMIMICRY // DESIGN</span>
+            <span class="countdown-badge">計算中...</span>
+          </div>
+          <h3>台灣仿生設計競賽（仿生機器人組）</h3>
+          <p>結合機構設計與自然生物運動原理（如六足、仿生手臂），須製作可實際操作之原型機，優勝獎金最高 5 萬元。</p>
+          <div class="tags">
+            <span class="tag">機構原型實作</span>
+            <span class="tag">大專研究所</span>
+            <span class="tag">獎金制</span>
+          </div>
+        </div>
+        <a href="https://www.biomimicrytaiwan.org/" target="_blank" class="resource-link-text">查看仿生協會公告 →</a>
+      </div>
+
+      <!-- 賽事 4：工業機器人競賽 -->
+      <div class="mech-card comp-card" data-deadline="2027-03-02">
+        <div class="card-content">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span class="module-id" style="margin:0;">TIRA // AUTONOMOUS</span>
+            <span class="countdown-badge">計算中...</span>
+          </div>
+          <h3>台灣工業機器人協會（TIRA）機器人競賽</h3>
+          <p>包含自主移動機器人（AMR）、機械手臂應用與感測控制項目，適合電控組與自走車專題隊伍練兵。</p>
+          <div class="tags">
+            <span class="tag">自主移動</span>
+            <span class="tag">感測控制</span>
+            <span class="tag">每年 1～3 月報名</span>
+          </div>
+        </div>
+        <a href="https://tira.org.tw/" target="_blank" class="resource-link-text">前往 TIRA 協會網站 →</a>
+      </div>
+    </div>
+
+    <!-- 區塊 2：全自動即時抓取最新機器人競賽新聞與公告 -->
+    <div class="sec-header" style="margin-top: 70px;">
+      <span class="sec-code">[COMP-02]</span>
+      <h2>全網即時競賽情報自動抓取 // LIVE AUTO-FEED</h2>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+      <p style="color: var(--muted); font-size: 0.92rem;">
+        透過即時 RSS 情報引擎自動檢索全台最新「機器人競賽 / 專題大賽」公告（每次開啟自動更新）。
+      </p>
+      <div class="feed-filters">
+        <button class="mode-btn active-filter" data-query="台灣 機器人 競賽 報名">機器人競賽</button>
+        <button class="mode-btn" data-query="大專 專題競賽 機器人 智慧製造">大專專題賽</button>
+        <button class="mode-btn" data-query="AI 創客 黑客松 競賽 報名">AI / 創客黑客松</button>
+      </div>
+    </div>
+
+    <!-- 自動抓取結果容器 -->
+    <div id="live-feed-status" style="color: var(--primary); font-size: 0.9rem; margin-bottom: 16px;">
+      ⏳ 正在從全網雷達掃描最新競賽資訊...
+    </div>
+    <div class="grid" id="live-comp-feed"></div>
+
+  </main>
+
+  <footer>SYSTEM STATUS: NORMAL // © 2026 淡江機器人研究社 (@tku_fnt)</footer>
+  <script src="script.js"></script>
+</body>
+</html>
