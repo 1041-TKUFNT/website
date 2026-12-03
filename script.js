@@ -1,3 +1,7 @@
+// =====================================================================
+// 淡江機器人研究社 (@tku_fnt) 全站共用互動與功能腳本 (script.js)
+// =====================================================================
+
 // 1. 工程藍圖視角切換（使用 localStorage 記住跨頁面狀態）
 const toggleBtn = document.getElementById('blueprint-toggle');
 if (localStorage.getItem('blueprint') === 'on') {
@@ -18,22 +22,27 @@ if (toggleBtn) {
 const typeEl = document.getElementById('typewriter');
 if (typeEl) {
   const lines = [
-    "Initializing Robotics Core v2.6... [OK]",
+    "Initializing TKU FNT Robotics Core v2.6... [OK]",
     "機構 × 電控 × AI 演算法 —— 親手把想像變成會動的實體。",
-    "歡迎所有熱愛動手做的夥伴加入我們的研發行列！"
+    "不用害羞、不用怕沒基礎，帶著想來玩看看的心就可以！"
   ];
   let lineIdx = 0, charIdx = 0, isDeleting = false;
   function typeLoop() {
     const current = lines[lineIdx];
     typeEl.textContent = current.substring(0, charIdx);
     if (!isDeleting && charIdx < current.length) {
-      charIdx++; setTimeout(typeLoop, 55);
+      charIdx++;
+      setTimeout(typeLoop, 55);
     } else if (!isDeleting && charIdx === current.length) {
-      isDeleting = true; setTimeout(typeLoop, 2200);
+      isDeleting = true;
+      setTimeout(typeLoop, 2200);
     } else if (isDeleting && charIdx > 0) {
-      charIdx--; setTimeout(typeLoop, 25);
+      charIdx--;
+      setTimeout(typeLoop, 25);
     } else {
-      isDeleting = false; lineIdx = (lineIdx + 1) % lines.length; setTimeout(typeLoop, 400);
+      isDeleting = false;
+      lineIdx = (lineIdx + 1) % lines.length;
+      setTimeout(typeLoop, 400);
     }
   }
   typeLoop();
@@ -49,8 +58,8 @@ document.querySelectorAll('.faq-question').forEach(btn => {
   });
 });
 
-// 4. 3D 機甲卡片傾斜 + 滑鼠聚光燈
-document.querySelectorAll('.mech-card').forEach(card => {
+// 4. 3D 機甲卡片傾斜 + 滑鼠聚光燈（支援動態新增的卡片）
+function bindTiltEffect(card) {
   card.addEventListener('mousemove', e => {
     const rect = card.getBoundingClientRect();
     const x = e.clientX - rect.left;
@@ -64,17 +73,21 @@ document.querySelectorAll('.mech-card').forEach(card => {
   card.addEventListener('mouseleave', () => {
     card.style.transform = 'rotateX(0deg) rotateY(0deg)';
   });
-});
+}
+document.querySelectorAll('.mech-card').forEach(bindTiltEffect);
 
 // 5. 駭客解碼文字特效
-const chars = '01ABCDEF#$%';
+const scrambleChars = '01ABCDEF#$%';
 document.querySelectorAll('.scramble').forEach(el => {
   el.addEventListener('mouseenter', () => {
     const orig = el.dataset.text;
     let iter = 0;
     clearInterval(el.timer);
     el.timer = setInterval(() => {
-      el.textContent = orig.split('').map((c, i) => i < iter ? orig[i] : chars[Math.floor(Math.random() * chars.length)]).join('');
+      el.textContent = orig
+        .split('')
+        .map((c, i) => (i < iter ? orig[i] : scrambleChars[Math.floor(Math.random() * scrambleChars.length)]))
+        .join('');
       if (iter >= orig.length) clearInterval(el.timer);
       iter += 0.5;
     }, 25);
@@ -87,15 +100,24 @@ if (canvas) {
   const ctx = canvas.getContext('2d');
   let nodes = [];
   const mouse = { x: null, y: null };
-  function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
   window.addEventListener('resize', resize);
   resize();
-  window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+  window.addEventListener('mousemove', e => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
 
   for (let i = 0; i < 50; i++) {
     nodes.push({
-      x: Math.random() * canvas.width, y: Math.random() * canvas.height,
-      vx: (Math.random() - 0.5) * 0.6, vy: (Math.random() - 0.5) * 0.6
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      vx: (Math.random() - 0.5) * 0.6,
+      vy: (Math.random() - 0.5) * 0.6
     });
   }
 
@@ -105,9 +127,11 @@ if (canvas) {
     const color = isBlue ? '255, 255, 255' : '0, 240, 255';
 
     nodes.forEach((n, i) => {
-      n.x += n.vx; n.y += n.vy;
+      n.x += n.vx;
+      n.y += n.vy;
       if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
       if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
+
       ctx.fillStyle = `rgba(${color}, 0.6)`;
       ctx.fillRect(n.x - 1.5, n.y - 1.5, 3, 3);
 
@@ -116,14 +140,20 @@ if (canvas) {
         if (dist < 110) {
           ctx.strokeStyle = `rgba(${color}, ${(1 - dist / 110) * 0.25})`;
           ctx.lineWidth = 0.8;
-          ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(nodes[j].x, nodes[j].y); ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(n.x, n.y);
+          ctx.lineTo(nodes[j].x, nodes[j].y);
+          ctx.stroke();
         }
       }
       if (mouse.x) {
         const mDist = Math.hypot(n.x - mouse.x, n.y - mouse.y);
         if (mDist < 160) {
           ctx.strokeStyle = `rgba(${color}, ${(1 - mDist / 160) * 0.7})`;
-          ctx.beginPath(); ctx.moveTo(n.x, n.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(n.x, n.y);
+          ctx.lineTo(mouse.x, mouse.y);
+          ctx.stroke();
         }
       }
     });
@@ -131,68 +161,10 @@ if (canvas) {
   }
   draw();
 }
-// ===== 公開 / 社員專區切換與密碼解鎖 =====
-const MEMBER_PASSCODE = "ROBO2026"; // ← 在這裡修改你們社團的通行碼
 
-const tabBtns = document.querySelectorAll('.tab-btn');
-const zonePanels = document.querySelectorAll('.zone-panel');
-const lockBox = document.getElementById('member-lock-box');
-const memberContent = document.getElementById('member-content');
-const passInput = document.getElementById('member-passcode');
-const unlockBtn = document.getElementById('unlock-btn');
-const lockAgainBtn = document.getElementById('lock-again-btn');
-const passError = document.getElementById('passcode-error');
-
-// 切換公開 / 社員頁籤
-tabBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    tabBtns.forEach(b => b.classList.remove('active'));
-    zonePanels.forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
-    const target = document.getElementById(btn.dataset.target);
-    if (target) target.classList.add('active');
-  });
-});
-
-// 檢查瀏覽器是否已經驗證過社員身份
-function checkMemberAuth() {
-  if (!lockBox || !memberContent) return;
-  if (localStorage.getItem('robotics_member_auth') === 'true') {
-    lockBox.style.display = 'none';
-    memberContent.style.display = 'block';
-  } else {
-    lockBox.style.display = 'block';
-    memberContent.style.display = 'none';
-  }
-}
-checkMemberAuth();
-
-// 執行密碼驗證
-function handleUnlock() {
-  if (!passInput) return;
-  if (passInput.value.trim() === MEMBER_PASSCODE) {
-    localStorage.setItem('robotics_member_auth', 'true');
-    if (passError) passError.style.display = 'none';
-    passInput.value = '';
-    checkMemberAuth();
-  } else {
-    if (passError) passError.style.display = 'block';
-  }
-}
-
-if (unlockBtn) unlockBtn.addEventListener('click', handleUnlock);
-if (passInput) {
-  passInput.addEventListener('keypress', e => {
-    if (e.key === 'Enter') handleUnlock();
-  });
-}
-if (lockAgainBtn) {
-  lockAgainBtn.addEventListener('click', () => {
-    localStorage.removeItem('robotics_member_auth');
-    checkMemberAuth();
-  });
-}
-// ===== 1. 精選競賽截止日自動倒數計算 =====
+// =====================================================================
+// 7. 專題競賽頁面：截止日自動倒數 & 全網即時情報自動抓取
+// =====================================================================
 document.querySelectorAll('.comp-card').forEach(card => {
   const deadlineStr = card.dataset.deadline;
   const badge = card.querySelector('.countdown-badge');
@@ -214,7 +186,6 @@ document.querySelectorAll('.comp-card').forEach(card => {
   }
 });
 
-// ===== 2. 全自動即時抓取最新機器人競賽情報（Google News RSS -> JSON） =====
 const liveFeedContainer = document.getElementById('live-comp-feed');
 const liveStatusEl = document.getElementById('live-feed-status');
 
@@ -232,10 +203,9 @@ async function fetchLiveCompetitions(keyword = '台灣 機器人 競賽 報名')
 
     if (data.status === 'ok' && data.items && data.items.length > 0) {
       liveStatusEl.textContent = `✅ 已自動同步最新 ${Math.min(data.items.length, 6)} 筆相關競賽動態：`;
-      
+
       data.items.slice(0, 6).forEach(item => {
         const pubDate = item.pubDate ? item.pubDate.split(' ')[0] : '近期公告';
-        // 清理標題中多餘的媒體後綴
         const cleanTitle = item.title.replace(/\s-\s[^-]+$/, '');
         const sourceName = item.author || '競賽情報網';
 
@@ -251,13 +221,15 @@ async function fetchLiveCompetitions(keyword = '台灣 機器人 競賽 報名')
           </div>
           <span class="resource-link-text">查看詳細公告與簡章 ↗</span>
         `;
+        bindTiltEffect(card);
         liveFeedContainer.appendChild(card);
       });
     } else {
       liveStatusEl.textContent = '⚠ 目前暫無新的自動抓取結果，請參考上方精選賽事或點擊獎金獵人查詢。';
     }
   } catch (err) {
-    liveStatusEl.innerHTML = '⚠ 自動雷達連線受限，可直接前往 <a href="https://bhuntr.com/tw/competitions?q=機器人" target="_blank" style="color:var(--primary);">獎金獵人機器人競賽專區 ↗</a> 查看最新比賽。';
+    liveStatusEl.innerHTML =
+      '⚠ 自動雷達連線受限，可直接前往 <a href="https://bhuntr.com/tw/competitions?q=機器人" target="_blank" style="color:var(--primary);">獎金獵人機器人競賽專區 ↗</a> 查看最新比賽。';
   }
 }
 
@@ -271,3 +243,114 @@ if (liveFeedContainer) {
     });
   });
 }
+
+// =====================================================================
+// 8. 講義與程式庫頁面：公開 / 社員專區切換 + Google 試算表雲端驗證
+//    （離開或切換分頁即自動登出）
+// =====================================================================
+const GAS_API_URL = "https://script.google.com/macros/s/AKfycbw3YuxxVYaIeTxjsRYNDSAsITzyfnBwJCwmk4i01exnys6NRI1nHYvcLWMvqApRPUS1hg/exec";
+
+const tabBtns = document.querySelectorAll('.tab-btn');
+const zonePanels = document.querySelectorAll('.zone-panel');
+const lockBox = document.getElementById('member-lock-box');
+const memberContent = document.getElementById('member-content');
+const studentIdInput = document.getElementById('member-student-id');
+const passInput = document.getElementById('member-passcode');
+const unlockBtn = document.getElementById('unlock-btn');
+const lockAgainBtn = document.getElementById('lock-again-btn');
+const passError = document.getElementById('passcode-error');
+const welcomeText = document.getElementById('welcome-member-text');
+
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    tabBtns.forEach(b => b.classList.remove('active'));
+    zonePanels.forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const target = document.getElementById(btn.dataset.target);
+    if (target) target.classList.add('active');
+  });
+});
+
+let currentMember = null;
+
+function updateAuthUI() {
+  if (!lockBox || !memberContent) return;
+  if (currentMember) {
+    lockBox.style.display = 'none';
+    memberContent.style.display = 'block';
+    if (welcomeText) {
+      welcomeText.textContent = `✅ 歡迎 ${currentMember.name} 同學（學號：${currentMember.studentId}）`;
+    }
+  } else {
+    lockBox.style.display = 'block';
+    memberContent.style.display = 'none';
+  }
+}
+updateAuthUI();
+
+async function handleUnlock() {
+  if (!studentIdInput || !passInput || !unlockBtn) return;
+  const sid = studentIdInput.value.trim();
+  const pwd = passInput.value.trim();
+
+  if (!sid || !pwd) {
+    passError.textContent = "⚠ 請完整輸入學號與密碼。";
+    passError.style.display = "block";
+    return;
+  }
+
+  const originalBtnText = unlockBtn.textContent;
+  unlockBtn.textContent = "⏳ 雲端核對名單中...";
+  unlockBtn.disabled = true;
+  passError.style.display = "none";
+
+  try {
+    const response = await fetch(GAS_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ studentId: sid, password: pwd })
+    });
+
+    const result = await response.json();
+
+    if (result.success) {
+      currentMember = { studentId: result.studentId, name: result.name };
+      studentIdInput.value = "";
+      passInput.value = "";
+      updateAuthUI();
+    } else {
+      passError.textContent = `⚠ ${result.message}`;
+      passError.style.display = "block";
+    }
+  } catch (error) {
+    passError.textContent = "⚠ 驗證伺服器連線失敗，請檢查網路或試算表權限設定。";
+    passError.style.display = "block";
+  } finally {
+    unlockBtn.textContent = originalBtnText;
+    unlockBtn.disabled = false;
+  }
+}
+
+if (unlockBtn) unlockBtn.addEventListener('click', handleUnlock);
+if (passInput) {
+  passInput.addEventListener('keypress', e => {
+    if (e.key === 'Enter') handleUnlock();
+  });
+}
+if (lockAgainBtn) {
+  lockAgainBtn.addEventListener('click', () => {
+    currentMember = null;
+    updateAuthUI();
+  });
+}
+
+// 離開、重新整理或切換分頁時自動登出
+window.addEventListener('beforeunload', () => {
+  currentMember = null;
+});
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && currentMember) {
+    currentMember = null;
+    updateAuthUI();
+  }
+});
