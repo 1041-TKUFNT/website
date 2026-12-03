@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>【團體名稱】官方網站</title>
+  <style>
+    :root { --primary: #2563eb; --bg: #f8fafc; --text: #1e293b; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
+    header { background: #ffffff; padding: 16px 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); position: sticky; top: 0; display: flex; justify-content: space-between; align-items: center; }
+    nav a { margin-left: 20px; text-decoration: none; color: var(--text); font-weight: 500; }
+    nav a:hover { color: var(--primary); }
+    .hero { background: linear-gradient(135deg, #1e3a8a, #3b82f6); color: white; text-align: center; padding: 80px 20px; }
+    .hero h1 { font-size: 2.2rem; margin-bottom: 12px; }
+    .btn { display: inline-block; background: #ffffff; color: #1e3a8a; padding: 10px 24px; border-radius: 6px; text-decoration: none; font-weight: bold; margin-top: 20px; }
+    section { max-width: 900px; margin: 50px auto; padding: 0 20px; }
+    h2 { font-size: 1.6rem; margin-bottom: 20px; border-left: 4px solid var(--primary); padding-left: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.05); }
+    footer { text-align: center; padding: 30px; background: #e2e8f0; margin-top: 60px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <strong>團體名稱 Logo</strong>
+    <nav>
+      <a href="#about">關於我們</a>
+      <a href="#events">最新活動</a>
+      <a href="#members">核心成員</a>
+      <a href="#join">加入我們</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>歡迎來到【你的團體名稱】</h1>
+    <p>一句話寫出你們的核心精神、創立宗旨或主打特色</p>
+    <a href="#join" class="btn">立即報名 / 聯絡我們</a>
+  </div>
+
+  <section id="about">
+    <h2>關於我們</h2>
+    <div class="card">
+      <p>這裡填寫團體的成立背景、平常的聚會時間與地點，以及你們正在推動的目標。</p>
+    </div>
+  </section>
+
+  <section id="events">
+    <h2>最新公告與活動</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>📅 2026 冬季迎新茶會</h3>
+        <p>時間：12月20日 14:00<br>地點：活動中心 201 室</p>
+      </div>
+      <div class="card">
+        <h3>📢 年度成果發表徵件</h3>
+        <p>歡迎所有成員投稿作品，截止日期至本月底。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="members">
+    <h2>幹部與成員</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>團長 / 負責人</h3>
+        <p>負責統籌規劃與對外聯繫。</p>
+      </div>
+      <div class="card">
+        <h3>活動長</h3>
+        <p>負責規劃每月的例行聚會與大型活動。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <h2>加入與聯絡方式</h2>
+    <div class="card">
+      <p>有興趣加入或合作嗎？歡迎透過以下方式聯繫：</p>
+      <p style="margin-top:10px;">📧 Email：example@email.com ｜ 💬 IG / Discord：@your_group</p>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 【團體名稱】 All Rights Reserved.
+  </footer>
+
+</body>
+</html>
