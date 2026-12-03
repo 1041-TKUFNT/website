@@ -3,273 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>機器人研究社 | ROBOTICS RESEARCH CLUB</title>
-  <style>
-    :root {
-      --bg: #070b14;
-      --grid-color: rgba(0, 240, 255, 0.06);
-      --primary: #00f0ff;      /* 科技青藍 */
-      --secondary: #ff6b00;    /* 工業警告橘 */
-      --card-bg: rgba(13, 22, 39, 0.72);
-      --text: #e2e8f0;
-      --muted: #94a3b8;
-    }
-
-    /* 工程藍圖模式切換變數 */
-    body.blueprint-mode {
-      --bg: #0a2540;
-      --grid-color: rgba(255, 255, 255, 0.14);
-      --primary: #ffffff;
-      --secondary: #38bdf8;
-      --card-bg: rgba(10, 45, 80, 0.65);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background-color: var(--bg);
-      background-image:
-        linear-gradient(var(--grid-color) 1px, transparent 1px),
-        linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
-      background-size: 36px 36px;
-      color: var(--text);
-      font-family: "SF Mono", "JetBrains Mono", "Segoe UI", system-ui, sans-serif;
-      overflow-x: hidden;
-      line-height: 1.6;
-      transition: background-color 0.4s ease;
-    }
-
-    /* 動態電路粒子畫布 */
-    #circuit-canvas {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-    }
-
-    /* 頂部機甲 HUD 導覽列 */
-    header {
-      position: fixed;
-      top: 16px; left: 50%;
-      transform: translateX(-50%);
-      width: 92%; max-width: 1020px;
-      padding: 12px 24px;
-      background: rgba(7, 11, 20, 0.8);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(0, 240, 255, 0.25);
-      border-radius: 8px;
-      display: flex; justify-content: space-between; align-items: center;
-      z-index: 100;
-    }
-    .brand {
-      display: flex; align-items: center; gap: 10px;
-      font-weight: 800; letter-spacing: 1.5px; color: var(--primary);
-    }
-    .status-dot {
-      width: 10px; height: 10px; border-radius: 50%;
-      background: #22c55e;
-      box-shadow: 0 0 10px #22c55e;
-      animation: pulse 1.8s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.8); }
-    }
-    nav { display: flex; align-items: center; gap: 20px; }
-    nav a {
-      color: var(--text); text-decoration: none; font-size: 0.9rem;
-      transition: color 0.25s;
-    }
-    nav a:hover { color: var(--primary); }
-    .mode-btn {
-      background: transparent;
-      border: 1px solid var(--primary);
-      color: var(--primary);
-      padding: 5px 12px;
-      border-radius: 4px;
-      font-size: 0.8rem;
-      cursor: pointer;
-      font-family: inherit;
-      transition: all 0.2s;
-    }
-    .mode-btn:hover {
-      background: var(--primary);
-      color: #070b14;
-      font-weight: bold;
-    }
-
-    /* 主視覺 Hero 區塊 */
-    .hero {
-      min-height: 100vh;
-      display: flex; flex-direction: column; justify-content: center; align-items: center;
-      text-align: center; padding: 120px 20px 60px;
-      position: relative;
-    }
-    .hud-tag {
-      font-size: 0.82rem; letter-spacing: 2px;
-      color: var(--secondary);
-      border: 1px solid rgba(255, 107, 0, 0.45);
-      background: rgba(255, 107, 0, 0.08);
-      padding: 6px 16px; border-radius: 4px;
-      margin-bottom: 20px;
-    }
-    .hero h1 {
-      font-size: clamp(2.4rem, 6vw, 4.4rem);
-      font-weight: 900;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-      text-shadow: 0 0 28px rgba(0, 240, 255, 0.35);
-    }
-    .hero h1 span { color: var(--primary); }
-
-    /* 終端機打字機輸出框 */
-    .terminal-box {
-      background: rgba(0, 0, 0, 0.55);
-      border-left: 3px solid var(--primary);
-      padding: 12px 20px;
-      font-size: 0.95rem;
-      color: #a5f3fc;
-      max-width: 620px;
-      width: 100%;
-      text-align: left;
-      margin: 16px 0 34px;
-      border-radius: 0 6px 6px 0;
-    }
-
-    .cta-group { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
-    .btn-primary {
-      background: var(--primary);
-      color: #070b14;
-      padding: 14px 32px;
-      font-weight: 800;
-      text-decoration: none;
-      border-radius: 4px;
-      letter-spacing: 1px;
-      box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
-      transition: transform 0.15s, box-shadow 0.3s;
-    }
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 0 32px rgba(0, 240, 255, 0.75);
-    }
-    .btn-outline {
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      color: var(--text);
-      padding: 14px 28px;
-      text-decoration: none;
-      border-radius: 4px;
-      transition: border-color 0.25s, color 0.25s;
-    }
-    .btn-outline:hover { border-color: var(--secondary); color: var(--secondary); }
-
-    /* 區塊與 3D 機甲卡片 */
-    section { max-width: 1020px; margin: 40px auto 100px; padding: 0 20px; }
-    .sec-header {
-      display: flex; align-items: center; gap: 12px;
-      margin-bottom: 32px;
-      border-bottom: 1px solid rgba(0, 240, 255, 0.2);
-      padding-bottom: 12px;
-    }
-    .sec-code { color: var(--secondary); font-weight: bold; font-size: 0.9rem; }
-    .sec-header h2 { font-size: 1.7rem; letter-spacing: 1px; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 24px;
-      perspective: 1000px;
-    }
-    .mech-card {
-      position: relative;
-      background: var(--card-bg);
-      border: 1px solid rgba(0, 240, 255, 0.2);
-      border-radius: 10px;
-      padding: 28px;
-      transform-style: preserve-3d;
-      transition: transform 0.1s ease-out, border-color 0.3s;
-      overflow: hidden;
-    }
-    /* 卡片四角機甲準星裝飾 */
-    .mech-card::after {
-      content: "";
-      position: absolute; top: 8px; right: 8px;
-      width: 12px; height: 12px;
-      border-top: 2px solid var(--secondary);
-      border-right: 2px solid var(--secondary);
-    }
-    /* 滑鼠聚光燈 */
-    .mech-card::before {
-      content: "";
-      position: absolute; inset: 0;
-      background: radial-gradient(
-        380px circle at var(--mx, 50%) var(--my, 50%),
-        rgba(0, 240, 255, 0.18),
-        transparent 60%
-      );
-      opacity: 0; transition: opacity 0.3s; pointer-events: none;
-    }
-    .mech-card:hover { border-color: var(--primary); }
-    .mech-card:hover::before { opacity: 1; }
-
-    .card-content { transform: translateZ(24px); }
-    .module-id {
-      font-size: 0.78rem; color: var(--primary);
-      letter-spacing: 1.5px; display: block; margin-bottom: 8px;
-    }
-    .mech-card h3 { font-size: 1.3rem; margin-bottom: 10px; }
-    .mech-card p { color: var(--muted); font-size: 0.94rem; }
-
-    /* 技能標籤 */
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-    .tag {
-      font-size: 0.75rem; padding: 3px 10px;
-      background: rgba(0, 240, 255, 0.1);
-      border: 1px solid rgba(0, 240, 255, 0.3);
-      border-radius: 4px; color: var(--primary);
-    }
-
-    footer {
-      text-align: center; padding: 40px 20px;
-      border-top: 1px solid rgba(0, 240, 255, 0.15);
-      color: var(--muted); font-size: 0.88rem;
-    }
-
-    @media (max-width: 680px) {
-      nav a { display: none; }
-    }
-  </style>
+  <title>首頁 | 機器人研究社</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
   <canvas id="circuit-canvas"></canvas>
 
   <header>
-    <div class="brand">
+    <a href="index.html" class="brand">
       <span class="status-dot"></span>
       <span class="scramble" data-text="ROBOTICS CLUB">ROBOTICS CLUB</span>
-    </div>
+    </a>
     <nav>
-      <a href="#divisions">研究領域</a>
-      <a href="#projects">專案實績</a>
-      <a href="#recruit">社課與招募</a>
+      <a href="index.html" class="active">首頁與領域</a>
+      <a href="schedule.html">社課時間表</a>
+      <a href="resources.html">講義與程式庫</a>
+      <a href="faq.html">常見問題 / 入社</a>
       <button class="mode-btn" id="blueprint-toggle">切換藍圖視角</button>
     </nav>
   </header>
 
-  <div class="hero">
-    <div class="hud-tag">SYSTEM ONLINE // 2026 RECRUITMENT</div>
-    <h1>【學校/團體名稱】<br><span>機器人研究社</span></h1>
-    <div class="terminal-box">
-      <span style="color:var(--secondary);">$</span> <span id="typewriter"></span><span style="animation:pulse 1s infinite;">█</span>
+  <main>
+    <div class="hero">
+      <div class="hud-tag">SYSTEM ONLINE // 2026 RECRUITMENT</div>
+      <h1>【學校/團體名稱】<br><span>機器人研究社</span></h1>
+      <div class="terminal-box">
+        <span style="color:var(--secondary);">$</span> <span id="typewriter"></span><span style="animation:pulse 1s infinite;">█</span>
+      </div>
+      <div class="cta-group">
+        <a href="faq.html" class="btn-primary scramble" data-text="啟動入社申請 →">啟動入社申請 →</a>
+        <a href="schedule.html" class="btn-outline">查看本學期社課</a>
+      </div>
     </div>
-    <div class="cta-group">
-      <a href="#recruit" class="btn-primary scramble" data-text="啟動入社申請 →">啟動入社申請 →</a>
-      <a href="#divisions" class="btn-outline">瀏覽研究模組</a>
-    </div>
-  </div>
 
-  <section id="divisions">
-    <div class="sec-header">
+    <div class="sec-header" style="margin-top: 40px;">
       <span class="sec-code">[01]</span>
       <h2>核心研究領域 // RESEARCH MODULES</h2>
     </div>
@@ -313,185 +80,9 @@
         </div>
       </div>
     </div>
-  </section>
+  </main>
 
-  <section id="projects">
-    <div class="sec-header">
-      <span class="sec-code">[02]</span>
-      <h2>競賽與專案實績 // MISSION LOGS</h2>
-    </div>
-    <div class="grid">
-      <div class="mech-card">
-        <div class="card-content">
-          <span class="module-id">PROJECT // ALPHA</span>
-          <h3>全向輪自主避障機器人</h3>
-          <p>結合光達（LiDAR）與麥克納姆輪底盤，能在複雜地形中即時建圖並自動閃避障礙物。</p>
-        </div>
-      </div>
-      <div class="mech-card">
-        <div class="card-content">
-          <span class="module-id">PROJECT // BETA</span>
-          <h3>六軸協作機械手臂</h3>
-          <p>透過逆向運動學演算法與攝影機視覺追蹤，精準完成物件夾取與自動分類任務。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="recruit">
-    <div class="sec-header">
-      <span class="sec-code">[03]</span>
-      <h2>社課資訊與加入我們 // JOIN CREW</h2>
-    </div>
-    <div class="mech-card" style="max-width: 760px; margin: 0 auto;">
-      <div class="card-content">
-        <span class="module-id">OPEN TO ALL MAJORS // 零基礎歡迎</span>
-        <h3>不需要會寫程式或焊接，只要對造物有熱情！</h3>
-        <p style="margin: 12px 0 20px;">
-          📍 <strong>社課時間：</strong>每週三 18:30 – 21:00（創客實驗室 / 社辦）<br>
-          💬 <strong>聯絡管道：</strong>IG `@robotics_club` ｜ Discord 社群 ｜ Email `robotics@example.com`
-        </p>
-        <a href="https://forms.google.com" target="_blank" class="btn-primary">填寫新生入社表單</a>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    SYSTEM STATUS: NORMAL // © 2026 【學校/團體名稱】機器人研究社
-  </footer>
-
-  <script>
-    // 1. 工程藍圖視角切換按鈕
-    const toggleBtn = document.getElementById('blueprint-toggle');
-    toggleBtn.addEventListener('click', () => {
-      document.body.classList.toggle('blueprint-mode');
-      toggleBtn.textContent = document.body.classList.contains('blueprint-mode')
-        ? '返回機甲夜視'
-        : '切換藍圖視角';
-    });
-
-    // 2. 終端機打字機循環特效
-    const lines = [
-      "Initializing Robotics Core v2.6... [OK]",
-      "機構 × 電控 × AI 演算法 —— 親手把想像變成會動的實體。",
-      "歡迎所有熱愛動手做的夥伴加入我們的研發行列！"
-    ];
-    let lineIdx = 0, charIdx = 0, isDeleting = false;
-    const typeEl = document.getElementById('typewriter');
-
-    function typeLoop() {
-      const current = lines[lineIdx];
-      typeEl.textContent = current.substring(0, charIdx);
-      if (!isDeleting && charIdx < current.length) {
-        charIdx++;
-        setTimeout(typeLoop, 55);
-      } else if (!isDeleting && charIdx === current.length) {
-        isDeleting = true;
-        setTimeout(typeLoop, 2200);
-      } else if (isDeleting && charIdx > 0) {
-        charIdx--;
-        setTimeout(typeLoop, 25);
-      } else {
-        isDeleting = false;
-        lineIdx = (lineIdx + 1) % lines.length;
-        setTimeout(typeLoop, 400);
-      }
-    }
-    typeLoop();
-
-    // 3. 3D 機甲卡片傾斜 + 滑鼠聚光燈
-    document.querySelectorAll('.mech-card').forEach(card => {
-      card.addEventListener('mousemove', e => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty('--mx', `${x}px`);
-        card.style.setProperty('--my', `${y}px`);
-        const rx = ((y / rect.height) - 0.5) * -12;
-        const ry = ((x / rect.width) - 0.5) * 12;
-        card.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
-      });
-      card.addEventListener('mouseleave', () => {
-        card.style.transform = 'rotateX(0deg) rotateY(0deg)';
-      });
-    });
-
-    // 4. 駭客解碼文字特效
-    const chars = '01ABCDEF#$%';
-    document.querySelectorAll('.scramble').forEach(el => {
-      el.addEventListener('mouseenter', () => {
-        const orig = el.dataset.text;
-        let iter = 0;
-        clearInterval(el.timer);
-        el.timer = setInterval(() => {
-          el.textContent = orig.split('').map((c, i) => i < iter ? orig[i] : chars[Math.floor(Math.random() * chars.length)]).join('');
-          if (iter >= orig.length) clearInterval(el.timer);
-          iter += 0.5;
-        }, 25);
-      });
-    });
-
-    // 5. 電路節點粒子連線背景
-    const canvas = document.getElementById('circuit-canvas');
-    const ctx = canvas.getContext('2d');
-    let nodes = [];
-    const mouse = { x: null, y: null };
-
-    function resize() {
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resize);
-    resize();
-    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
-
-    for (let i = 0; i < 55; i++) {
-      nodes.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 0.6,
-        vy: (Math.random() - 0.5) * 0.6
-      });
-    }
-
-    function draw() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      const isBlue = document.body.classList.contains('blueprint-mode');
-      const color = isBlue ? '255, 255, 255' : '0, 240, 255';
-
-      nodes.forEach((n, i) => {
-        n.x += n.vx; n.y += n.vy;
-        if (n.x < 0 || n.x > canvas.width) n.vx *= -1;
-        if (n.y < 0 || n.y > canvas.height) n.vy *= -1;
-
-        ctx.fillStyle = `rgba(${color}, 0.6)`;
-        ctx.fillRect(n.x - 1.5, n.y - 1.5, 3, 3); // 方形電路焊點
-
-        for (let j = i + 1; j < nodes.length; j++) {
-          const dist = Math.hypot(n.x - nodes[j].x, n.y - nodes[j].y);
-          if (dist < 110) {
-            ctx.strokeStyle = `rgba(${color}, ${(1 - dist / 110) * 0.25})`;
-            ctx.lineWidth = 0.8;
-            ctx.beginPath();
-            ctx.moveTo(n.x, n.y);
-            ctx.lineTo(nodes[j].x, nodes[j].y);
-            ctx.stroke();
-          }
-        }
-        if (mouse.x) {
-          const mDist = Math.hypot(n.x - mouse.x, n.y - mouse.y);
-          if (mDist < 160) {
-            ctx.strokeStyle = `rgba(${color}, ${(1 - mDist / 160) * 0.7})`;
-            ctx.beginPath();
-            ctx.moveTo(n.x, n.y);
-            ctx.lineTo(mouse.x, mouse.y);
-            ctx.stroke();
-          }
-        }
-      });
-      requestAnimationFrame(draw);
-    }
-    draw();
-  </script>
+  <footer>SYSTEM STATUS: NORMAL // © 2026 【學校/團體名稱】機器人研究社</footer>
+  <script src="script.js"></script>
 </body>
 </html>
