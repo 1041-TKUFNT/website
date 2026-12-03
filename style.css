@@ -374,3 +374,24 @@ footer {
   font-size: 0.9rem;
   font-weight: bold;
 }
+/* ===== 營隊頁面專屬樣式 ===== */
+.camp-hero {
+  text-align: center;
+  padding: 48px 24px;
+  background: var(--card-bg);
+  border: 1px solid rgba(0, 240, 255, 0.25);
+  border-radius: 12px;
+  position: relative;
+}
+.camp-info-list {
+  list-style: none;
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+.camp-info-list strong {
+  color: var(--text);
+}
