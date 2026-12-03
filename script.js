@@ -192,3 +192,82 @@ if (lockAgainBtn) {
     checkMemberAuth();
   });
 }
+// ===== 1. 精選競賽截止日自動倒數計算 =====
+document.querySelectorAll('.comp-card').forEach(card => {
+  const deadlineStr = card.dataset.deadline;
+  const badge = card.querySelector('.countdown-badge');
+  if (!deadlineStr || !badge) return;
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const deadline = new Date(deadlineStr);
+  const diffDays = Math.ceil((deadline - today) / (1000 * 60 * 60 * 24));
+
+  if (diffDays < 0) {
+    badge.textContent = '本屆已截止 / 關注下屆';
+    badge.classList.add('expired');
+  } else if (diffDays <= 30) {
+    badge.textContent = `🔥 剩餘 ${diffDays} 天截止`;
+    badge.classList.add('urgent');
+  } else {
+    badge.textContent = `開放中（剩 ${diffDays} 天）`;
+  }
+});
+
+// ===== 2. 全自動即時抓取最新機器人競賽情報（Google News RSS -> JSON） =====
+const liveFeedContainer = document.getElementById('live-comp-feed');
+const liveStatusEl = document.getElementById('live-feed-status');
+
+async function fetchLiveCompetitions(keyword = '台灣 機器人 競賽 報名') {
+  if (!liveFeedContainer || !liveStatusEl) return;
+  liveStatusEl.textContent = `⏳ 正在掃描「${keyword}」最新公告...`;
+  liveFeedContainer.innerHTML = '';
+
+  const rssUrl = `https://news.google.com/rss/search?q=${encodeURIComponent(keyword)}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant`;
+  const apiUrl = `https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rssUrl)}`;
+
+  try {
+    const response = await fetch(apiUrl);
+    const data = await response.json();
+
+    if (data.status === 'ok' && data.items && data.items.length > 0) {
+      liveStatusEl.textContent = `✅ 已自動同步最新 ${Math.min(data.items.length, 6)} 筆相關競賽動態：`;
+      
+      data.items.slice(0, 6).forEach(item => {
+        const pubDate = item.pubDate ? item.pubDate.split(' ')[0] : '近期公告';
+        // 清理標題中多餘的媒體後綴
+        const cleanTitle = item.title.replace(/\s-\s[^-]+$/, '');
+        const sourceName = item.author || '競賽情報網';
+
+        const card = document.createElement('a');
+        card.href = item.link;
+        card.target = '_blank';
+        card.className = 'mech-card';
+        card.innerHTML = `
+          <div class="card-content">
+            <span class="module-id">AUTO-SYNC // ${pubDate}</span>
+            <h3 style="font-size: 1.12rem;">${cleanTitle}</h3>
+            <p style="font-size: 0.85rem; margin-top: 8px;">情報來源：${sourceName}</p>
+          </div>
+          <span class="resource-link-text">查看詳細公告與簡章 ↗</span>
+        `;
+        liveFeedContainer.appendChild(card);
+      });
+    } else {
+      liveStatusEl.textContent = '⚠ 目前暫無新的自動抓取結果，請參考上方精選賽事或點擊獎金獵人查詢。';
+    }
+  } catch (err) {
+    liveStatusEl.innerHTML = '⚠ 自動雷達連線受限，可直接前往 <a href="https://bhuntr.com/tw/competitions?q=機器人" target="_blank" style="color:var(--primary);">獎金獵人機器人競賽專區 ↗</a> 查看最新比賽。';
+  }
+}
+
+if (liveFeedContainer) {
+  fetchLiveCompetitions();
+  document.querySelectorAll('.feed-filters .mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.feed-filters .mode-btn').forEach(b => b.classList.remove('active-filter'));
+      btn.classList.add('active-filter');
+      fetchLiveCompetitions(btn.dataset.query);
+    });
+  });
+}
