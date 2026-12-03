@@ -29,36 +29,107 @@
       <h2>社課講義與開源資料庫 // DATA HUB</h2>
     </div>
     <p style="color: var(--muted); margin-bottom: 24px;">
-      所有社課教材、開源專案程式碼與社辦硬體設備借用表單皆彙整於此。
+      請選擇權限層級瀏覽教材：公開區提供體驗課與環境安裝教學；完整進階講義與專題原始碼請切換至社員專區。
     </p>
 
-    <div class="grid">
-      <a href="https://github.com" target="_blank" class="mech-card">
-        <div class="card-content">
-          <span class="module-id">REPO // SOURCE CODE</span>
-          <h3>GitHub 社團開源程式庫</h3>
-          <p>收錄歷屆社課範例程式碼（Arduino / Python / ROS 2）以及競賽機器人完整專案原始碼。</p>
-        </div>
-        <span class="resource-link-text">前往 GitHub Organization →</span>
-      </a>
+    <!-- 權限分類切換按鈕 -->
+    <div class="access-tabs">
+      <button class="tab-btn active" data-target="public-zone">
+        🌐 公開資源 // PUBLIC ACCESS
+      </button>
+      <button class="tab-btn" data-target="member-zone">
+        🔒 社員專區 // MEMBER ONLY
+      </button>
+    </div>
 
-      <a href="https://drive.google.com" target="_blank" class="mech-card">
-        <div class="card-content">
-          <span class="module-id">DOCS // SLIDES & PDF</span>
-          <h3>社課簡報與教學講義</h3>
-          <p>每週社課投影片、軟體安裝懶人包（IDE、驅動程式、CAD 軟體）與課後練習題解答。</p>
-        </div>
-        <span class="resource-link-text">開啟 Google 雲端硬碟 →</span>
-      </a>
+    <!-- ===== 區域 A：公開資源（所有人皆可直接點擊） ===== -->
+    <div id="public-zone" class="zone-panel active">
+      <div class="grid">
+        <a href="https://drive.google.com" target="_blank" class="mech-card">
+          <div class="card-content">
+            <span class="module-id">PUBLIC // STARTER KIT</span>
+            <h3>新手開發環境安裝懶人包</h3>
+            <p>包含 Arduino IDE、VS Code、Python 與 CH340 驅動程式圖文安裝指南，入社前即可自行預習。</p>
+          </div>
+          <span class="resource-link-text">開啟公開安裝手冊 →</span>
+        </a>
 
-      <a href="https://forms.google.com" target="_blank" class="mech-card">
-        <div class="card-content">
-          <span class="module-id">HARDWARE // INVENTORY</span>
-          <h3>社辦零件與開發板借用</h3>
-          <p>查詢現有感測器、伺服馬達、ESP32 開發板與工具庫存，線上登記即可至社辦領取。</p>
+        <a href="https://drive.google.com" target="_blank" class="mech-card">
+          <div class="card-content">
+            <span class="module-id">PUBLIC // OPEN SLIDES</span>
+            <h3>期初體驗課 & 基礎入門簡報</h3>
+            <p>開放給全校同學瀏覽的機器人概論、感測器原理與基礎電路接線投影片。</p>
+          </div>
+          <span class="resource-link-text">瀏覽公開簡報 →</span>
+        </a>
+
+        <a href="https://github.com" target="_blank" class="mech-card">
+          <div class="card-content">
+            <span class="module-id">PUBLIC // DEMO CODE</span>
+            <h3>公開範例程式庫（入門版）</h3>
+            <p>收錄 LED 控制、超音波測距、藍牙遙控小車等基礎開源範例程式碼。</p>
+          </div>
+          <span class="resource-link-text">前往 GitHub 公開庫 →</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- ===== 區域 B：社員專區（需輸入社員通行碼解鎖） ===== -->
+    <div id="member-zone" class="zone-panel">
+      
+      <!-- 密碼驗證鎖定畫面 -->
+      <div id="member-lock-box" class="lock-box">
+        <div class="hud-tag" style="margin-bottom: 12px;">RESTRICTED AREA // SECURITY CHECK</div>
+        <h3>請輸入本學期社員通行碼</h3>
+        <p style="color: var(--muted); font-size: 0.9rem; margin: 8px 0 20px;">
+          通行碼已公布於社團 Discord 公告頻道與第一堂社課黑板（預設測試密碼：<code>ROBO2026</code>）
+        </p>
+        <div class="passcode-form">
+          <input type="password" id="member-passcode" placeholder="輸入社員通行碼..." />
+          <button id="unlock-btn" class="btn-primary">驗證解鎖</button>
         </div>
-        <span class="resource-link-text">填寫器材借用登記表 →</span>
-      </a>
+        <p id="passcode-error" style="color: #f87171; font-size: 0.85rem; margin-top: 10px; display: none;">
+          ⚠ 通行碼錯誤，請確認大小寫或向幹部查詢。
+        </p>
+      </div>
+
+      <!-- 解鎖後顯示的社員專屬內容 -->
+      <div id="member-content" style="display: none;">
+        <div class="member-banner">
+          <span>✅ 社員權限已驗證（MEMBER VERIFIED）</span>
+          <button id="lock-again-btn" class="mode-btn">重新鎖定</button>
+        </div>
+
+        <div class="grid">
+          <a href="https://drive.google.com" target="_blank" class="mech-card">
+            <div class="card-content">
+              <span class="module-id">MEMBER // FULL LECTURES</span>
+              <h3>完整學期社課簡報與錄影</h3>
+              <p>每週社課完整投影片、PID 演算法推導筆記、ROS 2 實戰講義與課堂實作錄影回放。</p>
+            </div>
+            <span class="resource-link-text">開啟社員雲端硬碟 →</span>
+          </a>
+
+          <a href="https://github.com" target="_blank" class="mech-card">
+            <div class="card-content">
+              <span class="module-id">MEMBER // PRIVATE REPO</span>
+              <h3>競賽專題與進階原始碼庫</h3>
+              <p>收錄全向輪 SLAM 建圖、六軸機械手臂逆向運動學、OpenCV 視覺追蹤完整專案原始碼。</p>
+            </div>
+            <span class="resource-link-text">存取社員專屬 Repo →</span>
+          </a>
+
+          <a href="https://forms.google.com" target="_blank" class="mech-card">
+            <div class="card-content">
+              <span class="module-id">MEMBER // HARDWARE</span>
+              <h3>社辦零件、開發板與工具借用</h3>
+              <p>線上查詢現有 ESP32、LiDAR 光達、伺服馬達與 3D 列印機預約狀態，登記即可領取。</p>
+            </div>
+            <span class="resource-link-text">填寫社員器材借用單 →</span>
+          </a>
+        </div>
+      </div>
+
     </div>
   </main>
 
