@@ -18,19 +18,37 @@ if (headerEl && navEl && !document.querySelector('.mobile-menu-btn')) {
   });
 }
 
-// 1. 工程藍圖視角切換（使用 localStorage 記住跨頁面狀態）
+// 1. 三種視覺主題循環切換（機甲夜視 -> 藍圖視角 -> 明亮實驗室）
+const THEMES = [
+  { id: 'dark', className: '', nextLabel: '📐 切換藍圖視角' },
+  { id: 'blueprint', className: 'blueprint-mode', nextLabel: '☀️ 切換明亮實驗室' },
+  { id: 'light', className: 'lab-light-mode', nextLabel: '🌑 返回機甲夜視' }
+];
+
 const toggleBtn = document.getElementById('blueprint-toggle');
-if (localStorage.getItem('blueprint') === 'on') {
-  document.body.classList.add('blueprint-mode');
-  if (toggleBtn) toggleBtn.textContent = '返回機甲夜視';
+let currentThemeIndex = parseInt(localStorage.getItem('tku_theme_index') || '0', 10);
+if (isNaN(currentThemeIndex) || currentThemeIndex < 0 || currentThemeIndex >= THEMES.length) {
+  currentThemeIndex = 0;
 }
+
+function applyTheme(index) {
+  document.body.classList.remove('blueprint-mode', 'lab-light-mode');
+  const theme = THEMES[index];
+  if (theme.className) {
+    document.body.classList.add(theme.className);
+  }
+  if (toggleBtn) {
+    toggleBtn.textContent = theme.nextLabel;
+  }
+  localStorage.setItem('tku_theme_index', index.toString());
+}
+
+applyTheme(currentThemeIndex);
 
 if (toggleBtn) {
   toggleBtn.addEventListener('click', () => {
-    document.body.classList.toggle('blueprint-mode');
-    const isBlue = document.body.classList.contains('blueprint-mode');
-    localStorage.setItem('blueprint', isBlue ? 'on' : 'off');
-    toggleBtn.textContent = isBlue ? '返回機甲夜視' : '切換藍圖視角';
+    currentThemeIndex = (currentThemeIndex + 1) % THEMES.length;
+    applyTheme(currentThemeIndex);
   });
 }
 
@@ -110,7 +128,7 @@ document.querySelectorAll('.scramble').forEach(el => {
   });
 });
 
-// 6. 電路節點粒子連線背景
+// 6. 電路節點粒子連線背景（自動配合三種主題顏色）
 const canvas = document.getElementById('circuit-canvas');
 if (canvas) {
   const ctx = canvas.getContext('2d');
@@ -139,8 +157,12 @@ if (canvas) {
 
   function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    const isBlue = document.body.classList.contains('blueprint-mode');
-    const color = isBlue ? '255, 255, 255' : '0, 240, 255';
+    let color = '0, 240, 255'; // 預設機甲青藍
+    if (document.body.classList.contains('blueprint-mode')) {
+      color = '255, 255, 255'; // 藍圖純白
+    } else if (document.body.classList.contains('lab-light-mode')) {
+      color = '2, 132, 199';   // 明亮實驗室科技深藍
+    }
 
     nodes.forEach((n, i) => {
       n.x += n.vx;
