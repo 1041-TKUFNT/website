@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>社課時間表 | 淡江機器人研究社</title>
+  <title>社課時間表 | 淡江大學機器人研究社</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,12 +15,12 @@
       <span class="scramble" data-text="TKU FNT ROBOTICS">TKU FNT ROBOTICS</span>
     </a>
     <nav>
-      <a href="index.html">首頁與領域</a>
-      <a href="schedule.html"class="active">社課時間表</a>
+      <a href="index.html">首頁與近期社課</a>
+      <a href="schedule.html" class="active">完整社課表</a>
       <a href="resources.html">講義與程式庫</a>
       <a href="competitions.html">專題競賽</a>
       <a href="camp.html">機器人營隊</a>
-      <a href="faq.html">常見問題 / 入社</a>
+      <a href="faq.html">入社資訊 / FAQ</a>
       <button class="mode-btn" id="blueprint-toggle">切換藍圖視角</button>
     </nav>
   </header>
@@ -28,119 +28,267 @@
   <main>
     <div class="sec-header">
       <span class="sec-code">[02]</span>
-      <h2>115-1 學期社課行事曆 // MISSION SCHEDULE</h2>
+      <h2>社課行事曆與歷屆紀錄 // MISSION SCHEDULE</h2>
     </div>
-    <p style="color: var(--muted); margin-bottom: 24px;">
-      固定社課時間為<strong>每週四 19:00 – 21:30</strong>（不用害羞、不用怕沒基礎，帶著想來玩看看的心就可以！），最新動態同步於官方 IG：<a href="https://www.instagram.com/tku_fnt" target="_blank" style="color: var(--primary);">@tku_fnt</a>
+    <p style="color: var(--muted); margin-bottom: 22px;">
+      可切換檢視「當期與下學期社課規劃」或「歷屆社課紀錄」。最新異動同步公告於官方 IG：<a href="https://www.instagram.com/tku_fnt" target="_blank" style="color: var(--primary);">@tku_fnt</a>
     </p>
 
-    <div class="table-wrapper">
-      <table class="schedule-table">
-        <thead>
-          <tr>
-            <th>週次 / 日期</th>
-            <th>課程與活動主題</th>
-            <th>時間</th>
-            <th>地點</th>
-            <th>類型 / 備註</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="week-badge">W01</span> 10/08 (四)</td>
-            <td><strong>第一堂社課｜FUSION 360</strong></td>
-            <td>19:00 – 21:30</td>
-            <td>E217</td>
-            <td><span class="status-pill">公開體驗課</span></td>
-          </tr>
-          <tr>
-            <td><span class="week-badge">W02</span> 10/15 (四)</td>
-            <td><strong>雷射切割</strong></td>
-            <td>19:00 – 21:30</td>
-            <td>E217</td>
-            <td><span class="status-pill upcoming">社員實作課</span></td>
-          </tr>
-          <tr>
-            <td><span class="week-badge">W03</span> 10/22 (四)</td>
-            <td><strong>3D 列印（一）</strong></td>
-            <td>19:00 – 21:30</td>
-            <td>E217</td>
-            <td><span class="status-pill upcoming">社員實作課</span></td>
-          </tr>
-          <tr>
-            <td><span class="week-badge">W04</span> 10/29 (四)</td>
-            <td><strong>3D 列印（二）</strong></td>
-            <td>19:00 – 21:30</td>
-            <td>E217</td>
-            <td><span class="status-pill upcoming">社員實作課</span></td>
-          </tr>
-          <tr>
-            <td><span class="week-badge">W05</span> 11/05 (四)</td>
-            <td><strong>期中社大</strong></td>
-            <td>19:00 – 21:30</td>
-            <td>E312</td>
-            <td><span class="status-pill">全體社員大會</span></td>
-          </tr>
-          <tr>
-            <td><span class="week-badge">W06</span> 11/12 (四)</td>
-            <td><strong>資訊週</strong></td>
-            <td>—</td>
-            <td>依社團公告</td>
-            <td><span class="status-pill upcoming">特別活動</span></td>
-          </tr>
-          <tr>
-            <td><span class="week-badge">W07</span> 11/19 (四)</td>
-            <td style="color: var(--muted);">考試週休息（暫停社課一次）</td>
-            <td>—</td>
-            <td>—</td>
-            <td><span style="color: var(--muted); font-size: 0.85rem;">休息週</span></td>
-          </tr>
-          <tr>
-            <td><span class="week-badge">W08</span> 11/26 (四)</td>
-            <td style="color: var(--muted);">考試週休息（暫停社課一次）</td>
-            <td>—</td>
-            <td>—</td>
-            <td><span style="color: var(--muted); font-size: 0.85rem;">休息週</span></td>
-          </tr>
-          <tr>
-            <td><span class="week-badge">W09</span> 12/03 (四)</td>
-            <td><strong>ARDUINO 自走車（一）</strong></td>
-            <td>19:00 – 21:30</td>
-            <td>E217</td>
-            <td><span class="status-pill upcoming">社員實作課</span></td>
-          </tr>
-          <tr>
-            <td><span class="week-badge">W10</span> 12/10 (四)</td>
-            <td><strong>ARDUINO 自走車（二）</strong></td>
-            <td>19:00 – 21:30</td>
-            <td>E217</td>
-            <td><span class="status-pill upcoming">社員實作課</span></td>
-          </tr>
-          <tr>
-            <td><span class="week-badge">W11</span> 12/17 (四)</td>
-            <td><strong>ARDUINO 自走車（三）</strong></td>
-            <td>19:00 – 21:30</td>
-            <td>E217</td>
-            <td><span class="status-pill upcoming">社員實作課</span></td>
-          </tr>
-          <tr>
-            <td><span class="week-badge">W12</span> 12/24 (四)</td>
-            <td><strong>期末社大</strong></td>
-            <td>19:00 – 21:30</td>
-            <td>依社團公告</td>
-            <td><span class="status-pill">全體社員大會</span></td>
-          </tr>
-        </tbody>
-      </table>
+    <!-- 當期 / 歷屆分頁切換按鈕（沿用全站現有 tab-btn 樣式，免改 CSS） -->
+    <div class="access-tabs">
+      <button class="tab-btn active" data-target="current-schedule">
+        🔥 當期與下期社課（115-1 期末 & 115-2 規劃）
+      </button>
+      <button class="tab-btn" data-target="archive-schedule">
+        📚 歷屆社課紀錄（115-1 完整歸檔）
+      </button>
+    </div>
+
+    <!-- =========================================================
+         分頁一：當期（115-1 剩餘場次 + 115-2 共 9 場預告）
+         ========================================================= -->
+    <div id="current-schedule" class="zone-panel active">
+      
+      <!-- 115-1 本學期剩餘場次 -->
+      <h3 style="color: var(--primary); font-size: 1.1rem; margin-bottom: 12px;">
+        ▶ 115-1 學期剩餘社課（每週四 19:00 – 21:30）
+      </h3>
+      <div class="table-wrapper" style="margin-bottom: 36px;">
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th>週次 / 日期</th>
+              <th>課程與活動主題</th>
+              <th>時間</th>
+              <th>地點</th>
+              <th>狀態</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="week-badge">W10</span> 12/10 (四)</td>
+              <td><strong>ARDUINO 自走車（二）</strong></td>
+              <td>19:00 – 21:30</td>
+              <td>E217</td>
+              <td><span class="status-pill">即將進行</span></td>
+            </tr>
+            <tr>
+              <td><span class="week-badge">W11</span> 12/17 (四)</td>
+              <td><strong>ARDUINO 自走車（三）</strong></td>
+              <td>19:00 – 21:30</td>
+              <td>E217</td>
+              <td><span class="status-pill upcoming">社員實作課</span></td>
+            </tr>
+            <tr>
+              <td><span class="week-badge">W12</span> 12/24 (四)</td>
+              <td><strong>期末社大</strong></td>
+              <td>19:00 – 21:30</td>
+              <td>待公告</td>
+              <td><span class="status-pill upcoming">全體社員大會</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 115-2 下學期 9 場活動預告 -->
+      <h3 style="color: var(--secondary); font-size: 1.1rem; margin-bottom: 12px;">
+        ▶ 115-2 學期社課規劃（共 9 場實作與活動）
+      </h3>
+      <div class="table-wrapper">
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th>場次 / 日期</th>
+              <th>課程與活動主題</th>
+              <th>時間</th>
+              <th>地點</th>
+              <th>備註</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="week-badge">01</span> 03/04</td>
+              <td><strong>電路基礎與實戰焊接</strong></td>
+              <td>待公告</td>
+              <td>待公告</td>
+              <td><span class="status-pill">零基礎體驗</span></td>
+            </tr>
+            <tr>
+              <td><span class="week-badge">02</span> 03/11</td>
+              <td><strong>AI 視覺辨識相機</strong></td>
+              <td>待公告</td>
+              <td>待公告</td>
+              <td><span class="status-pill upcoming">實作課程</span></td>
+            </tr>
+            <tr>
+              <td><span class="week-badge">03</span> 03/18</td>
+              <td><strong>多軸機械手臂控制</strong></td>
+              <td>待公告</td>
+              <td>待公告</td>
+              <td><span class="status-pill upcoming">實作課程</span></td>
+            </tr>
+            <tr>
+              <td><span class="week-badge">04</span> 03/25</td>
+              <td><strong>物聯網手機小氣象站</strong></td>
+              <td>待公告</td>
+              <td>待公告</td>
+              <td><span class="status-pill upcoming">實作課程</span></td>
+            </tr>
+            <tr>
+              <td><span class="week-badge">05</span> 待公告</td>
+              <td><strong>115-2 第五場社課（主題待公告）</strong></td>
+              <td>待公告</td>
+              <td>待公告</td>
+              <td><span class="status-pill upcoming">籌備中</span></td>
+            </tr>
+            <tr>
+              <td><span class="week-badge">06</span> 待公告</td>
+              <td><strong>115-2 第六場社課（主題待公告）</strong></td>
+              <td>待公告</td>
+              <td>待公告</td>
+              <td><span class="status-pill upcoming">籌備中</span></td>
+            </tr>
+            <tr>
+              <td><span class="week-badge">07</span> 待公告</td>
+              <td><strong>115-2 第七場社課（主題待公告）</strong></td>
+              <td>待公告</td>
+              <td>待公告</td>
+              <td><span class="status-pill upcoming">籌備中</span></td>
+            </tr>
+            <tr>
+              <td><span class="week-badge">08</span> 待公告</td>
+              <td><strong>115-2 第八場社課（主題待公告）</strong></td>
+              <td>待公告</td>
+              <td>待公告</td>
+              <td><span class="status-pill upcoming">籌備中</span></td>
+            </tr>
+            <tr>
+              <td><span class="week-badge">09</span> 待公告</td>
+              <td><strong>115-2 第九場活動／期末社大（待公告）</strong></td>
+              <td>待公告</td>
+              <td>待公告</td>
+              <td><span class="status-pill upcoming">籌備中</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         分頁二：歷屆社課紀錄（115-1 完整歸檔）
+         ========================================================= -->
+    <div id="archive-schedule" class="zone-panel">
+      <h3 style="color: var(--primary); font-size: 1.1rem; margin-bottom: 12px;">
+        📁 115-1 學期完整社課紀錄（2026 年 10 月 – 12 月）
+      </h3>
+      <div class="table-wrapper">
+        <table class="schedule-table">
+          <thead>
+            <tr>
+              <th>週次 / 日期</th>
+              <th>課程與活動主題</th>
+              <th>時間</th>
+              <th>地點</th>
+              <th>類型</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="week-badge">W01</span> 10/08 (四)</td>
+              <td><strong>第一堂社課｜FUSION 360</strong></td>
+              <td>19:00 – 21:30</td>
+              <td>E217</td>
+              <td><span class="status-pill">公開體驗課</span></td>
+            </tr>
+            <tr>
+              <td><span class="week-badge">W02</span> 10/15 (四)</td>
+              <td><strong>雷射切割</strong></td>
+              <td>19:00 – 21:30</td>
+              <td>E217</td>
+              <td><span class="status-pill upcoming">社員實作課</span></td>
+            </tr>
+            <tr>
+              <td><span class="week-badge">W03</span> 10/22 (四)</td>
+              <td><strong>3D 列印（一）</strong></td>
+              <td>19:00 – 21:30</td>
+              <td>E217</td>
+              <td><span class="status-pill upcoming">社員實作課</span></td>
+            </tr>
+            <tr>
+              <td><span class="week-badge">W04</span> 10/29 (四)</td>
+              <td><strong>3D 列印（二）</strong></td>
+              <td>19:00 – 21:30</td>
+              <td>E217</td>
+              <td><span class="status-pill upcoming">社員實作課</span></td>
+            </tr>
+            <tr>
+              <td><span class="week-badge">W05</span> 11/05 (四)</td>
+              <td><strong>期中社大</strong></td>
+              <td>19:00 – 21:30</td>
+              <td>E312</td>
+              <td><span class="status-pill">全體社員大會</span></td>
+            </tr>
+            <tr>
+              <td><span class="week-badge">W06</span> 11/12 (四)</td>
+              <td><strong>資訊週</strong></td>
+              <td>—</td>
+              <td>社團攤位</td>
+              <td><span class="status-pill upcoming">特別活動</span></td>
+            </tr>
+            <tr>
+              <td><span class="week-badge">W07</span> 11/19 (四)</td>
+              <td style="color: var(--muted);">考試週休息（暫停社課一次）</td>
+              <td>—</td>
+              <td>—</td>
+              <td><span style="color: var(--muted); font-size: 0.85rem;">休息週</span></td>
+            </tr>
+            <tr>
+              <td><span class="week-badge">W08</span> 11/26 (四)</td>
+              <td style="color: var(--muted);">考試週休息（暫停社課一次）</td>
+              <td>—</td>
+              <td>—</td>
+              <td><span style="color: var(--muted); font-size: 0.85rem;">休息週</span></td>
+            </tr>
+            <tr>
+              <td><span class="week-badge">W09</span> 12/03 (四)</td>
+              <td><strong>ARDUINO 自走車（一）</strong></td>
+              <td>19:00 – 21:30</td>
+              <td>E217</td>
+              <td><span class="status-pill upcoming">社員實作課</span></td>
+            </tr>
+            <tr>
+              <td><span class="week-badge">W10</span> 12/10 (四)</td>
+              <td><strong>ARDUINO 自走車（二）</strong></td>
+              <td>19:00 – 21:30</td>
+              <td>E217</td>
+              <td><span class="status-pill upcoming">社員實作課</span></td>
+            </tr>
+            <tr>
+              <td><span class="week-badge">W11</span> 12/17 (四)</td>
+              <td><strong>ARDUINO 自走車（三）</strong></td>
+              <td>19:00 – 21:30</td>
+              <td>E217</td>
+              <td><span class="status-pill upcoming">社員實作課</span></td>
+            </tr>
+            <tr>
+              <td><span class="week-badge">W12</span> 12/24 (四)</td>
+              <td><strong>期末社大</strong></td>
+              <td>19:00 – 21:30</td>
+              <td>待公告</td>
+              <td><span class="status-pill">全體社員大會</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
 
     <div style="margin-top: 32px; text-align: center; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
-      <a href="https://www.instagram.com/tku_fnt" target="_blank" class="btn-outline">前往 IG @tku_fnt 查看最新貼文 ↗</a>
-      <a href="resources.html" class="btn-primary">前往下載社課簡報與程式碼 →</a>
+      <a href="https://www.instagram.com/tku_fnt" target="_blank" class="btn-primary">私訊官方 IG @tku_fnt 詢問入社 ↗</a>
+      <a href="faq.html" class="btn-outline">查看社費與入社說明 →</a>
     </div>
   </main>
 
-  <footer>SYSTEM STATUS: NORMAL // © 2026 淡江機器人研究社 (@tku_fnt)</footer>
+  <footer>SYSTEM STATUS: NORMAL // © 2026 淡江大學機器人研究社 (@tku_fnt)</footer>
   <script src="script.js"></script>
 </body>
 </html>
