@@ -1,2 +1,3 @@
 User-agent: *
-Disallow: /setup.html
+Disallow: /test.html
+Disallow: /draft.html
