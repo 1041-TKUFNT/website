@@ -211,6 +211,147 @@ main {
   font-weight: 600;
 }
 
+/* =====================================================================
+   首頁互動式 8-Bit LED 邏輯實驗板
+   ===================================================================== */
+.led-workbench {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 2px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow-hard);
+  margin-bottom: 44px;
+}
+.led-wb-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 18px;
+  border-bottom: 1.5px solid var(--border);
+}
+.led-wb-title {
+  font-size: 0.88rem;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.led-readout {
+  font-size: 0.82rem;
+  font-weight: 800;
+  background: var(--terminal-bg);
+  color: var(--terminal-text);
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+}
+.led-bank {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+.led-unit {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 2px;
+  padding: 12px 6px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.1s, border-color 0.15s;
+  user-select: none;
+}
+.led-unit:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+.led-unit:active {
+  transform: translateY(1px);
+}
+.led-bulb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #272a33;
+  border: 2px solid #404552;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+  transition: all 0.15s ease;
+}
+body.blueprint-mode .led-bulb {
+  background: #e4e4e7;
+  border-color: #71717a;
+  box-shadow: none;
+}
+/* 亮燈狀態（支援琥珀金、防焊綠、警示紅三種真實 LED 色光） */
+.led-unit.on[data-color="amber"] .led-bulb {
+  background: #fbbf24;
+  border-color: #fef08a;
+  box-shadow: 0 0 14px #f59e0b, 0 0 28px rgba(245, 158, 11, 0.55), inset 0 0 6px #ffffff;
+}
+.led-unit.on[data-color="green"] .led-bulb {
+  background: #10b981;
+  border-color: #a7f3d0;
+  box-shadow: 0 0 14px #10b981, 0 0 28px rgba(16, 185, 129, 0.55), inset 0 0 6px #ffffff;
+}
+.led-unit.on[data-color="red"] .led-bulb {
+  background: #ef4444;
+  border-color: #fecaca;
+  box-shadow: 0 0 14px #ef4444, 0 0 28px rgba(239, 68, 68, 0.55), inset 0 0 6px #ffffff;
+}
+body.blueprint-mode .led-unit.on .led-bulb {
+  box-shadow: 0 0 0 3px rgba(217, 78, 31, 0.25);
+}
+.led-pin-label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+.led-unit.on .led-pin-label {
+  color: var(--text);
+}
+.led-state-tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.led-unit.on .led-state-tag {
+  background: var(--primary);
+  color: #111215;
+  border-color: var(--primary);
+}
+body.blueprint-mode .led-unit.on .led-state-tag {
+  color: #ffffff;
+}
+.led-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.led-btn-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.led-code-preview {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
 /* 工業標籤與按鈕 */
 .hud-tag {
   display: inline-block;
@@ -571,6 +712,11 @@ footer {
 
   .hero-compact { grid-template-columns: 1fr; gap: 22px; padding-top: 8px; }
   .hero-photo-box img { height: 220px; }
+
+  .led-bank {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
 
   .table-wrapper { background: transparent; border: none; box-shadow: none; overflow: visible; }
   .schedule-table, .schedule-table tbody, .schedule-table tr, .schedule-table td { display: block; width: 100%; }
