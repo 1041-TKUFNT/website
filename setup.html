@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>課前開發環境安裝 | 淡江大學機器人研究社</title>
-  <link rel="stylesheet" href="style.css?v=13">
+  <link rel="stylesheet" href="style.css?v=14">
   <style>
     .step-badge {
       display: inline-block;
@@ -109,8 +109,7 @@
     <nav>
       <a href="index.html">首頁總覽</a>
       <a href="schedule.html">社課行事曆</a>
-      <a href="setup.html" class="active">課前環境安裝</a>
-      <a href="resources.html">社務與資料庫</a>
+      <a href="resources.html" class="active">社務與資料庫</a>
       <a href="competitions.html">專題與競賽</a>
       <a href="camp.html">暑期營隊</a>
       <a href="news.html">創客靈感庫</a>
@@ -120,6 +119,12 @@
   </header>
 
   <main>
+    <div style="margin-bottom: 18px;">
+      <a href="resources.html" class="mode-btn" style="text-decoration: none; display: inline-block;">
+        ← 返回社務與學習資料庫
+      </a>
+    </div>
+
     <div class="hud-tag">PRE-WORKSHOP SETUP // ENVIRONMENT GUIDE</div>
     <h1 style="font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 900; margin-bottom: 12px;">
       課前開發環境安裝說明
@@ -152,10 +157,10 @@
         <div>
           <span class="step-badge">1-A // 主程式下載</span>
           <h3>下載並安裝 Arduino IDE 2.x</h3>
-          <p>請前往 Arduino 官方網站下載對應你電腦系統的最新版本（建議使用 2.3.x 以上版本）：</p>
+          <p>前往 Arduino 官方網站下載對應你電腦系統的最新版本（建議使用 2.3.x 以上版本）：</p>
           <ol class="step-list">
             <li><strong>Windows 使用者</strong>：選擇 <code>Win 10 and newer, 64 bits</code>（ZIP 或 MSI 安裝檔皆可）。</li>
-            <li><strong>macOS 使用者</strong>：M1/M2/M3/M4 晶片請選 <code>Apple Silicon</code>；舊款 Intel 晶片請選 <code>Intel</code>。</li>
+            <li><strong>macOS 使用者</strong>：M1/M2/M3/M4 晶片請選 <code>Apple Silicon</code>；舊款 Intel 晶片選 <code>Intel</code>。</li>
             <li>安裝過程中若跳出「是否安裝 USB 驅動程式」，請一律點選<strong>安裝 / 允許</strong>。</li>
           </ol>
         </div>
@@ -168,7 +173,7 @@
         <div>
           <span class="step-badge">1-B // ESP32 開發板支援</span>
           <h3>匯入 ESP32 開發板管理員網址</h3>
-          <p>社團物聯網與機器人專題主要使用 ESP32 開發板，請先在 IDE 內加入開發板網址：</p>
+          <p>社團物聯網與機器人專題主要使用 ESP32 開發板，請先在 IDE 內新增開發板網址：</p>
           <ol class="step-list">
             <li>開啟 Arduino IDE → 點選左上角 <strong>檔案 (File) → 偏好設定 (Preferences)</strong>。</li>
             <li>在「額外的開發板管理員網址」欄位貼上以下網址並按確定：</li>
@@ -295,7 +300,7 @@
   </main>
 
   <footer>WORKBENCH STATUS: ONLINE // © 2026 淡江大學機器人研究社 (@tku_fnt)</footer>
-  <script src="script.js?v=13"></script>
+  <script src="script.js?v=14"></script>
   <script>
     function copyUrl(elementId, btn) {
       const text = document.getElementById(elementId).textContent.trim();
