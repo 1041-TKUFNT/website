@@ -133,17 +133,8 @@ nav a {
   transition: all 0.15s;
   white-space: nowrap;
 }
-nav a:hover {
-  color: var(--text);
-  border-color: var(--border);
-  background: var(--surface);
-}
-nav a.active {
-  color: #111215;
-  background: var(--primary);
-  border-color: var(--primary);
-  font-weight: 800;
-}
+nav a:hover { color: var(--text); border-color: var(--border); background: var(--surface); }
+nav a.active { color: #111215; background: var(--primary); border-color: var(--primary); font-weight: 800; }
 body.blueprint-mode nav a.active { color: #ffffff; }
 
 .mode-btn {
@@ -192,6 +183,9 @@ main {
   padding-left: 16px;
 }
 
+/* =====================================================================
+   首屏右側：5mm 砲彈型 LED 節慶與裝飾燈飾實驗台
+   ===================================================================== */
 .led-workbench {
   background: var(--surface);
   border: 1.5px solid var(--border);
@@ -199,6 +193,36 @@ main {
   padding: 18px;
   box-shadow: var(--shadow-hard);
   width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 燈串連接銅線裝飾（在四顆 LED 之間形成燈串感） */
+.led-bank {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+  position: relative;
+}
+
+.led-bank::before {
+  content: "";
+  position: absolute;
+  top: 48px;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--primary) 0px,
+    var(--primary) 6px,
+    transparent 6px,
+    transparent 10px
+  );
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 0;
 }
 
 .led-wb-header {
@@ -220,20 +244,13 @@ main {
 }
 
 .led-readout {
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 800;
   background: var(--terminal-bg);
   color: var(--terminal-text);
   padding: 4px 9px;
   border: 1px solid var(--border);
   border-radius: 2px;
-}
-
-.led-bank {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  margin-bottom: 14px;
 }
 
 .led-unit {
@@ -246,13 +263,15 @@ main {
   align-items: center;
   gap: 6px;
   cursor: pointer;
-  transition: transform 0.1s, border-color 0.15s;
+  transition: transform 0.1s, border-color 0.2s;
   user-select: none;
   position: relative;
+  z-index: 1;
 }
 .led-unit:hover { border-color: var(--primary); transform: translateY(-2px); }
 .led-unit:active { transform: translateY(1px); }
 
+/* 實體 5mm 砲彈型 LED 結構 */
 .led-component {
   display: flex;
   flex-direction: column;
@@ -268,7 +287,7 @@ main {
   border: 1.5px solid #525866;
   position: relative;
   overflow: hidden;
-  transition: all 0.15s ease;
+  transition: all 0.22s ease;
 }
 
 .led-dome::before {
@@ -300,7 +319,7 @@ main {
   border-radius: 2px;
   background: #3f4451;
   border: 1px solid #525866;
-  transition: all 0.15s ease;
+  transition: all 0.22s ease;
 }
 
 .led-legs {
@@ -333,6 +352,7 @@ body.blueprint-mode .led-dome {
 }
 body.blueprint-mode .led-rim { background: #d4d4d8; border-color: #3f3f46; }
 
+/* LED 亮燈色光（支援暖金、聖誕綠、喜慶紅、星光冰藍、萬聖紫） */
 .led-unit.on[data-color="amber"] .led-dome {
   background: radial-gradient(circle at 50% 62%, #ffffff 0%, #fef08a 30%, #f59e0b 75%, #b45309 100%);
   border-color: #fef08a;
@@ -353,7 +373,31 @@ body.blueprint-mode .led-rim { background: #d4d4d8; border-color: #3f3f46; }
   box-shadow: 0 0 16px #ef4444, 0 0 32px rgba(239, 68, 68, 0.55);
 }
 .led-unit.on[data-color="red"] .led-rim { background: #ef4444; border-color: #fecaca; }
+
+.led-unit.on[data-color="ice"] .led-dome {
+  background: radial-gradient(circle at 50% 62%, #ffffff 0%, #bae6fd 30%, #38bdf8 75%, #0284c7 100%);
+  border-color: #bae6fd;
+  box-shadow: 0 0 16px #38bdf8, 0 0 32px rgba(56, 189, 248, 0.55);
+}
+.led-unit.on[data-color="ice"] .led-rim { background: #38bdf8; border-color: #bae6fd; }
+
+.led-unit.on[data-color="purple"] .led-dome {
+  background: radial-gradient(circle at 50% 62%, #ffffff 0%, #e9d5ff 30%, #a855f7 75%, #6b21a8 100%);
+  border-color: #e9d5ff;
+  box-shadow: 0 0 16px #a855f7, 0 0 32px rgba(168, 85, 247, 0.55);
+}
+.led-unit.on[data-color="purple"] .led-rim { background: #a855f7; border-color: #e9d5ff; }
+
 .led-unit.on .led-dome::after { background: #ffffff; }
+
+/* PWM 呼吸燈動畫效果 */
+@keyframes pwm-breathe {
+  0%, 100% { filter: brightness(0.45); transform: scale(0.98); }
+  50% { filter: brightness(1.25); transform: scale(1.03); }
+}
+.led-workbench.breathing .led-unit.on .led-dome {
+  animation: pwm-breathe 2.2s ease-in-out infinite;
+}
 
 .led-pin-label { font-size: 0.76rem; font-weight: 800; color: var(--muted); }
 .led-unit.on .led-pin-label { color: var(--text); }
