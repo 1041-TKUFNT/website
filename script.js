@@ -556,110 +556,97 @@
     }
   }
 
-  // -------------------------------------------------------------------
-  // 10. 全站右下角「FNT-BOT 機器人電子寵物」互動問答助理
+// -------------------------------------------------------------------
+  // 10. 全站右下角「FNT-BOT 精緻機甲向量小寵物」互動問答助理
   // -------------------------------------------------------------------
   if (!document.getElementById('fnt-pet-widget')) {
     const petStyle = document.createElement('style');
     petStyle.textContent = `
       #fnt-pet-widget {
         position: fixed;
-        right: 22px;
-        bottom: 22px;
+        right: 24px;
+        bottom: 24px;
         z-index: 9999;
         font-family: inherit;
       }
       .fnt-pet-btn {
-        width: 64px;
-        height: 64px;
-        border-radius: 50%;
-        background: var(--surface, #181a1f);
-        border: 2.5px solid var(--primary, #e5a93c);
-        box-shadow: 0 6px 20px rgba(0,0,0,0.45);
+        width: 72px;
+        height: 72px;
+        border: none;
+        background: transparent;
+        padding: 0;
         cursor: pointer;
+        position: relative;
         display: flex;
-        flex-direction: column;
         align-items: center;
         justify-content: center;
-        position: relative;
-        animation: fntFloat 3s ease-in-out infinite;
-        transition: transform 0.2s ease;
+        filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.55));
+        animation: fntHover 3.2s ease-in-out infinite;
+        transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
       }
       .fnt-pet-btn:hover {
-        transform: scale(1.08);
+        transform: scale(1.1) rotate(-4deg);
       }
-      @keyframes fntFloat {
+      @keyframes fntHover {
         0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-6px); }
+        50% { transform: translateY(-7px); }
       }
-      .fnt-antenna {
-        width: 3px;
-        height: 8px;
-        background: var(--primary, #e5a93c);
-        position: absolute;
-        top: -9px;
+
+      /* SVG 內部微動畫：眨眼與天線呼吸燈 */
+      .fnt-svg-eye {
+        transform-origin: center;
+        transform-box: fill-box;
+        animation: fntSvgBlink 4.2s infinite;
       }
-      .fnt-antenna::after {
-        content: "";
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: #10b981;
-        box-shadow: 0 0 8px #10b981;
-        position: absolute;
-        top: -5px;
-        left: -2px;
+      @keyframes fntSvgBlink {
+        0%, 92%, 100% { transform: scaleY(1); }
+        96% { transform: scaleY(0.12); }
       }
-      .fnt-eyes {
-        display: flex;
-        gap: 10px;
-        margin-top: 2px;
+      .fnt-svg-beacon {
+        animation: fntBeaconPulse 1.8s ease-in-out infinite;
       }
-      .fnt-eye {
-        width: 9px;
-        height: 11px;
-        border-radius: 3px;
-        background: #38bdf8;
-        box-shadow: 0 0 8px #38bdf8;
-        animation: fntBlink 4s infinite;
+      @keyframes fntBeaconPulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.35; }
       }
-      @keyframes fntBlink {
-        0%, 94%, 100% { transform: scaleY(1); }
-        97% { transform: scaleY(0.1); }
-      }
-      .fnt-mouth {
-        width: 14px;
-        height: 4px;
-        border-bottom: 2px solid var(--primary, #e5a93c);
-        border-radius: 0 0 6px 6px;
-        margin-top: 5px;
-      }
+
       .fnt-pet-badge {
         position: absolute;
-        top: -6px;
-        left: -58px;
+        top: 2px;
+        left: -68px;
         background: var(--primary, #e5a93c);
         color: #111215;
         font-size: 0.72rem;
         font-weight: 900;
-        padding: 2px 8px;
-        border-radius: 10px;
+        padding: 4px 10px;
+        border-radius: 2px;
         white-space: nowrap;
-        box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.6);
+        letter-spacing: 0.5px;
+      }
+      .fnt-pet-badge::after {
+        content: "";
+        position: absolute;
+        right: -5px;
+        top: 50%;
+        transform: translateY(-50%);
+        border-width: 5px 0 5px 6px;
+        border-style: solid;
+        border-color: transparent transparent transparent var(--primary, #e5a93c);
       }
       body.blueprint-mode .fnt-pet-badge { color: #ffffff; }
 
       .fnt-chat-box {
         position: absolute;
         right: 0;
-        bottom: 78px;
-        width: 330px;
+        bottom: 84px;
+        width: 335px;
         max-width: calc(100vw - 32px);
         background: var(--surface, #181a1f);
         border: 1.5px solid var(--border, #2e323b);
         border-top: 4px solid var(--primary, #e5a93c);
-        border-radius: 4px;
-        box-shadow: 0 12px 32px rgba(0,0,0,0.55);
+        border-radius: 3px;
+        box-shadow: 0 14px 36px rgba(0,0,0,0.6);
         display: none;
         flex-direction: column;
         overflow: hidden;
@@ -674,9 +661,10 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        font-size: 0.85rem;
+        font-size: 0.84rem;
         font-weight: 900;
         color: var(--primary, #e5a93c);
+        letter-spacing: 0.4px;
       }
       .fnt-chat-close {
         background: none;
@@ -697,7 +685,7 @@
       }
       .fnt-msg {
         padding: 8px 11px;
-        border-radius: 4px;
+        border-radius: 3px;
         max-width: 86%;
         word-break: break-word;
       }
@@ -732,9 +720,10 @@
         background: var(--surface, #181a1f);
         color: var(--text, #f3f4f6);
         border: 1px solid var(--border, #2e323b);
-        border-radius: 12px;
-        padding: 3px 9px;
+        border-radius: 2px;
+        padding: 4px 9px;
         font-size: 0.74rem;
+        font-weight: 700;
         cursor: pointer;
         font-family: inherit;
       }
@@ -776,13 +765,13 @@
     widget.innerHTML = `
       <div class="fnt-chat-box" id="fnt-chat-box" role="dialog" aria-label="FNT-BOT 社團小助手">
         <div class="fnt-chat-header">
-          <span>🤖 FNT-BOT // 社團智慧小寵物</span>
+          <span>⚡ FNT-BOT // 社團機甲助理</span>
           <button type="button" class="fnt-chat-close" id="fnt-chat-close" aria-label="關閉對話">✕</button>
         </div>
         <div class="fnt-chat-messages" id="fnt-chat-messages">
           <div class="fnt-msg bot">
-            嗶嗶！我是淡江機器人研究社的小助手 <strong>FNT-BOT</strong> ⚡<br>
-            想問入社方式、社課時間、還是安裝 Arduino 驅動程式嗎？點下方按鈕或直接問我吧！
+            系統啟動！我是淡江機器人研究社的機甲助理 <strong>FNT-BOT</strong> ⚡<br>
+            想詢問入社方式、社課時間，或查詢開發環境安裝教學嗎？點下方快捷鍵或直接發問吧！
           </div>
         </div>
         <div class="fnt-quick-pills" id="fnt-quick-pills">
@@ -792,19 +781,41 @@
           <button type="button" class="fnt-pill" data-q="怎麼安裝課前開發環境？">環境安裝教學</button>
         </div>
         <form class="fnt-chat-form" id="fnt-chat-form">
-          <input type="text" class="fnt-chat-input" id="fnt-chat-input" placeholder="輸入問題（例如：驅動抓不到）..." autocomplete="off">
+          <input type="text" class="fnt-chat-input" id="fnt-chat-input" placeholder="輸入關鍵字（例如：驅動抓不到）..." autocomplete="off">
           <button type="submit" class="fnt-chat-send">送出</button>
         </form>
       </div>
 
       <button type="button" class="fnt-pet-btn" id="fnt-pet-toggle" aria-label="開啟機器人小助手">
-        <span class="fnt-pet-badge">問我問題！</span>
-        <span class="fnt-antenna"></span>
-        <div class="fnt-eyes">
-          <span class="fnt-eye"></span>
-          <span class="fnt-eye"></span>
-        </div>
-        <div class="fnt-mouth"></div>
+        <span class="fnt-pet-badge">問我問題</span>
+        <!-- 精緻 SVG 機甲小機器人圖示 -->
+        <svg width="68" height="68" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- 頂部天線與呼吸訊號燈 -->
+          <line x1="40" y1="16" x2="40" y2="7" stroke="#e5a93c" stroke-width="3" stroke-linecap="round"/>
+          <circle class="fnt-svg-beacon" cx="40" cy="6" r="4" fill="#10b981"/>
+          <!-- 左右機甲耳罩感測器 -->
+          <rect x="8" y="34" width="6" height="16" rx="2" fill="#e5a93c"/>
+          <rect x="66" y="34" width="6" height="16" rx="2" fill="#e5a93c"/>
+          <!-- 機甲外殼頭盔 -->
+          <rect x="14" y="18" width="52" height="44" rx="12" fill="#181a1f" stroke="#e5a93c" stroke-width="3"/>
+          <!-- 額頭裝甲線條 -->
+          <path d="M28 18L32 23H48L52 18" stroke="#e5a93c" stroke-width="2" stroke-linejoin="round"/>
+          <!-- 黑色光學護目鏡面罩 -->
+          <rect x="20" y="28" width="40" height="24" rx="7" fill="#0b0d10" stroke="#2e323b" stroke-width="1.5"/>
+          <!-- 發光電子眼（含高光點） -->
+          <g class="fnt-svg-eye">
+            <rect x="26" y="34" width="9" height="11" rx="3" fill="#38bdf8"/>
+            <circle cx="29" cy="37" r="1.5" fill="#ffffff"/>
+          </g>
+          <g class="fnt-svg-eye">
+            <rect x="45" y="34" width="9" height="11" rx="3" fill="#38bdf8"/>
+            <circle cx="48" cy="37" r="1.5" fill="#ffffff"/>
+          </g>
+          <!-- 底部表情微笑與能量條 -->
+          <path d="M35 55Q40 58 45 55" stroke="#10b981" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- 懸浮推進器底座光暈 -->
+          <ellipse cx="40" cy="69" rx="14" ry="3" fill="#38bdf8" fill-opacity="0.35"/>
+        </svg>
       </button>
     `;
     document.body.appendChild(widget);
@@ -905,4 +916,5 @@
       });
     });
   }
+})();
 })();
