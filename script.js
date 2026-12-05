@@ -604,17 +604,17 @@
         <div class="fnt-chat-messages" id="fnt-chat-messages">
           <div class="fnt-msg bot">
             系統啟動！我是淡江機器人研究社的機甲助理 <strong>FNT-BOT</strong> ⚡<br>
-            想詢問入社方式、社課時間，或找 Fusion 360 / 雷切 / 3D列印教材嗎？點下方快捷鍵或直接問我吧！
+            想詢問入社方式、社課時間，或安裝課前開發環境嗎？點下方快捷鍵或直接輸入關鍵字問我吧！
           </div>
         </div>
         <div class="fnt-quick-pills" id="fnt-quick-pills">
           <button type="button" class="fnt-pill" data-q="怎麼加入社團？">怎麼入社？</button>
           <button type="button" class="fnt-pill" data-q="零基礎可以參加嗎？">零基礎可以嗎？</button>
-          <button type="button" class="fnt-pill" data-q="教學教材與GitHub在哪裡？">社課教材庫</button>
+          <button type="button" class="fnt-pill" data-q="社員社課教材在哪裡？">社員教材庫</button>
           <button type="button" class="fnt-pill" data-q="怎麼安裝課前開發環境？">環境安裝教學</button>
         </div>
         <form class="fnt-chat-form" id="fnt-chat-form">
-          <input type="text" class="fnt-chat-input" id="fnt-chat-input" placeholder="輸入關鍵字（例如：Fusion、雷切、驅動）..." autocomplete="off">
+          <input type="text" class="fnt-chat-input" id="fnt-chat-input" placeholder="輸入關鍵字（例如：入社、課表、驅動）..." autocomplete="off">
           <button type="submit" class="fnt-chat-send">送出</button>
         </form>
       </div>
@@ -662,12 +662,8 @@
         reply: '我們準備了超詳細的圖文步驟！請前往 <a href="setup.html">課前開發環境詳細安裝教學</a>，裡面有 Arduino IDE 2.x、ESP32 網址一鍵複製與 CH340 驅動排錯。'
       },
       {
-        keys: ['fusion', '雷切', '雷射', '3d', '列印', 'nfc', '晨間', '工作坊', '教材', 'github', '講義', '程式碼'],
-        reply: '社團所有實作教材都在 <a href="https://github.com/1041-TKUFNT" target="_blank">TKUFNT 教學 GitHub</a>（含 Fusion 360、雷射切割、3D 設計列印與 AI+NFC 晨間簡報工作坊），也可到 <a href="resources.html">社務與資料庫</a> 登入社員專區查看完整分類！'
-      },
-      {
-        keys: ['密碼', '通行碼', '社員', '資料包'],
-        reply: '已入社的社員可以前往 <a href="resources.html">社務與資料庫</a>，輸入社員 LINE 群組公告的「社員通行碼」，就能解鎖各週課程資料包與教學程式碼庫喔！'
+        keys: ['fusion', '雷切', '雷射', '3d', '列印', 'nfc', '晨間', '工作坊', '教材', 'github', '講義', '程式碼', '密碼', '通行碼', '社員', '資料包'],
+        reply: '為保護社團自編教學資源，所有社課講義、圖檔與範例程式碼僅限本社社員閱覽 🔒！請已入社的同學前往 <a href="resources.html">社務與資料庫</a>，切換至「社員專屬社課教材庫」並輸入社員群組公告的通行碼即可解鎖。'
       },
       {
         keys: ['借用', '器材', '開發板', '烙鐵', '筆電'],
