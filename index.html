@@ -4,50 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>首頁 | 淡江大學機器人研究社</title>
-  <link rel="stylesheet" href="style.css">
-  <style>
-    /* 首頁緊湊雙欄 Hero 專屬微調 */
-    .hero-compact {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 32px;
-      align-items: center;
-      padding: 20px 0 36px;
-    }
-    .hero-lead {
-      font-size: 1.08rem;
-      color: var(--text);
-      margin: 16px 0 26px;
-      line-height: 1.75;
-      border-left: 3px solid var(--primary);
-      padding-left: 16px;
-    }
-    .hero-photo-box {
-      position: relative;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--border-subtle);
-      background: var(--card-bg);
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
-    }
-    .hero-photo-box img {
-      width: 100%;
-      height: 300px;
-      object-fit: cover;
-      display: block;
-    }
-    .photo-caption {
-      padding: 10px 14px;
-      font-size: 0.8rem;
-      color: var(--muted);
-      background: rgba(7, 11, 20, 0.85);
-      border-top: 1px solid var(--border-subtle);
-    }
-    @media (max-width: 860px) {
-      .hero-compact { grid-template-columns: 1fr; gap: 22px; padding-top: 8px; }
-      .hero-photo-box img { height: 220px; }
-    }
-  </style>
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
   <canvas id="circuit-canvas"></canvas>
@@ -63,13 +20,13 @@
       <a href="resources.html">講義與程式庫</a>
       <a href="competitions.html">專題競賽</a>
       <a href="camp.html">機器人營隊</a>
+      <a href="news.html">靈感與動態</a>
       <a href="faq.html">入社資訊 / FAQ</a>
-      <button class="mode-btn" id="blueprint-toggle">切換藍圖視角</button>
+      <button class="mode-btn" id="blueprint-toggle">切換製圖紙模式</button>
     </nav>
   </header>
 
   <main>
-    <!-- ===== 首屏：社名 + 一句話介紹 + 有效入社入口 + 社員實作照 ===== -->
     <section class="hero-compact">
       <div>
         <div class="hud-tag">TKU ROBOTICS CLUB // FEAR NOTHING</div>
@@ -80,7 +37,6 @@
           沒寫過程式也能來，從焊亮一顆 LED，到做出手機看得到的小氣象站。
         </p>
         <div class="cta-group" style="justify-content: flex-start;">
-          <!-- 尚未開放線上表單前，直接引導至官方 IG 私訊詢問 -->
           <a href="https://www.instagram.com/tku_fnt" target="_blank" class="btn-primary">
             私訊官方 IG 詢問入社 ↗
           </a>
@@ -88,16 +44,14 @@
         </div>
       </div>
 
-      <!-- 社員實作照（上傳照片至專案根目錄並命名為 lab-demo.jpg 即可顯示） -->
       <div class="hero-photo-box">
-        <img src="lab-demo.jpg" alt="淡江大學機器人研究社實作活動紀錄" onerror="this.style.display='none'; this.nextElementSibling.textContent='📷 請將社員實作照上傳至 GitHub 並命名為 lab-demo.jpg';">
+        <img src="lab-demo.jpg" alt="淡江大學機器人研究社實作活動紀錄" onerror="this.style.display='none'; this.nextElementSibling.textContent='請將社員實作照上傳至 GitHub 並命名為 lab-demo.jpg';">
         <div class="photo-caption">
           ▶ 社課實作現場：機構組裝、電路焊接與感測器測試
         </div>
       </div>
     </section>
 
-    <!-- ===== 下一屏直接進近期社課（115-2 搶先預告） ===== -->
     <div class="sec-header" style="margin-top: 24px;">
       <span class="sec-code">[NEXT]</span>
       <h2>115-2 學期社課搶先預告 // UPCOMING SESSIONS</h2>
@@ -108,7 +62,7 @@
 
     <div class="grid">
       <div class="mech-card">
-        <div class="card-content">
+        <div>
           <span class="module-id">03/04 // 115-2 WEEK 01</span>
           <h3>電路基礎與實戰焊接</h3>
           <p>認識電阻、LED 與基礎電路原理，親手拿起烙鐵焊出你的第一塊發光電路板。</p>
@@ -120,7 +74,7 @@
       </div>
 
       <div class="mech-card">
-        <div class="card-content">
+        <div>
           <span class="module-id">03/11 // 115-2 WEEK 02</span>
           <h3>AI 視覺辨識相機</h3>
           <p>結合嵌入式開發板與鏡頭模組，讓機器人學會辨識人臉、顏色與指定物件。</p>
@@ -132,7 +86,7 @@
       </div>
 
       <div class="mech-card">
-        <div class="card-content">
+        <div>
           <span class="module-id">03/18 // 115-2 WEEK 03</span>
           <h3>多軸機械手臂控制</h3>
           <p>了解伺服馬達角度控制與連桿運動原理，實作可精準夾取物體的桌面機械手臂。</p>
@@ -144,7 +98,7 @@
       </div>
 
       <div class="mech-card">
-        <div class="card-content">
+        <div>
           <span class="module-id">03/25 // 115-2 WEEK 04</span>
           <h3>物聯網手機小氣象站</h3>
           <p>串接溫濕度感測器與 Wi-Fi 連網功能，把社辦環境數據即時傳送到手機網頁查看。</p>
@@ -159,9 +113,21 @@
     <div style="text-align: center; margin-top: 28px;">
       <a href="schedule.html" class="btn-outline">查看 115-1 剩餘場次與 115-2 完整 9 場課表 →</a>
     </div>
+
+    <div class="sec-header" style="margin-top: 64px;">
+      <span class="sec-code">[RADAR]</span>
+      <h2>開源機器人專案靈感 // OPEN-SOURCE FEED</h2>
+    </div>
+    <p id="home-news-status" style="color: var(--primary); font-size: 0.9rem; margin-bottom: 16px;">
+      正在自動抓取最新開源機器人專題...
+    </p>
+    <div class="grid" id="home-news-feed"></div>
+    <div style="text-align: center; margin-top: 24px;">
+      <a href="news.html" class="btn-outline">查看更多創客實作專題與科技動態 →</a>
+    </div>
   </main>
 
   <footer>SYSTEM STATUS: NORMAL // © 2026 淡江大學機器人研究社 (@tku_fnt)</footer>
-  <script src="script.js"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
