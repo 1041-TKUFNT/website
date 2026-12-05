@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>社務公開與資料庫 | 淡江大學機器人研究社</title>
-  <link rel="stylesheet" href="style.css?v=5">
+  <title>社務公開與學習資料庫 | 淡江大學機器人研究社</title>
+  <link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
   <canvas id="circuit-canvas"></canvas>
@@ -27,104 +27,122 @@
   </header>
 
   <main>
-    <div class="sec-header">
-      <span class="sec-code">[ARCHIVE]</span>
-      <h2>社務公開與學習資料庫 // GOVERNANCE & REPOSITORY</h2>
-    </div>
-    <p style="color: var(--muted); margin-bottom: 28px;">
-      依資訊性質分為「對外公開區」與「社員專屬權限區」。社員限定之經費明細、會議紀錄與進階教材，均透過 Google 雲端硬碟與 GitHub 原生帳號權限控管。
+    <div class="hud-tag">PUBLIC ARCHIVE & LEARNING HUB</div>
+    <h1 style="font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 900; margin-bottom: 12px;">
+      社務公開與學習資料庫
+    </h1>
+    <p style="color: var(--muted); font-size: 0.96rem; margin-bottom: 36px; max-width: 780px;">
+      彙整本社公開組織規章、器材借用辦法，以及社課前開發環境安裝指南與常用開源學習工具。
     </p>
 
-    <h3 style="color: var(--primary); font-size: 1.05rem; margin-bottom: 14px;">
-      ▶ 對外公開資訊與入門資源 // PUBLIC ACCESS
-    </h3>
-    <div class="grid" style="margin-bottom: 44px;">
-      <div class="mech-card">
+    <!-- 區塊 01：公開學習資料庫（首張卡片即引導至 setup.html） -->
+    <div class="sec-header">
+      <span class="sec-code">[01]</span>
+      <h2>公開學習資料庫 // LEARNING TOOLKIT</h2>
+    </div>
+    <div class="grid" style="margin-bottom: 56px;">
+      <!-- 顯眼引導卡片：點擊開啟 setup.html -->
+      <a href="setup.html" class="mech-card" style="border-color: var(--primary); border-left: 5px solid var(--primary);">
         <div>
-          <span class="module-id">PUBLIC // CHARTER & RULES</span>
-          <h3>社團組織章程與器材規範</h3>
-          <p>公開淡江大學機器人研究社現行組織章程、幹部職掌分工與社辦器材借用管理辦法。</p>
+          <span class="module-id">PRE-WORKSHOP // 課前必看</span>
+          <h3>⚡ 課前開發環境安裝指南</h3>
+          <p>包含 Arduino IDE 2.x 下載、ESP32 開發板網址一鍵複製、CH340 / CP210x 驅動程式安裝與常見連接埠排錯教學。</p>
           <div class="tags">
-            <span class="tag">對外公開</span>
-            <span class="tag">現行章程 PDF</span>
+            <span class="tag">Windows / Mac 通用</span>
+            <span class="tag">出發前自我檢查清單</span>
           </div>
         </div>
-        <a href="#" target="_blank" class="resource-link-text" onclick="if(this.getAttribute('href')==='#'){alert('章程檔案整理中，近期開放檢視！');return false;}">檢視組織章程（籌備中） ↗</a>
-      </div>
+        <span class="resource-link-text">進入安裝教學頁面 →</span>
+      </a>
 
-      <div class="mech-card">
+      <a href="https://wokwi.com/" target="_blank" class="mech-card">
         <div>
-          <span class="module-id">PUBLIC // GITHUB REPO</span>
-          <h3>社課公開範例程式庫</h3>
-          <p>收錄歷屆與當期社課基礎範例（Arduino、ESP32、感測器測試與 3D 測試模型），開放新生與訪客瀏覽。</p>
+          <span class="module-id">SIMULATOR // WOKWI</span>
+          <h3>Wokwi 線上 ESP32 / Arduino 模擬器</h3>
+          <p>手邊暫時沒有實體開發板時，可以直接在網頁上接線模擬 ESP32、LED、伺服馬達與溫濕度感測器。</p>
           <div class="tags">
-            <span class="tag">GitHub 公開庫</span>
-            <span class="tag">籌備整理中</span>
+            <span class="tag">免硬體模擬</span>
+            <span class="tag">ESP32 支援</span>
           </div>
         </div>
-        <a href="https://github.com/1041-tkufnt" target="_blank" class="resource-link-text">前往社團 GitHub 主頁 ↗</a>
-      </div>
+        <span class="resource-link-text">開啟 Wokwi 線上模擬器 ↗</span>
+      </a>
 
-      <div class="mech-card">
+      <a href="https://www.tinkercad.com/" target="_blank" class="mech-card">
         <div>
-          <span class="module-id">PUBLIC // SETUP GUIDE</span>
-          <h3>課前開發環境安裝說明</h3>
-          <p>包含 Arduino IDE、ESP32 開發板套件與 Fusion 360 教育版申請流程，建議首次上課前先完成安裝。</p>
+          <span class="module-id">3D CAD // TINKERCAD</span>
+          <h3>Tinkercad 3D 建模與基礎電路</h3>
+          <p>零基礎入門 3D 列印外殼設計與基礎麵包板電路模擬的最佳網頁工具。</p>
           <div class="tags">
-            <span class="tag">課前預習</span>
-            <span class="tag">連結待公告</span>
+            <span class="tag">3D 列印建模</span>
+            <span class="tag">新手推薦</span>
           </div>
         </div>
-        <a href="https://www.instagram.com/tku_fnt" target="_blank" class="resource-link-text">私訊 IG 索取安裝指引 ↗</a>
-      </div>
+        <span class="resource-link-text">開啟 Tinkercad ↗</span>
+      </a>
+
+      <a href="https://github.com/1041-tkufnt" target="_blank" class="mech-card">
+        <div>
+          <span class="module-id">OPEN SOURCE // GITHUB</span>
+          <h3>TKU FNT 社團開源程式碼庫</h3>
+          <p>收錄歷屆社課範例程式、專題架構與網頁原始碼，歡迎社員 Fork 與一起參與維護。</p>
+          <div class="tags">
+            <span class="tag">範例程式</span>
+            <span class="tag">GitHub</span>
+          </div>
+        </div>
+        <span class="resource-link-text">前往社團 GitHub 組織 ↗</span>
+      </a>
     </div>
 
-    <h3 style="color: var(--secondary); font-size: 1.05rem; margin-bottom: 14px;">
-      ▶ 社員專屬權限區（需使用已授權之社員帳號登入） // MEMBER ONLY
-    </h3>
+    <!-- 區塊 02：社務公開文件與規章 -->
+    <div class="sec-header">
+      <span class="sec-code">[02]</span>
+      <h2>社務公開文件 // PUBLIC GOVERNANCE</h2>
+    </div>
     <div class="grid">
-      <div class="mech-card">
+      <a href="https://www.instagram.com/tku_fnt" target="_blank" class="mech-card">
         <div>
-          <span class="module-id">MEMBER // FINANCE & MINUTES</span>
-          <h3>經費收支明細與會議紀錄</h3>
-          <p>收錄社費收支逐筆帳目、器材採購核銷明細，以及社員大會與幹部會議完整紀錄（僅開放已登記社員 Google 帳號檢視）。</p>
+          <span class="module-id">DOC-01 // CHARTER</span>
+          <h3>社團組織章程與幹部職掌</h3>
+          <p>載明本社宗旨、社員權利義務、幹部組織架構及期末社員大會運作規範。</p>
           <div class="tags">
-            <span class="tag">Google Drive 權限控管</span>
-            <span class="tag">僅限社員</span>
+            <span class="tag">公開透明</span>
+            <span class="tag">社務規章</span>
           </div>
         </div>
-        <a href="#" target="_blank" class="resource-link-text" onclick="if(this.getAttribute('href')==='#'){alert('社員專屬雲端資料夾將於開學完成社員名單登錄後開通權限！');return false;}">開啟社員社務雲端（僅限授權帳號） ↗</a>
-      </div>
+        <span class="resource-link-text">索取最新章程電子檔 ↗</span>
+      </a>
 
-      <div class="mech-card">
+      <a href="faq.html" class="mech-card">
         <div>
-          <span class="module-id">MEMBER // GOOGLE DRIVE</span>
-          <h3>完整社課投影片與加工參數表</h3>
-          <p>包含每週社課簡報 PDF、雷射切割功率參數表與 3D 列印切片設定檔，直接以社員登記之 Google 帳號登入雲端檢視。</p>
+          <span class="module-id">DOC-02 // EQUIPMENT</span>
+          <h3>社辦器材與開發板借用辦法</h3>
+          <p>說明 Arduino / ESP32 開發板、感測器模組、電烙鐵與 3D 列印機之登記借用與歸還流程。</p>
           <div class="tags">
-            <span class="tag">Google Drive 權限控管</span>
-            <span class="tag">僅限社員</span>
+            <span class="tag">社員專屬福利</span>
+            <span class="tag">免費借用</span>
           </div>
         </div>
-        <a href="#" target="_blank" class="resource-link-text" onclick="if(this.getAttribute('href')==='#'){alert('社員教材雲端將於開學完成社員名單登錄後開通權限！');return false;}">開啟社課教材雲端（僅限授權帳號） ↗</a>
-      </div>
+        <span class="resource-link-text">查看器材借用常見問題 →</span>
+      </a>
 
-      <div class="mech-card">
+      <a href="schedule.html" class="mech-card">
         <div>
-          <span class="module-id">MEMBER // GITHUB PRIVATE</span>
-          <h3>進階專題與競賽原始碼</h3>
-          <p>收錄自走車 PID 調校、機械手臂運動學與歷屆競賽完整專案原碼。入社登記 GitHub 帳號後由幹部開啟存取權限。</p>
+          <span class="module-id">DOC-03 // CALENDAR</span>
+          <h3>學期社課總表與活動紀錄</h3>
+          <p>完整收錄 115-1 進行中課程與 115-2 學期 9 場實作課表規劃。</p>
           <div class="tags">
-            <span class="tag">GitHub Private 權限</span>
-            <span class="tag">僅限社員</span>
+            <span class="tag">即時同步</span>
+            <span class="tag">115 學年度</span>
           </div>
         </div>
-        <span class="resource-link-text" style="color: var(--muted);">請使用已授權之社員 GitHub 帳號存取</span>
-      </div>
+        <span class="resource-link-text">前往查看完整社課行事曆 →</span>
+      </a>
     </div>
   </main>
 
   <footer>WORKBENCH STATUS: ONLINE // © 2026 淡江大學機器人研究社 (@tku_fnt)</footer>
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=14"></script>
 </body>
 </html>
