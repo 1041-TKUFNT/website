@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>首頁總覽 | 淡江大學機器人研究社</title>
-  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="stylesheet" href="style.css?v=25">
   <style>
     /* 洞洞板 LED 點陣專屬樣式（獨立內建防塌陷） */
     .led-perfboard {
@@ -254,7 +254,7 @@
 
   <footer>WORKBENCH STATUS: ONLINE // © 2026 淡江大學機器人研究社 (@tku_fnt)</footer>
 
-  <!-- 洞洞板 LED 獨立運行腳本（不依賴 script.js，永不因外部更新而停擺） -->
+  <!-- 洞洞板 LED 獨立運行腳本（直接內建於首頁，永不因外部更新而停擺） -->
   <script>
     (function() {
       const grid = document.getElementById('led-matrix-grid');
@@ -403,6 +403,6 @@
     })();
   </script>
 
-  <script src="script.js?v=20"></script>
+  <script src="script.js?v=25"></script>
 </body>
 </html>
