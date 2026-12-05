@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>首頁 | 淡江大學機器人研究社</title>
+  <title>首頁總覽 | 淡江大學機器人研究社</title>
   <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
@@ -15,19 +15,18 @@
       <span class="scramble" data-text="TKU FNT ROBOTICS">TKU FNT ROBOTICS</span>
     </a>
     <nav>
-      <a href="index.html" class="active">首頁與近期社課</a>
-      <a href="schedule.html">完整社課表</a>
-      <a href="resources.html">講義與程式庫</a>
-      <a href="competitions.html">專題競賽</a>
-      <a href="camp.html">機器人營隊</a>
-      <a href="news.html">靈感與動態</a>
-      <a href="faq.html">入社資訊 / FAQ</a>
+      <a href="index.html" class="active">首頁總覽</a>
+      <a href="schedule.html">社課行事曆</a>
+      <a href="resources.html">社務與資料庫</a>
+      <a href="competitions.html">專題與競賽</a>
+      <a href="camp.html">暑期營隊</a>
+      <a href="news.html">創客靈感庫</a>
+      <a href="faq.html">入社與常見問題</a>
       <button class="mode-btn" id="blueprint-toggle">切換製圖紙模式</button>
     </nav>
   </header>
 
   <main>
-    <!-- ===== 首屏：社名 + 一句話介紹 + 有效入社入口 + 社員實作照 ===== -->
     <section class="hero-compact">
       <div>
         <div class="hud-tag">TKU ROBOTICS CLUB // FEAR NOTHING</div>
@@ -53,10 +52,9 @@
       </div>
     </section>
 
-    <!-- ===== 社團即時公告欄（自動同步 Google 試算表 Announcements） ===== -->
     <div class="sec-header" style="margin-top: 20px;">
-      <span class="sec-code">[ALERT]</span>
-      <h2>社團最新公告 // LIVE BULLETINS</h2>
+      <span class="sec-code">[01]</span>
+      <h2>社團最新公告 // CLUB BULLETINS</h2>
     </div>
     <div id="announcement-list" class="announcement-board" style="margin-bottom: 48px;">
       <div style="color: var(--muted); font-size: 0.9rem;">
@@ -64,10 +62,9 @@
       </div>
     </div>
 
-    <!-- ===== 115-2 近期社課搶先預告 ===== -->
     <div class="sec-header">
-      <span class="sec-code">[NEXT]</span>
-      <h2>115-2 學期社課搶先預告 // UPCOMING SESSIONS</h2>
+      <span class="sec-code">[02]</span>
+      <h2>115-2 學期社課規劃預告 // UPCOMING WORKSHOPS</h2>
     </div>
     <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 18px;">
       下學期預計規劃 9 場實作課程，以下為前四週主題預告（確切上課時段與教室確認後將同步更新於課表）：
@@ -127,10 +124,9 @@
       <a href="schedule.html" class="btn-outline">查看 115-1 剩餘場次與 115-2 完整 9 場課表 →</a>
     </div>
 
-    <!-- ===== 開源機器人專案靈感（自動從 GitHub API 同步） ===== -->
     <div class="sec-header" style="margin-top: 64px;">
-      <span class="sec-code">[RADAR]</span>
-      <h2>開源機器人專案靈感 // OPEN-SOURCE FEED</h2>
+      <span class="sec-code">[03]</span>
+      <h2>全球開源機器人專案參考 // OPEN-SOURCE BENCHMARK</h2>
     </div>
     <p id="home-news-status" style="color: var(--primary); font-size: 0.9rem; margin-bottom: 16px;">
       正在自動抓取最新開源機器人專題...
@@ -141,7 +137,7 @@
     </div>
   </main>
 
-  <footer>SYSTEM STATUS: NORMAL // © 2026 淡江大學機器人研究社 (@tku_fnt)</footer>
+  <footer>WORKBENCH STATUS: ONLINE // © 2026 淡江大學機器人研究社 (@tku_fnt)</footer>
   <script src="script.js?v=5"></script>
 </body>
 </html>
