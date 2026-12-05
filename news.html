@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>靈感與動態 | 淡江大學機器人研究社</title>
+  <link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+  <canvas id="circuit-canvas"></canvas>
+
+  <header>
+    <a href="index.html" class="brand">
+      <span class="status-dot"></span>
+      <span class="scramble" data-text="TKU FNT ROBOTICS">TKU FNT ROBOTICS</span>
+    </a>
+    <nav>
+      <a href="index.html">首頁與近期社課</a>
+      <a href="schedule.html">完整社課表</a>
+      <a href="resources.html">講義與程式庫</a>
+      <a href="competitions.html">專題競賽</a>
+      <a href="camp.html">機器人營隊</a>
+      <a href="news.html" class="active">靈感與動態</a>
+      <a href="faq.html">入社資訊 / FAQ</a>
+      <button class="mode-btn" id="blueprint-toggle">切換製圖紙模式</button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="sec-header">
+      <span class="sec-code">[RADAR]</span>
+      <h2>創客專題靈感與開源專案雷達 // MAKER FEED</h2>
+    </div>
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+      <p style="color: var(--muted); font-size: 0.92rem;">
+        自動彙整全球創客實作專題、GitHub 機器人開源程式碼與科技動態，點擊下方分類可即時切換。
+      </p>
+      <div class="feed-filters news-filters">
+        <button class="mode-btn active-filter" data-source="hackaday">Hackaday 創客實作</button>
+        <button class="mode-btn" data-source="github">GitHub 機器人開源庫</button>
+        <button class="mode-btn" data-source="arduino">Arduino 官方專題</button>
+        <button class="mode-btn" data-source="twnews">台灣科技與競賽動態</button>
+      </div>
+    </div>
+
+    <div id="full-news-status" style="color: var(--primary); font-size: 0.9rem; margin-bottom: 16px;">
+      正在載入最新專案與動態...
+    </div>
+    <div class="grid" id="full-news-feed"></div>
+  </main>
+
+  <footer>SYSTEM STATUS: NORMAL // © 2026 淡江大學機器人研究社 (@tku_fnt)</footer>
+  <script src="script.js?v=5"></script>
+</body>
+</html>
