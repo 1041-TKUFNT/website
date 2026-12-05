@@ -370,14 +370,13 @@ async function loadAnnouncements() {
 loadAnnouncements();
 
 // =====================================================================
-// 9. 首頁洞洞板 11x11 LED 節慶造型燈板（完全依日期自動切換，無手動按鈕）
+// 9. 首頁洞洞板 11x11 LED 節慶造型燈板（完全依日期自動切換）
 // =====================================================================
 const matrixGridEl = document.getElementById('led-matrix-grid');
 const ledReadoutEl = document.getElementById('led-readout');
 const ledCodeEl = document.getElementById('led-code-preview');
 let matrixTimer = null;
 
-// 色碼對照：. 熄滅 | G 綠 | R 紅 | Y 暖金 | B 樹幹棕 | I 冰藍 | P 紫
 const LED_PATTERNS = {
   xmas: {
     badge: 'AUTO // XMAS_TREE',
