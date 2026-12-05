@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>首頁總覽 | 淡江大學機器人研究社</title>
-  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
   <canvas id="circuit-canvas"></canvas>
@@ -27,7 +27,7 @@
   </header>
 
   <main>
-    <!-- 首屏：左側社名與入社入口 + 右側 5mm LED 節慶與氛圍燈飾 -->
+    <!-- 首屏：左側社名與入社入口 + 右側自動節慶洞洞板 LED 燈飾 -->
     <section class="hero-compact">
       <div>
         <div class="hud-tag">TKU ROBOTICS CLUB // FEAR NOTHING</div>
@@ -45,83 +45,21 @@
         </div>
       </div>
 
-      <!-- 右側：5mm 砲彈型 LED 節慶彩燈 & 實驗台 -->
-      <div class="led-workbench" aria-label="互動式 LED 節慶燈飾">
+      <!-- 右側：自動依日期切換圖案的洞洞板 LED 燈板 -->
+      <div class="led-workbench" aria-label="洞洞板 LED 節慶造型燈板">
         <div class="led-wb-header">
-          <div class="led-wb-title">⚡ 5MM LED 節慶燈飾台</div>
+          <div class="led-wb-title">⚡ 洞洞板 LED 節慶造型燈板</div>
           <div class="led-readout" id="led-readout">
-            DECO // XMAS_LIGHTS
+            AUTO // XMAS_TREE
           </div>
         </div>
 
-        <div class="led-bank">
-          <div class="led-unit on" data-pin="D3" data-color="red" title="點擊單顆切換亮滅">
-            <span class="led-pin-label">D3</span>
-            <div class="led-component">
-              <div class="led-dome"></div>
-              <div class="led-rim"></div>
-              <div class="led-legs">
-                <span class="led-leg-anode"></span>
-                <span class="led-leg-cathode"></span>
-              </div>
-              <div class="led-pads"><span class="led-pad"></span><span class="led-pad"></span></div>
-            </div>
-            <span class="led-state-tag">ON</span>
-          </div>
-
-          <div class="led-unit" data-pin="D2" data-color="green" title="點擊單顆切換亮滅">
-            <span class="led-pin-label">D2</span>
-            <div class="led-component">
-              <div class="led-dome"></div>
-              <div class="led-rim"></div>
-              <div class="led-legs">
-                <span class="led-leg-anode"></span>
-                <span class="led-leg-cathode"></span>
-              </div>
-              <div class="led-pads"><span class="led-pad"></span><span class="led-pad"></span></div>
-            </div>
-            <span class="led-state-tag">OFF</span>
-          </div>
-
-          <div class="led-unit on" data-pin="D1" data-color="amber" title="點擊單顆切換亮滅">
-            <span class="led-pin-label">D1</span>
-            <div class="led-component">
-              <div class="led-dome"></div>
-              <div class="led-rim"></div>
-              <div class="led-legs">
-                <span class="led-leg-anode"></span>
-                <span class="led-leg-cathode"></span>
-              </div>
-              <div class="led-pads"><span class="led-pad"></span><span class="led-pad"></span></div>
-            </div>
-            <span class="led-state-tag">ON</span>
-          </div>
-
-          <div class="led-unit" data-pin="D0" data-color="ice" title="點擊單顆切換亮滅">
-            <span class="led-pin-label">D0</span>
-            <div class="led-component">
-              <div class="led-dome"></div>
-              <div class="led-rim"></div>
-              <div class="led-legs">
-                <span class="led-leg-anode"></span>
-                <span class="led-leg-cathode"></span>
-              </div>
-              <div class="led-pads"><span class="led-pad"></span><span class="led-pad"></span></div>
-            </div>
-            <span class="led-state-tag">OFF</span>
-          </div>
+        <div class="led-perfboard" style="margin-bottom: 10px;">
+          <div class="led-matrix-grid" id="led-matrix-grid"></div>
         </div>
 
-        <div class="led-controls">
-          <div class="led-btn-group">
-            <button type="button" class="mode-btn" data-led-mode="xmas">🎄 聖誕彩燈</button>
-            <button type="button" class="mode-btn" data-led-mode="twinkle">🎆 星光閃爍</button>
-            <button type="button" class="mode-btn" data-led-mode="breathe">✨ 暖光呼吸</button>
-            <button type="button" class="mode-btn" data-led-mode="knight">⚡ 跑馬燈</button>
-          </div>
-          <div class="led-code-preview" id="led-code-preview">
-            點擊任意 LED 可手動點亮，或切換節慶燈飾模式
-          </div>
+        <div class="led-code-preview" id="led-code-preview">
+          🎄 12月限定：聖誕樹彩燈自動閃爍中
         </div>
       </div>
     </section>
@@ -215,6 +153,6 @@
   </main>
 
   <footer>WORKBENCH STATUS: ONLINE // © 2026 淡江大學機器人研究社 (@tku_fnt)</footer>
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=11"></script>
 </body>
 </html>
