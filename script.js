@@ -318,3 +318,53 @@ if (document.getElementById('full-news-feed')) {
     });
   });
 }
+
+// 8. 首頁即時公告欄：自動向 Google 試算表 (Announcements) 同步公告
+const GAS_API_URL = "https://script.google.com/macros/s/AKfycbw3YuxxVYaIeTxjsRYNDSAsITzyfnBwJCwmk4i01exnys6NRI1nHYvcLWMvqApRPUS1hg/exec";
+const announcementBoard = document.getElementById('announcement-list');
+
+async function loadAnnouncements() {
+  if (!announcementBoard) return;
+
+  try {
+    const response = await fetch(GAS_API_URL);
+    const data = await response.json();
+
+    if (data.success && data.announcements && data.announcements.length > 0) {
+      announcementBoard.innerHTML = '';
+
+      data.announcements.forEach(item => {
+        const isPinned = item.status === '置頂';
+        const isLink = item.detail && (item.detail.startsWith('http') || item.detail.endsWith('.html'));
+
+        const el = document.createElement(isLink ? 'a' : 'div');
+        el.className = `notice-item ${isPinned ? 'pinned' : ''}`;
+        if (isLink) {
+          el.href = item.detail;
+          if (item.detail.startsWith('http')) el.target = '_blank';
+        }
+
+        const badgeText = isPinned ? `置頂｜${item.tag}` : item.tag;
+        const rightText = isLink
+          ? '點擊查看詳情 →'
+          : (item.detail && item.detail !== '—' ? item.detail : '');
+
+        el.innerHTML = `
+          <div class="notice-left">
+            <span class="notice-badge">${badgeText}</span>
+            <span class="notice-date">${item.date}</span>
+            <span class="notice-title">${item.title}</span>
+          </div>
+          ${rightText ? `<span class="notice-sub" style="${isLink ? 'color:var(--primary);font-weight:bold;' : ''}">${rightText}</span>` : ''}
+        `;
+        announcementBoard.appendChild(el);
+      });
+    } else {
+      announcementBoard.innerHTML = '<div style="color: var(--muted); font-size: 0.9rem;">目前暫無最新公告事項。</div>';
+    }
+  } catch (err) {
+    announcementBoard.innerHTML = '<div style="color: var(--muted); font-size: 0.9rem;">最新消息亦可追蹤官方 IG <a href="https://www.instagram.com/tku_fnt" target="_blank" style="color:var(--primary);">@tku_fnt</a>。</div>';
+  }
+}
+
+loadAnnouncements();
