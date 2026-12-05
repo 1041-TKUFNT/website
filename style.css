@@ -212,7 +212,7 @@ main {
 }
 
 /* =====================================================================
-   首頁互動式 8-Bit LED 邏輯實驗板
+   首頁互動式 8-Bit 實體砲彈型 LED 邏輯實驗板
    ===================================================================== */
 .led-workbench {
   background: var(--surface);
@@ -264,10 +264,11 @@ main {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   cursor: pointer;
   transition: transform 0.1s, border-color 0.15s;
   user-select: none;
+  position: relative;
 }
 .led-unit:hover {
   border-color: var(--primary);
@@ -276,39 +277,145 @@ main {
 .led-unit:active {
   transform: translateY(1px);
 }
-.led-bulb {
+
+/* 實體 5mm 砲彈型 LED 結構（圓頂 + 反光杯 + 底座凸緣 + 一長一短接腳） */
+.led-component {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 4px 0 2px;
+}
+.led-dome {
   width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: #272a33;
-  border: 2px solid #404552;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.6);
+  height: 30px;
+  border-radius: 12px 12px 3px 3px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(120,125,135,0.25) 45%, rgba(45,48,56,0.6) 100%);
+  border: 1.5px solid #525866;
+  position: relative;
+  overflow: hidden;
   transition: all 0.15s ease;
 }
-body.blueprint-mode .led-bulb {
-  background: #e4e4e7;
-  border-color: #71717a;
-  box-shadow: none;
+/* LED 玻璃外殼反光高光條 */
+.led-dome::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 4px;
+  height: 15px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.45);
 }
-/* 亮燈狀態（支援琥珀金、防焊綠、警示紅三種真實 LED 色光） */
-.led-unit.on[data-color="amber"] .led-bulb {
-  background: #fbbf24;
+/* LED 內部金屬反光杯 / 晶片支架 */
+.led-dome::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 9px;
+  background: rgba(160, 165, 175, 0.45);
+  clip-path: polygon(15% 0%, 85% 0%, 100% 100%, 0% 100%);
+  transition: background 0.15s;
+}
+/* LED 底部樹脂凸緣 (Rim) */
+.led-rim {
+  width: 28px;
+  height: 5px;
+  border-radius: 2px;
+  background: #3f4451;
+  border: 1px solid #525866;
+  transition: all 0.15s ease;
+}
+/* LED 兩根金屬接腳：左長 (+正極) 右短 (-負極) */
+.led-legs {
+  display: flex;
+  gap: 7px;
+  align-items: flex-start;
+  height: 18px;
+}
+.led-leg-anode {
+  width: 2.5px;
+  height: 18px;
+  background: linear-gradient(to bottom, #d4d4d8, #71717a);
+  border-radius: 0 0 1px 1px;
+}
+.led-leg-cathode {
+  width: 2.5px;
+  height: 13px;
+  background: linear-gradient(to bottom, #d4d4d8, #71717a);
+  border-radius: 0 0 1px 1px;
+}
+/* 麵包板銅箔插孔 */
+.led-pads {
+  display: flex;
+  gap: 5px;
+  margin-top: -4px;
+}
+.led-pad {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1.5px solid var(--primary);
+  background: var(--terminal-bg);
+}
+
+/* 明亮製圖紙模式下未亮燈的實體外殼質感 */
+body.blueprint-mode .led-dome {
+  background: linear-gradient(135deg, rgba(255,255,255,0.85) 0%, rgba(212,212,216,0.75) 100%);
+  border-color: #3f3f46;
+}
+body.blueprint-mode .led-rim {
+  background: #d4d4d8;
+  border-color: #3f3f46;
+}
+
+/* 亮燈狀態：琥珀金 LED */
+.led-unit.on[data-color="amber"] .led-dome {
+  background: radial-gradient(circle at 50% 62%, #ffffff 0%, #fef08a 30%, #f59e0b 75%, #b45309 100%);
   border-color: #fef08a;
-  box-shadow: 0 0 14px #f59e0b, 0 0 28px rgba(245, 158, 11, 0.55), inset 0 0 6px #ffffff;
+  box-shadow: 0 0 16px #f59e0b, 0 0 32px rgba(245, 158, 11, 0.55);
 }
-.led-unit.on[data-color="green"] .led-bulb {
+.led-unit.on[data-color="amber"] .led-dome::after {
+  background: #ffffff;
+}
+.led-unit.on[data-color="amber"] .led-rim {
+  background: #f59e0b;
+  border-color: #fef08a;
+  box-shadow: 0 2px 10px rgba(245, 158, 11, 0.6);
+}
+
+/* 亮燈狀態：翠綠 LED */
+.led-unit.on[data-color="green"] .led-dome {
+  background: radial-gradient(circle at 50% 62%, #ffffff 0%, #a7f3d0 30%, #10b981 75%, #047857 100%);
+  border-color: #a7f3d0;
+  box-shadow: 0 0 16px #10b981, 0 0 32px rgba(16, 185, 129, 0.55);
+}
+.led-unit.on[data-color="green"] .led-dome::after {
+  background: #ffffff;
+}
+.led-unit.on[data-color="green"] .led-rim {
   background: #10b981;
   border-color: #a7f3d0;
-  box-shadow: 0 0 14px #10b981, 0 0 28px rgba(16, 185, 129, 0.55), inset 0 0 6px #ffffff;
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.6);
 }
-.led-unit.on[data-color="red"] .led-bulb {
+
+/* 亮燈狀態：高輝度紅光 LED */
+.led-unit.on[data-color="red"] .led-dome {
+  background: radial-gradient(circle at 50% 62%, #ffffff 0%, #fecaca 30%, #ef4444 75%, #b91c1c 100%);
+  border-color: #fecaca;
+  box-shadow: 0 0 16px #ef4444, 0 0 32px rgba(239, 68, 68, 0.55);
+}
+.led-unit.on[data-color="red"] .led-dome::after {
+  background: #ffffff;
+}
+.led-unit.on[data-color="red"] .led-rim {
   background: #ef4444;
   border-color: #fecaca;
-  box-shadow: 0 0 14px #ef4444, 0 0 28px rgba(239, 68, 68, 0.55), inset 0 0 6px #ffffff;
+  box-shadow: 0 2px 10px rgba(239, 68, 68, 0.6);
 }
-body.blueprint-mode .led-unit.on .led-bulb {
-  box-shadow: 0 0 0 3px rgba(217, 78, 31, 0.25);
-}
+
 .led-pin-label {
   font-size: 0.76rem;
   font-weight: 800;
