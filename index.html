@@ -3,108 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>首頁總覽 | 淡江大學機器人研究社</title>
+  <title>淡江大學機器人研究社 | TKU FNT ROBOTICS</title>
   <link rel="stylesheet" href="style.css?v=25">
-  <style>
-    /* 洞洞板 LED 點陣專屬樣式（獨立內建防塌陷） */
-    .led-perfboard {
-      background-color: #0e1311;
-      background-image: radial-gradient(rgba(229, 169, 60, 0.25) 1.5px, transparent 1.5px);
-      background-size: 16px 16px;
-      border: 2px solid #2e323b;
-      border-radius: 3px;
-      padding: 16px 14px;
-      margin: 12px 0;
-      min-height: 260px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.85);
-    }
-    .led-perfboard::before,
-    .led-perfboard::after {
-      content: "";
-      position: absolute;
-      top: 7px;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      border: 1.5px solid #e5a93c;
-      background: #181a1f;
-    }
-    .led-perfboard::before { left: 7px; }
-    .led-perfboard::after { right: 7px; }
-
-    .led-matrix-grid {
-      display: grid;
-      grid-template-columns: repeat(11, 18px);
-      grid-template-rows: repeat(11, 18px);
-      gap: 6px;
-      justify-content: center;
-    }
-    @media (max-width: 480px) {
-      .led-matrix-grid {
-        grid-template-columns: repeat(11, 15px);
-        grid-template-rows: repeat(11, 15px);
-        gap: 5px;
-      }
-    }
-
-    .matrix-dot {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #383d47 0%, #1d2026 70%);
-      border: 1px solid #3f4552;
-      transition: filter 0.2s ease, box-shadow 0.2s ease;
-      position: relative;
-    }
-    .matrix-dot::after {
-      content: "";
-      position: absolute;
-      top: 18%;
-      left: 22%;
-      width: 28%;
-      height: 28%;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.28);
-    }
-    .matrix-dot.led-green {
-      background: radial-gradient(circle at 40% 40%, #d1fae5 0%, #10b981 55%, #047857 100%);
-      border-color: #a7f3d0;
-      box-shadow: 0 0 8px #10b981, 0 0 16px rgba(16, 185, 129, 0.65);
-    }
-    .matrix-dot.led-red {
-      background: radial-gradient(circle at 40% 40%, #fee2e2 0%, #ef4444 55%, #b91c1c 100%);
-      border-color: #fecaca;
-      box-shadow: 0 0 9px #ef4444, 0 0 18px rgba(239, 68, 68, 0.75);
-    }
-    .matrix-dot.led-amber {
-      background: radial-gradient(circle at 40% 40%, #fef9c3 0%, #f59e0b 55%, #b45309 100%);
-      border-color: #fef08a;
-      box-shadow: 0 0 10px #f59e0b, 0 0 20px rgba(245, 158, 11, 0.8);
-    }
-    .matrix-dot.led-brown {
-      background: radial-gradient(circle at 40% 40%, #fed7aa 0%, #c2410c 60%, #7c2d12 100%);
-      border-color: #fdba74;
-      box-shadow: 0 0 7px rgba(194, 65, 12, 0.65);
-    }
-    .matrix-dot.led-ice {
-      background: radial-gradient(circle at 40% 40%, #e0f2fe 0%, #38bdf8 55%, #0284c7 100%);
-      border-color: #bae6fd;
-      box-shadow: 0 0 9px #38bdf8, 0 0 18px rgba(56, 189, 248, 0.75);
-    }
-    .matrix-dot.led-purple {
-      background: radial-gradient(circle at 40% 40%, #f3e8ff 0%, #a855f7 55%, #6b21a8 100%);
-      border-color: #e9d5ff;
-      box-shadow: 0 0 9px #a855f7, 0 0 18px rgba(168, 85, 247, 0.75);
-    }
-    .matrix-dot.twinkle-dim {
-      filter: brightness(0.45);
-      box-shadow: none;
-    }
-  </style>
 </head>
 <body>
   <canvas id="circuit-canvas"></canvas>
@@ -126,283 +26,184 @@
     </nav>
   </header>
 
+  <section class="hero">
+    <div class="hero-left">
+      <div class="hud-tag">TKU FNT ROBOTICS // WORKBENCH v2.0</div>
+      <h1 class="hero-title">淡江大學<span>機器人研究社</span></h1>
+      <p class="hero-desc">
+        沒有經驗、沒碰過工具也沒關係——我們從第一顆電阻、第一條機構線段開始帶起。結合機構製造、微控制器與人工智慧視覺，打造能動手實現的機器人工程基地。
+      </p>
+      <div class="cta-group">
+        <a href="https://www.instagram.com/tku_fnt" target="_blank" class="btn-primary">追蹤官方 IG (@tku_fnt) ↗</a>
+        <a href="schedule.html" class="btn-outline">查看社課行事曆 →</a>
+      </div>
+    </div>
+
+    <div class="perfboard-chassis">
+      <div class="perfboard-header">
+        <span>BOARD: TKU-FNT-V25 // 洞洞板焊接測試台</span>
+        <div class="perfboard-controls">
+          <button type="button" class="pb-ctrl-btn active" data-pattern="heart">愛心</button>
+          <button type="button" class="pb-ctrl-btn" data-pattern="smile">笑臉</button>
+          <button type="button" class="pb-ctrl-btn" data-pattern="arrow">箭頭</button>
+          <button type="button" class="pb-ctrl-btn" data-pattern="clear">清空</button>
+        </div>
+      </div>
+
+      <div class="perfboard-matrix" id="perfboard-matrix"></div>
+
+      <div class="perfboard-footer">
+        <span>點擊任意焊盤可手動點亮 / 熄滅 LED</span>
+        <span style="color: var(--secondary);">[STATUS: SOLDER READY]</span>
+      </div>
+    </div>
+  </section>
+
   <main>
-    <!-- 首屏：左側社名與入社入口 + 右側自動節慶洞洞板 LED 燈飾 -->
-    <section class="hero-compact">
-      <div>
-        <div class="hud-tag">TKU ROBOTICS CLUB // FEAR NOTHING</div>
-        <h1 style="font-size: clamp(2.1rem, 4.5vw, 3.2rem); font-weight: 900; line-height: 1.2;">
-          淡江大學<br><span style="color: var(--primary);">機器人研究社</span>
-        </h1>
-        <p class="hero-lead">
-          沒寫過程式也能來，從焊亮一顆 LED，到做出手機看得到的小氣象站。
-        </p>
-        <div class="cta-group" style="justify-content: flex-start;">
-          <a href="https://www.instagram.com/tku_fnt" target="_blank" class="btn-primary">
-            私訊官方 IG 詢問入社 ↗
-          </a>
-          <a href="faq.html" class="btn-outline">查看社費與時間</a>
-        </div>
-      </div>
-
-      <!-- 右側：自動依日期切換圖案的洞洞板 LED 燈板 -->
-      <div class="led-workbench" aria-label="洞洞板 LED 節慶造型燈板">
-        <div class="led-wb-header">
-          <div class="led-wb-title">⚡ 洞洞板 LED 節慶造型燈板</div>
-          <div class="led-readout" id="led-readout">
-            AUTO // XMAS_TREE
-          </div>
-        </div>
-
-        <div class="led-perfboard">
-          <div class="led-matrix-grid" id="led-matrix-grid"></div>
-        </div>
-
-        <div class="led-code-preview" id="led-code-preview">
-          🎄 12月限定：聖誕樹彩燈自動閃爍中
-        </div>
-      </div>
-    </section>
-
-    <!-- 社團最新公告欄（自動同步 Google 試算表 Announcements） -->
     <div class="sec-header">
-      <span class="sec-code">[01]</span>
-      <h2>社團最新公告 // CLUB BULLETINS</h2>
+      <span class="sec-code">[NOTICE]</span>
+      <h2>社團最新公告與近期活動 // ANNOUNCEMENTS</h2>
     </div>
-    <div id="announcement-list" class="announcement-board" style="margin-bottom: 48px;">
-      <div style="color: var(--muted); font-size: 0.9rem;">
-        正在載入最新社團公告...
-      </div>
+    <div class="notice-board" id="announcement-list">
+      <div style="color: var(--muted); font-size: 0.9rem;">正在從社團雲端同步最新公告...</div>
     </div>
 
-    <!-- 115-2 近期社課規劃預告 -->
-    <div class="sec-header">
-      <span class="sec-code">[02]</span>
-      <h2>115-2 學期社課規劃預告 // UPCOMING WORKSHOPS</h2>
+    <div class="sec-header" style="margin-top: 48px;">
+      <span class="sec-code">[QUICK-NAV]</span>
+      <h2>快速功能導覽 // SYSTEM MODULES</h2>
     </div>
-    <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 18px;">
-      下學期預計規劃 9 場實作課程，以下為前四週主題預告（確切上課時段與教室確認後將同步更新於課表）：
-    </p>
 
     <div class="grid">
       <div class="mech-card">
         <div>
-          <span class="module-id">03/04 // 115-2 WEEK 01</span>
-          <h3>電路基礎與實戰焊接</h3>
-          <p>認識電阻、LED 與基礎電路原理，親手拿起烙鐵焊出你的第一塊發光電路板。</p>
-          <div class="tags">
-            <span class="tag">零基礎友善</span>
-            <span class="tag">時間／教室：待公告</span>
-          </div>
+          <span class="module-id">MODULE // 01</span>
+          <h3>社課行事曆</h3>
+          <p>瀏覽本學期與下學期完整社課主題、上課時間與地點，包含 3D 設計列印、雷射切割與 Arduino 自走車。</p>
         </div>
+        <a href="schedule.html" class="resource-link-text">進入社課行事曆 →</a>
       </div>
 
       <div class="mech-card">
         <div>
-          <span class="module-id">03/11 // 115-2 WEEK 02</span>
-          <h3>AI 視覺辨識相機</h3>
-          <p>結合嵌入式開發板與鏡頭模組，讓機器人學會辨識人臉、顏色與指定物件。</p>
-          <div class="tags">
-            <span class="tag">AI 視覺</span>
-            <span class="tag">時間／教室：待公告</span>
-          </div>
+          <span class="module-id">MODULE // 02</span>
+          <h3>課前開發環境安裝教學</h3>
+          <p>新手必看圖文步驟：Arduino IDE 安裝、ESP32 套件設定、USB 驅動程式與常見錯誤排除。</p>
         </div>
+        <a href="setup.html" class="resource-link-text">開啟詳細安裝教學 →</a>
       </div>
 
       <div class="mech-card">
         <div>
-          <span class="module-id">03/18 // 115-2 WEEK 03</span>
-          <h3>多軸機械手臂控制</h3>
-          <p>了解伺服馬達角度控制與連桿運動原理，實作可精準夾取物體的桌面機械手臂。</p>
-          <div class="tags">
-            <span class="tag">機構與馬達</span>
-            <span class="tag">時間／教室：待公告</span>
-          </div>
+          <span class="module-id">MODULE // 03</span>
+          <h3>社務與社員專屬教材庫</h3>
+          <p>公開區域提供開發工具指引；社課講義、圖檔與範例程式碼請至社員專區輸入通行碼檢視。</p>
         </div>
-      </div>
-
-      <div class="mech-card">
-        <div>
-          <span class="module-id">03/25 // 115-2 WEEK 04</span>
-          <h3>物聯網手機小氣象站</h3>
-          <p>串接溫濕度感測器與 Wi-Fi 連網功能，把社辦環境數據即時傳送到手機網頁查看。</p>
-          <div class="tags">
-            <span class="tag">IoT 連網專題</span>
-            <span class="tag">時間／教室：待公告</span>
-          </div>
-        </div>
+        <a href="resources.html" class="resource-link-text">前往社務與社員專區 →</a>
       </div>
     </div>
 
-    <div style="text-align: center; margin-top: 28px;">
-      <a href="schedule.html" class="btn-outline">查看 115-1 剩餘場次與 115-2 完整 9 場課表 →</a>
+    <div class="sec-header" style="margin-top: 56px;">
+      <span class="sec-code">[RADAR]</span>
+      <h2>全球機器人開源專案即時動態 // GITHUB RADAR</h2>
     </div>
-
-    <!-- 全球開源機器人專案參考 -->
-    <div class="sec-header" style="margin-top: 64px;">
-      <span class="sec-code">[03]</span>
-      <h2>全球開源機器人專案參考 // OPEN-SOURCE BENCHMARK</h2>
+    <div id="home-news-status" style="color: var(--primary); font-size: 0.88rem; margin-bottom: 14px;">
+      正在同步最新開源專題靈感...
     </div>
-    <p id="home-news-status" style="color: var(--primary); font-size: 0.9rem; margin-bottom: 16px;">
-      正在自動抓取最新開源機器人專題...
-    </p>
     <div class="grid" id="home-news-feed"></div>
-    <div style="text-align: center; margin-top: 24px;">
-      <a href="news.html" class="btn-outline">查看更多創客實作專題與科技動態 →</a>
+    <div style="margin-top: 18px; text-align: right;">
+      <a href="news.html" class="resource-link-text" style="display: inline-block; margin-top: 0;">
+        查看更多創客靈感與專案動態 →
+      </a>
     </div>
   </main>
 
   <footer>WORKBENCH STATUS: ONLINE // © 2026 淡江大學機器人研究社 (@tku_fnt)</footer>
+  <script src="script.js?v=25"></script>
 
-  <!-- 洞洞板 LED 獨立運行腳本（直接內建於首頁，永不因外部更新而停擺） -->
   <script>
     (function() {
-      const grid = document.getElementById('led-matrix-grid');
-      const readout = document.getElementById('led-readout');
-      const preview = document.getElementById('led-code-preview');
-      if (!grid) return;
+      const matrixEl = document.getElementById('perfboard-matrix');
+      if (!matrixEl) return;
 
-      const patterns = {
-        xmas: {
-          badge: 'AUTO // XMAS_TREE',
-          text: '🎄 12月限定：聖誕樹彩燈自動閃爍中',
-          rows: [
-            '.....Y.....',
-            '....YYY....',
-            '.....G.....',
-            '....GRG....',
-            '...GIGYG...',
-            '....GGG....',
-            '...GYGRG...',
-            '..GIGGGBG..',
-            '.GRGGYGGIG.',
-            '....BBB....',
-            '....BBB....'
-          ]
-        },
-        firework: {
-          badge: 'AUTO // NEW_YEAR',
-          text: '🎆 新年慶典：高空煙火彩燈自動閃爍中',
-          rows: [
-            '.....R.....',
-            '..Y..R..Y..',
-            '...I.Y.I...',
-            '....RYR....',
-            'RR.Y.Y.Y.RR',
-            '...I.R.I...',
-            '..Y..R..Y..',
-            '.....I.....',
-            '...........',
-            '..Y.....Y..',
-            '.Y.Y...Y.Y.'
-          ]
-        },
-        pumpkin: {
-          badge: 'AUTO // HALLOWEEN',
-          text: '🎃 萬聖節限定：微笑南瓜燈自動閃爍中',
-          rows: [
-            '.....G.....',
-            '....GGG....',
-            '..YYYYYYY..',
-            '.YYPYYYPYY.',
-            'YYYYYYYYYYY',
-            'YYYYYPYYYYY',
-            'YY.YYYYY.YY',
-            '.YY.YYY.YY.',
-            '..YYYYYYY..',
-            '...........',
-            '...........'
-          ]
-        },
-        spark: {
-          badge: 'AUTO // MAKER_SPARK',
-          text: '⚡ 創客實作季：高壓電弧與能量核心脈動中',
-          rows: [
-            '......YY...',
-            '.....YYY...',
-            '....YYY....',
-            '...YYYY....',
-            '..YYYYYY...',
-            '.YYYYYYYY..',
-            '....YYYY...',
-            '....YYY....',
-            '...YYY.....',
-            '...YY......',
-            '..Y........'
-          ]
-        },
-        robot: {
-          badge: 'AUTO // TKU_FNT_BOT',
-          text: '🤖 社團迎新季：TKU FNT 機器人燈板亮燈中',
-          rows: [
-            '.....R.....',
-            '.....Y.....',
-            '..GGGGGGG..',
-            '.G.II.II.G.',
-            '.G.II.II.G.',
-            '.GGGGGGGGG.',
-            '.G.YYYYY.G.',
-            '..GGGGGGG..',
-            '....Y.Y....',
-            '...YY.YY...',
-            '...........'
-          ]
+      const ROWS = 9;
+      const COLS = 13;
+
+      const PATTERNS = {
+        heart: [
+          [0,0,0,1,1,0,0,0,1,1,0,0,0],
+          [0,0,1,1,1,1,0,1,1,1,1,0,0],
+          [0,1,1,1,1,1,1,1,1,1,1,1,0],
+          [0,1,1,1,1,1,1,1,1,1,1,1,0],
+          [0,0,1,1,1,1,1,1,1,1,1,0,0],
+          [0,0,0,1,1,1,1,1,1,1,0,0,0],
+          [0,0,0,0,1,1,1,1,1,0,0,0,0],
+          [0,0,0,0,0,1,1,1,0,0,0,0,0],
+          [0,0,0,0,0,0,1,0,0,0,0,0,0]
+        ],
+        smile: [
+          [0,0,0,0,1,1,1,1,1,0,0,0,0],
+          [0,0,0,1,0,0,0,0,0,1,0,0,0],
+          [0,0,1,0,1,0,0,0,1,0,1,0,0],
+          [0,0,1,0,0,0,0,0,0,0,1,0,0],
+          [0,0,1,0,1,0,0,0,1,0,1,0,0],
+          [0,0,1,0,0,1,1,1,0,0,1,0,0],
+          [0,0,0,1,0,0,0,0,0,1,0,0,0],
+          [0,0,0,0,1,1,1,1,1,0,0,0,0],
+          [0,0,0,0,0,0,0,0,0,0,0,0,0]
+        ],
+        arrow: [
+          [0,0,0,0,0,0,1,0,0,0,0,0,0],
+          [0,0,0,0,0,0,1,1,0,0,0,0,0],
+          [0,0,0,0,0,0,1,1,1,0,0,0,0],
+          [0,1,1,1,1,1,1,1,1,1,0,0,0],
+          [0,1,1,1,1,1,1,1,1,1,1,0,0],
+          [0,1,1,1,1,1,1,1,1,1,0,0,0],
+          [0,0,0,0,0,0,1,1,1,0,0,0,0],
+          [0,0,0,0,0,0,1,1,0,0,0,0,0],
+          [0,0,0,0,0,0,1,0,0,0,0,0,0]
+        ],
+        clear: Array.from({ length: ROWS }, () => Array(COLS).fill(0))
+      };
+
+      const pads = [];
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          const pad = document.createElement('button');
+          pad.type = 'button';
+          pad.className = 'solder-pad';
+          pad.setAttribute('aria-label', `焊盤 (${r + 1}, ${c + 1})`);
+          pad.addEventListener('click', () => {
+            pad.classList.toggle('lit');
+          });
+          matrixEl.appendChild(pad);
+          pads.push(pad);
         }
-      };
+      }
 
-      const colorMap = {
-        G: 'led-green',
-        R: 'led-red',
-        Y: 'led-amber',
-        B: 'led-brown',
-        I: 'led-ice',
-        P: 'led-purple'
-      };
-
-      const now = new Date();
-      const m = now.getMonth() + 1;
-      const d = now.getDate();
-
-      let key = 'robot';
-      if (m === 12) key = 'xmas';
-      else if (m === 1 || m === 2) key = 'firework';
-      else if (m === 10 && d >= 20) key = 'pumpkin';
-      else if (m >= 5 && m <= 8) key = 'spark';
-
-      const p = patterns[key];
-      if (readout) readout.textContent = p.badge;
-      if (preview) preview.textContent = p.text;
-
-      grid.innerHTML = '';
-      const blinkDots = [];
-
-      p.rows.forEach(row => {
-        for (let i = 0; i < row.length; i++) {
-          const ch = row[i];
-          const dot = document.createElement('div');
-          dot.className = 'matrix-dot';
-          if (colorMap[ch]) {
-            dot.classList.add(colorMap[ch]);
-            if (ch === 'R' || ch === 'Y' || ch === 'I' || ch === 'P') {
-              blinkDots.push(dot);
+      function applyPattern(name) {
+        const grid = PATTERNS[name] || PATTERNS.heart;
+        for (let r = 0; r < ROWS; r++) {
+          for (let c = 0; c < COLS; c++) {
+            const idx = r * COLS + c;
+            if (grid[r][c] === 1) {
+              pads[idx].classList.add('lit');
+            } else {
+              pads[idx].classList.remove('lit');
             }
           }
-          grid.appendChild(dot);
         }
-      });
-
-      if (blinkDots.length > 0) {
-        let phase = 0;
-        setInterval(() => {
-          phase = (phase + 1) % 2;
-          blinkDots.forEach((dot, idx) => {
-            dot.classList.toggle('twinkle-dim', idx % 2 === phase);
-          });
-        }, 650);
       }
+
+      applyPattern('heart');
+
+      document.querySelectorAll('.pb-ctrl-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.pb-ctrl-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          applyPattern(btn.dataset.pattern);
+        });
+      });
     })();
   </script>
-
-  <script src="script.js?v=25"></script>
 </body>
 </html>
