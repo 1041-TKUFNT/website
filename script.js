@@ -208,7 +208,7 @@ if (liveFeedContainer) {
   });
 }
 
-// 7. 創客靈感與開源專案自動雷達（Hackaday 實作 + GitHub 開源庫 + 台灣動態）
+// 7. 創客靈感與開源專案自動雷達
 async function loadMakerFeed(containerId, statusId, sourceType = 'hackaday', limit = 6) {
   const container = document.getElementById(containerId);
   const statusEl = document.getElementById(statusId);
@@ -370,30 +370,38 @@ async function loadAnnouncements() {
 loadAnnouncements();
 
 // =====================================================================
-// 9. 首頁互動式 8-Bit LED 邏輯實驗板
+// 9. 首頁 5mm 砲彈型 LED 節慶感應與氛圍燈飾引擎
 // =====================================================================
+const ledWorkbenchEl = document.querySelector('.led-workbench');
 const ledUnits = document.querySelectorAll('.led-unit');
 const ledReadoutEl = document.getElementById('led-readout');
 const ledCodeEl = document.getElementById('led-code-preview');
 let ledTimer = null;
 
-function updateLedReadout() {
+function setLedColors(colors) {
+  ledUnits.forEach((unit, idx) => {
+    unit.dataset.color = colors[idx % colors.length];
+  });
+}
+
+function updateLedReadout(customLabel = null) {
   if (!ledUnits.length || !ledReadoutEl) return;
   let binaryStr = '';
-  let lastPin = 'D7';
-  let lastState = 'LOW';
 
   ledUnits.forEach(unit => {
     const isOn = unit.classList.contains('on');
     binaryStr += isOn ? '1' : '0';
     const tag = unit.querySelector('.led-state-tag');
-    if (tag) tag.textContent = isOn ? 'HIGH' : 'LOW';
+    if (tag) tag.textContent = isOn ? 'ON' : 'OFF';
   });
 
-  const decValue = parseInt(binaryStr, 2);
-  const hexValue = '0x' + decValue.toString(16).toUpperCase().padStart(2, '0');
-  const asciiChar = (decValue >= 33 && decValue <= 126) ? ` · ASCII '${String.fromCharCode(decValue)}'` : '';
-  ledReadoutEl.textContent = `BIN: 0b${binaryStr} | DEC: ${decValue} | HEX: ${hexValue}${asciiChar}`;
+  if (customLabel) {
+    ledReadoutEl.textContent = customLabel;
+  } else {
+    const decValue = parseInt(binaryStr, 2);
+    const hexValue = '0x' + decValue.toString(16).toUpperCase().padStart(2, '0');
+    ledReadoutEl.textContent = `BIN: 0b${binaryStr} | DEC: ${decValue} | HEX: ${hexValue}`;
+  }
 }
 
 function stopLedAnimation() {
@@ -401,68 +409,110 @@ function stopLedAnimation() {
     clearInterval(ledTimer);
     ledTimer = null;
   }
+  if (ledWorkbenchEl) ledWorkbenchEl.classList.remove('breathing');
   document.querySelectorAll('[data-led-mode]').forEach(btn => btn.classList.remove('active-filter'));
 }
 
+function activateLedMode(mode) {
+  if (!ledUnits.length) return;
+  stopLedAnimation();
+
+  const activeBtn = document.querySelector(`[data-led-mode="${mode}"]`);
+  if (activeBtn) activeBtn.classList.add('active-filter');
+
+  // 模式 1：聖誕節彩燈（紅、綠、暖金、星光冰藍交錯閃爍）
+  if (mode === 'xmas') {
+    setLedColors(['red', 'green', 'amber', 'ice']);
+    let step = 0;
+    if (ledCodeEl) ledCodeEl.textContent = '🎄 聖誕節彩燈模式：紅綠暖金與冰藍交錯閃爍';
+    ledUnits.forEach((u, idx) => u.classList.toggle('on', idx % 2 === 0));
+    updateLedReadout('DECO // XMAS_LIGHTS');
+
+    ledTimer = setInterval(() => {
+      step = (step + 1) % 4;
+      ledUnits.forEach((u, idx) => {
+        if (step < 2) {
+          u.classList.toggle('on', idx % 2 === step);
+        } else {
+          u.classList.add('on');
+        }
+      });
+      updateLedReadout('DECO // XMAS_LIGHTS');
+    }, 650);
+    return;
+  }
+
+  // 模式 2：跨年煙火 / 慶典星閃（隨機星光閃爍）
+  if (mode === 'twinkle') {
+    setLedColors(['amber', 'ice', 'red', 'amber']);
+    if (ledCodeEl) ledCodeEl.textContent = '🎆 慶典星閃模式：隨機 PWM 星光點綴';
+    ledUnits.forEach(u => u.classList.add('on'));
+    updateLedReadout('DECO // STAR_TWINKLE');
+
+    ledTimer = setInterval(() => {
+      const targetIdx = Math.floor(Math.random() * ledUnits.length);
+      ledUnits[targetIdx].classList.toggle('on');
+      // 確保至少亮兩顆維持裝飾感
+      const onCount = document.querySelectorAll('.led-unit.on').length;
+      if (onCount < 2) ledUnits[(targetIdx + 1) % ledUnits.length].classList.add('on');
+      updateLedReadout('DECO // STAR_TWINKLE');
+    }, 320);
+    return;
+  }
+
+  // 模式 3：暖光呼吸燈（PWM 漸亮漸暗）
+  if (mode === 'breathe') {
+    setLedColors(['amber', 'amber', 'green', 'amber']);
+    ledUnits.forEach(u => u.classList.add('on'));
+    if (ledWorkbenchEl) ledWorkbenchEl.classList.add('breathing');
+    if (ledCodeEl) ledCodeEl.textContent = '✨ 暖光呼吸燈：analogWrite(PIN, PWM_WAVE);';
+    updateLedReadout('DECO // WARM_BREATHE');
+    return;
+  }
+
+  // 模式 4：跑馬燈掃描
+  if (mode === 'knight') {
+    setLedColors(['amber', 'amber', 'green', 'red']);
+    let pos = 0;
+    let dir = 1;
+    if (ledCodeEl) ledCodeEl.textContent = '⚡ 跑馬燈掃描：digitalWrite(D3..D0, HIGH);';
+    ledTimer = setInterval(() => {
+      ledUnits.forEach((u, idx) => u.classList.toggle('on', idx === pos));
+      updateLedReadout();
+      pos += dir;
+      if (pos >= ledUnits.length - 1 || pos <= 0) dir *= -1;
+    }, 180);
+  }
+}
+
 if (ledUnits.length) {
+  // 點擊單顆 LED 切換亮滅（進入手動控制）
   ledUnits.forEach(unit => {
     unit.addEventListener('click', () => {
       stopLedAnimation();
       const isNowOn = unit.classList.toggle('on');
-      const pinName = unit.dataset.pin || 'D7';
+      const pinName = unit.dataset.pin || 'D0';
       if (ledCodeEl) {
-        ledCodeEl.textContent = `Arduino 指令：digitalWrite(${pinName}, ${isNowOn ? 'HIGH' : 'LOW'});`;
+        ledCodeEl.textContent = `手動控制：digitalWrite(${pinName}, ${isNowOn ? 'HIGH' : 'LOW'});`;
       }
       updateLedReadout();
     });
   });
 
+  // 綁定燈效按鈕
   document.querySelectorAll('[data-led-mode]').forEach(btn => {
     btn.addEventListener('click', () => {
-      const mode = btn.dataset.ledMode;
-      stopLedAnimation();
-
-      if (mode === 'clear') {
-        ledUnits.forEach(u => u.classList.remove('on'));
-        if (ledCodeEl) ledCodeEl.textContent = '指令：所有接腳設為 LOW (0V)';
-        updateLedReadout();
-        return;
-      }
-
-      if (mode === 'all') {
-        ledUnits.forEach(u => u.classList.add('on'));
-        if (ledCodeEl) ledCodeEl.textContent = '指令：PORTD = 0xFF; // 全數點亮';
-        updateLedReadout();
-        return;
-      }
-
-      btn.classList.add('active-filter');
-
-      if (mode === 'blink') {
-        let state = true;
-        if (ledCodeEl) ledCodeEl.textContent = '執行中：Arduino Blink 基礎閃爍測試 (500ms)';
-        ledUnits.forEach((u, idx) => u.classList.toggle('on', idx % 2 === 0));
-        updateLedReadout();
-        ledTimer = setInterval(() => {
-          state = !state;
-          ledUnits.forEach((u, idx) => u.classList.toggle('on', state ? idx % 2 === 0 : idx % 2 !== 0));
-          updateLedReadout();
-        }, 500);
-      }
-
-      if (mode === 'knight') {
-        let pos = 0;
-        let dir = 1;
-        if (ledCodeEl) ledCodeEl.textContent = '執行中：流水跑馬燈掃描測試 (Knight Rider)';
-        ledTimer = setInterval(() => {
-          ledUnits.forEach((u, idx) => u.classList.toggle('on', idx === pos));
-          updateLedReadout();
-          pos += dir;
-          if (pos >= ledUnits.length - 1 || pos <= 0) dir *= -1;
-        }, 120);
-      }
+      activateLedMode(btn.dataset.ledMode);
     });
   });
 
-  updateLedReadout();
+  // 根據當下月份自動套用應景節慶燈效
+  const currentMonth = new Date().getMonth() + 1; // 1 ~ 12
+  if (currentMonth === 12) {
+    activateLedMode('xmas');      // 12月自動開啟聖誕彩燈
+  } else if (currentMonth === 1 || currentMonth === 2) {
+    activateLedMode('twinkle');   // 1-2月跨年與新春星閃
+  } else {
+    activateLedMode('breathe');   // 平常日自動開啟暖光呼吸燈飾
+  }
 }
