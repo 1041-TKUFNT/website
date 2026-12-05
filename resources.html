@@ -4,7 +4,68 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>社務公開與學習資料庫 | 淡江大學機器人研究社</title>
-  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="style.css?v=18">
+  <style>
+    /* 社員專區登入面板樣式 */
+    .member-portal-box {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 2px;
+      padding: 22px 20px;
+      box-shadow: var(--shadow-hard);
+      margin-bottom: 48px;
+    }
+
+    .member-login-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+      max-width: 520px;
+    }
+
+    .member-input {
+      flex: 1 1 220px;
+      background: var(--input-bg);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 2px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    .member-input:focus {
+      border-color: var(--primary);
+    }
+
+    .member-msg {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #ef4444;
+      min-height: 20px;
+    }
+
+    .member-unlocked-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    .member-notice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+  </style>
 </head>
 <body>
   <canvas id="circuit-canvas"></canvas>
@@ -27,32 +88,88 @@
   </header>
 
   <main>
-    <div class="hud-tag">PUBLIC ARCHIVE & LEARNING HUB</div>
+    <div class="hud-tag">PUBLIC ARCHIVE & MEMBER WORKSPACE</div>
     <h1 style="font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 900; margin-bottom: 12px;">
       社務公開與學習資料庫
     </h1>
-    <p style="color: var(--muted); font-size: 0.96rem; margin-bottom: 36px; max-width: 780px;">
-      彙整本社公開組織規章、器材借用辦法，以及社課前開發環境安裝指南與常用開源學習工具。
+    <p style="color: var(--muted); font-size: 0.96rem; margin-bottom: 32px; max-width: 780px;">
+      彙整本社公開學習工具、課前環境安裝教學與社務規章；已入社社員可於下方輸入學期通行碼，解鎖各週課程資料包、教學程式碼庫與社員專屬資訊。
     </p>
 
-    <!-- 區塊 01：公開學習資料庫（首張卡片即引導至 setup.html） -->
+    <!-- =================================================================
+         區塊 01：社員專區登入與解鎖內容（驗證成功後才動態顯示）
+         ================================================================= -->
     <div class="sec-header">
       <span class="sec-code">[01]</span>
-      <h2>公開學習資料庫 // LEARNING TOOLKIT</h2>
+      <h2>社員專屬工作區 // MEMBER ACCESS</h2>
+    </div>
+
+    <div class="member-portal-box" id="member-portal">
+      <!-- 未登入狀態：顯示密碼輸入框 -->
+      <div id="member-lock-view">
+        <div style="display: flex; align-items: center; gap: 8px; font-weight: 900; color: var(--primary); font-size: 0.95rem;">
+          <span>🔒 社員身分驗證（已鎖定）</span>
+        </div>
+        <p style="color: var(--muted); font-size: 0.9rem; margin-top: 6px;">
+          請輸入本學期社員 LINE 群組記事本公告之「社員通行碼」，即可查看社課投影片資料包、教學 GitHub 程式碼庫與社辦器材預約資訊。
+        </p>
+        <form id="member-login-form" class="member-login-row">
+          <input
+            type="password"
+            id="member-passcode-input"
+            class="member-input"
+            placeholder="請輸入社員通行碼..."
+            autocomplete="off"
+            required
+          >
+          <button type="submit" id="member-login-btn" class="btn-primary" style="padding: 10px 20px;">
+            解鎖資料包
+          </button>
+        </form>
+        <div id="member-login-msg" class="member-msg"></div>
+      </div>
+
+      <!-- 已登入狀態：驗證成功後由後端動態填入內容 -->
+      <div id="member-unlocked-view" style="display: none;">
+        <div class="member-unlocked-header">
+          <div>
+            <span class="status-pill">ACCESS GRANTED // 已驗證社員身分</span>
+            <h3 id="member-semester-title" style="font-size: 1.15rem; font-weight: 900; margin-top: 6px;">
+              115 學年度社員專屬工作區
+            </h3>
+          </div>
+          <button type="button" id="member-logout-btn" class="mode-btn">
+            鎖定並登出
+          </button>
+        </div>
+
+        <!-- 社員專屬內部公告 -->
+        <div id="member-notices-container" class="member-notice-list"></div>
+
+        <!-- 課程資料包與教學 GitHub 卡片區 -->
+        <div id="member-packs-container" class="grid"></div>
+      </div>
+    </div>
+
+    <!-- =================================================================
+         區塊 02：公開學習資料庫（免登入即可查看）
+         ================================================================= -->
+    <div class="sec-header">
+      <span class="sec-code">[02]</span>
+      <h2>公開學習資料庫 // PUBLIC LEARNING TOOLKIT</h2>
     </div>
     <div class="grid" style="margin-bottom: 56px;">
-      <!-- 顯眼引導卡片：點擊開啟 setup.html -->
       <a href="setup.html" class="mech-card" style="border-color: var(--primary); border-left: 5px solid var(--primary);">
         <div>
           <span class="module-id">PRE-WORKSHOP // 課前必看</span>
-          <h3>⚡ 課前開發環境安裝指南</h3>
-          <p>包含 Arduino IDE 2.x 下載、ESP32 開發板網址一鍵複製、CH340 / CP210x 驅動程式安裝與常見連接埠排錯教學。</p>
+          <h3>⚡ 課前開發環境詳細安裝教學</h3>
+          <p>包含 Arduino IDE 2.x 下載、ESP32 開發板網址一鍵複製、CH340 / CP210x 驅動程式安裝與常見連接埠排錯百科。</p>
           <div class="tags">
             <span class="tag">Windows / Mac 通用</span>
-            <span class="tag">出發前自我檢查清單</span>
+            <span class="tag">含左側章節目錄</span>
           </div>
         </div>
-        <span class="resource-link-text">進入安裝教學頁面 →</span>
+        <span class="resource-link-text">進入詳細安裝教學 →</span>
       </a>
 
       <a href="https://wokwi.com/" target="_blank" class="mech-card">
@@ -80,24 +197,13 @@
         </div>
         <span class="resource-link-text">開啟 Tinkercad ↗</span>
       </a>
-
-      <a href="https://github.com/1041-tkufnt" target="_blank" class="mech-card">
-        <div>
-          <span class="module-id">OPEN SOURCE // GITHUB</span>
-          <h3>TKU FNT 社團開源程式碼庫</h3>
-          <p>收錄歷屆社課範例程式、專題架構與網頁原始碼，歡迎社員 Fork 與一起參與維護。</p>
-          <div class="tags">
-            <span class="tag">範例程式</span>
-            <span class="tag">GitHub</span>
-          </div>
-        </div>
-        <span class="resource-link-text">前往社團 GitHub 組織 ↗</span>
-      </a>
     </div>
 
-    <!-- 區塊 02：社務公開文件與規章 -->
+    <!-- =================================================================
+         區塊 03：社務公開文件與規章
+         ================================================================= -->
     <div class="sec-header">
-      <span class="sec-code">[02]</span>
+      <span class="sec-code">[03]</span>
       <h2>社務公開文件 // PUBLIC GOVERNANCE</h2>
     </div>
     <div class="grid">
@@ -143,6 +249,124 @@
   </main>
 
   <footer>WORKBENCH STATUS: ONLINE // © 2026 淡江大學機器人研究社 (@tku_fnt)</footer>
-  <script src="script.js?v=14"></script>
+  <script src="script.js?v=18"></script>
+
+  <!-- 社員專區後端驗證與動態渲染邏輯 -->
+  <script>
+    (function() {
+      // 沿用你原本的 Google Apps Script 部署網址
+      const MEMBER_AUTH_API = "https://script.google.com/macros/s/AKfycbw3YuxxVYaIeTxjsRYNDSAsITzyfnBwJCwmk4i01exnys6NRI1nHYvcLWMvqApRPUS1hg/exec";
+
+      const lockView = document.getElementById('member-lock-view');
+      const unlockedView = document.getElementById('member-unlocked-view');
+      const loginForm = document.getElementById('member-login-form');
+      const passInput = document.getElementById('member-passcode-input');
+      const loginBtn = document.getElementById('member-login-btn');
+      const msgEl = document.getElementById('member-login-msg');
+      const logoutBtn = document.getElementById('member-logout-btn');
+
+      function renderMemberData(data) {
+        if (!data || !data.success) return;
+
+        const titleEl = document.getElementById('member-semester-title');
+        if (titleEl && data.semester) titleEl.textContent = data.semester;
+
+        // 1. 渲染社員專屬通知
+        const noticesBox = document.getElementById('member-notices-container');
+        if (noticesBox && Array.isArray(data.notices)) {
+          noticesBox.innerHTML = data.notices.map(n => `
+            <div class="notice-item pinned">
+              <div class="notice-left">
+                <span class="notice-badge">${n.badge}</span>
+                <span class="notice-title">${n.title}</span>
+              </div>
+              <span class="notice-sub">${n.detail}</span>
+            </div>
+          `).join('');
+        }
+
+        // 2. 渲染課程資料包與教學 GitHub 卡片
+        const packsBox = document.getElementById('member-packs-container');
+        if (packsBox && Array.isArray(data.packs)) {
+          packsBox.innerHTML = data.packs.map(p => `
+            <a href="${p.url}" target="_blank" class="mech-card">
+              <div>
+                <span class="module-id">${p.id}</span>
+                <h3>${p.title}</h3>
+                <p>${p.desc}</p>
+                <div class="tags">
+                  ${(p.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}
+                </div>
+              </div>
+              <span class="resource-link-text">${p.linkText || '開啟資源 ↗'}</span>
+            </a>
+          `).join('');
+        }
+
+        lockView.style.display = 'none';
+        unlockedView.style.display = 'block';
+      }
+
+      async function verifyPasscode(code, isAutoRestore = false) {
+        if (!code) return;
+        if (!isAutoRestore) {
+          loginBtn.disabled = true;
+          loginBtn.textContent = '驗證中...';
+          msgEl.textContent = '';
+        }
+
+        try {
+          const res = await fetch(MEMBER_AUTH_API, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ passcode: code })
+          });
+          const data = await res.json();
+
+          if (data.success) {
+            sessionStorage.setItem('tku_member_pass', code);
+            renderMemberData(data);
+          } else {
+            sessionStorage.removeItem('tku_member_pass');
+            if (!isAutoRestore) {
+              msgEl.textContent = data.message || '通行碼錯誤，請重新輸入。';
+            }
+          }
+        } catch (err) {
+          if (!isAutoRestore) {
+            msgEl.textContent = '驗證連線逾時，請確認網路狀態或稍後再試。';
+          }
+        } finally {
+          if (!isAutoRestore) {
+            loginBtn.disabled = false;
+            loginBtn.textContent = '解鎖資料包';
+          }
+        }
+      }
+
+      if (loginForm) {
+        loginForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          verifyPasscode(passInput.value.trim(), false);
+        });
+      }
+
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', () => {
+          sessionStorage.removeItem('tku_member_pass');
+          passInput.value = '';
+          msgEl.textContent = '';
+          unlockedView.style.display = 'none';
+          lockView.style.display = 'block';
+        });
+      }
+
+      // 若同一瀏覽器分頁已驗證過，自動維持解鎖狀態
+      const savedPass = sessionStorage.getItem('tku_member_pass');
+      if (savedPass) {
+        verifyPasscode(savedPass, true);
+      }
+    })();
+  </script>
 </body>
 </html>
