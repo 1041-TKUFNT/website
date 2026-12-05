@@ -1,0 +1,806 @@
+/* =====================================================================
+   淡江大學機器人研究社 (@tku_fnt) 原創視覺風格
+   主題：PCB 銅箔工作台 (預設) × 工程製圖描圖紙 (切換模式)
+   ===================================================================== */
+
+:root {
+  --bg: #111215;
+  --surface: #181a1f;
+  --surface-hover: #1f2229;
+  --grid-major: rgba(217, 155, 38, 0.09);
+  --grid-minor: rgba(255, 255, 255, 0.03);
+  --primary: #e5a93c;       /* PCB 沉金銅箔色 */
+  --secondary: #10b981;     /* 示波器 / 防焊綠 */
+  --text: #f3f4f6;
+  --muted: #9ca3af;
+  --border: #2e323b;
+  --shadow-hard: 4px 4px 0px #000000;
+  --header-bg: rgba(17, 18, 21, 0.95);
+  --terminal-bg: #0a0b0d;
+  --terminal-text: #10b981;
+  --input-bg: #0d0e11;
+}
+
+/* 切換模式：工程製圖描圖紙（暖米白製圖紙 × 碳墨線 × 工業紅橘） */
+body.blueprint-mode {
+  --bg: #f3efe6;
+  --surface: #fbf9f5;
+  --surface-hover: #ffffff;
+  --grid-major: rgba(24, 24, 27, 0.09);
+  --grid-minor: rgba(24, 24, 27, 0.04);
+  --primary: #d94e1f;       /* 工程校對紅橘 */
+  --secondary: #0f766e;     /* 製圖墨綠 */
+  --text: #18181b;
+  --muted: #52525b;
+  --border: #18181b;
+  --shadow-hard: 4px 4px 0px #18181b;
+  --header-bg: rgba(243, 239, 230, 0.95);
+  --terminal-bg: #18181b;
+  --terminal-text: #fbbf24;
+  --input-bg: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(to right, var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-minor) 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+  color: var(--text);
+  font-family: "JetBrains Mono", "SF Mono", "Noto Sans TC", system-ui, sans-serif;
+  overflow-x: hidden;
+  line-height: 1.65;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#circuit-canvas {
+  opacity: 0.22;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* 頂部工業銘牌導覽列 */
+header {
+  position: fixed;
+  top: 14px; left: 50%;
+  transform: translateX(-50%);
+  width: 94%; max-width: 1140px;
+  padding: 12px 20px;
+  background: var(--header-bg);
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow-hard);
+  border-radius: 2px;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap;
+  z-index: 100;
+}
+.brand {
+  display: flex; align-items: center; gap: 10px;
+  font-weight: 900; letter-spacing: 1.5px; color: var(--text);
+  text-decoration: none;
+  font-size: 0.96rem;
+  text-transform: uppercase;
+}
+.status-dot {
+  width: 10px; height: 10px;
+  border-radius: 0px;
+  background: var(--secondary);
+  border: 1px solid var(--text);
+  animation: blink 2s infinite;
+  flex-shrink: 0;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.mobile-menu-btn {
+  display: none;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  padding: 5px 11px;
+  border-radius: 2px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  line-height: 1;
+}
+
+nav { display: flex; align-items: center; gap: 6px; }
+nav a {
+  color: var(--muted); text-decoration: none; font-size: 0.84rem; font-weight: 600;
+  padding: 6px 9px; border-radius: 2px;
+  border: 1px solid transparent;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+nav a:hover {
+  color: var(--text);
+  border-color: var(--border);
+  background: var(--surface);
+}
+nav a.active {
+  color: #111215;
+  background: var(--primary);
+  border-color: var(--primary);
+  font-weight: 800;
+}
+body.blueprint-mode nav a.active {
+  color: #ffffff;
+}
+
+.mode-btn {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  padding: 6px 11px;
+  border-radius: 2px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+.mode-btn:hover, .mode-btn.active-filter {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #111215;
+}
+body.blueprint-mode .mode-btn:hover,
+body.blueprint-mode .mode-btn.active-filter {
+  color: #ffffff;
+}
+
+/* 主要內容容器 */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 108px 18px 60px;
+}
+
+/* 首頁緊湊雙欄 Hero */
+.hero-compact {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 32px;
+  align-items: center;
+  padding: 16px 0 44px;
+}
+.hero-lead {
+  font-size: 1.06rem;
+  color: var(--text);
+  margin: 16px 0 26px;
+  line-height: 1.75;
+  border-left: 4px solid var(--primary);
+  padding-left: 16px;
+}
+
+/* =====================================================================
+   首屏右側：互動式 5mm 砲彈型 LED 麵包板實驗台
+   ===================================================================== */
+.led-workbench {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 2px;
+  padding: 18px;
+  box-shadow: var(--shadow-hard);
+  width: 100%;
+}
+.led-wb-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1.5px solid var(--border);
+}
+.led-wb-title {
+  font-size: 0.82rem;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  color: var(--primary);
+}
+.led-readout {
+  font-size: 0.76rem;
+  font-weight: 800;
+  background: var(--terminal-bg);
+  color: var(--terminal-text);
+  padding: 4px 9px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+}
+.led-bank {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.led-unit {
+  background: var(--bg);
+  border: 1.5px solid var(--border);
+  border-radius: 2px;
+  padding: 12px 6px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 0.1s, border-color 0.15s;
+  user-select: none;
+  position: relative;
+}
+.led-unit:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+.led-unit:active {
+  transform: translateY(1px);
+}
+
+/* 實體 5mm 砲彈型 LED 結構（圓頂 + 反光杯 + 底座凸緣 + 一長一短接腳） */
+.led-component {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 4px 0 2px;
+}
+.led-dome {
+  width: 26px;
+  height: 32px;
+  border-radius: 13px 13px 3px 3px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(120,125,135,0.25) 45%, rgba(45,48,56,0.6) 100%);
+  border: 1.5px solid #525866;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.15s ease;
+}
+.led-dome::before {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 4px;
+  height: 16px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.45);
+}
+.led-dome::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 11px;
+  height: 9px;
+  background: rgba(160, 165, 175, 0.45);
+  clip-path: polygon(15% 0%, 85% 0%, 100% 100%, 0% 100%);
+  transition: background 0.15s;
+}
+.led-rim {
+  width: 30px;
+  height: 5px;
+  border-radius: 2px;
+  background: #3f4451;
+  border: 1px solid #525866;
+  transition: all 0.15s ease;
+}
+.led-legs {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  height: 18px;
+}
+.led-leg-anode {
+  width: 2.5px;
+  height: 18px;
+  background: linear-gradient(to bottom, #d4d4d8, #71717a);
+  border-radius: 0 0 1px 1px;
+}
+.led-leg-cathode {
+  width: 2.5px;
+  height: 13px;
+  background: linear-gradient(to bottom, #d4d4d8, #71717a);
+  border-radius: 0 0 1px 1px;
+}
+.led-pads {
+  display: flex;
+  gap: 6px;
+  margin-top: -4px;
+}
+.led-pad {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  border: 1.5px solid var(--primary);
+  background: var(--terminal-bg);
+}
+
+body.blueprint-mode .led-dome {
+  background: linear-gradient(135deg, rgba(255,255,255,0.85) 0%, rgba(212,212,216,0.75) 100%);
+  border-color: #3f3f46;
+}
+body.blueprint-mode .led-rim {
+  background: #d4d4d8;
+  border-color: #3f3f46;
+}
+
+/* 亮燈狀態：琥珀金 LED */
+.led-unit.on[data-color="amber"] .led-dome {
+  background: radial-gradient(circle at 50% 62%, #ffffff 0%, #fef08a 30%, #f59e0b 75%, #b45309 100%);
+  border-color: #fef08a;
+  box-shadow: 0 0 16px #f59e0b, 0 0 32px rgba(245, 158, 11, 0.55);
+}
+.led-unit.on[data-color="amber"] .led-dome::after { background: #ffffff; }
+.led-unit.on[data-color="amber"] .led-rim {
+  background: #f59e0b;
+  border-color: #fef08a;
+  box-shadow: 0 2px 10px rgba(245, 158, 11, 0.6);
+}
+
+/* 亮燈狀態：翠綠 LED */
+.led-unit.on[data-color="green"] .led-dome {
+  background: radial-gradient(circle at 50% 62%, #ffffff 0%, #a7f3d0 30%, #10b981 75%, #047857 100%);
+  border-color: #a7f3d0;
+  box-shadow: 0 0 16px #10b981, 0 0 32px rgba(16, 185, 129, 0.55);
+}
+.led-unit.on[data-color="green"] .led-dome::after { background: #ffffff; }
+.led-unit.on[data-color="green"] .led-rim {
+  background: #10b981;
+  border-color: #a7f3d0;
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.6);
+}
+
+/* 亮燈狀態：高輝度紅光 LED */
+.led-unit.on[data-color="red"] .led-dome {
+  background: radial-gradient(circle at 50% 62%, #ffffff 0%, #fecaca 30%, #ef4444 75%, #b91c1c 100%);
+  border-color: #fecaca;
+  box-shadow: 0 0 16px #ef4444, 0 0 32px rgba(239, 68, 68, 0.55);
+}
+.led-unit.on[data-color="red"] .led-dome::after { background: #ffffff; }
+.led-unit.on[data-color="red"] .led-rim {
+  background: #ef4444;
+  border-color: #fecaca;
+  box-shadow: 0 2px 10px rgba(239, 68, 68, 0.6);
+}
+
+.led-pin-label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--muted);
+}
+.led-unit.on .led-pin-label { color: var(--text); }
+.led-state-tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 2px;
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+.led-unit.on .led-state-tag {
+  background: var(--primary);
+  color: #111215;
+  border-color: var(--primary);
+}
+body.blueprint-mode .led-unit.on .led-state-tag { color: #ffffff; }
+
+.led-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.led-btn-group {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.led-btn-group .mode-btn {
+  padding: 6px 4px;
+  text-align: center;
+  font-size: 0.74rem;
+}
+.led-code-preview {
+  font-size: 0.76rem;
+  color: var(--muted);
+  font-weight: 600;
+  background: var(--bg);
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+}
+
+/* 工業標籤與按鈕 */
+.hud-tag {
+  display: inline-block;
+  font-size: 0.76rem; letter-spacing: 1.5px; font-weight: 800;
+  color: var(--secondary);
+  border: 1.5px solid var(--secondary);
+  background: var(--surface);
+  padding: 4px 12px; border-radius: 2px;
+  margin-bottom: 14px;
+}
+
+.cta-group { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; width: 100%; }
+.btn-primary {
+  background: var(--primary);
+  color: #111215;
+  padding: 12px 24px;
+  font-weight: 900;
+  text-decoration: none;
+  border: 1.5px solid var(--border);
+  border-radius: 2px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.94rem;
+  box-shadow: var(--shadow-hard);
+  transition: transform 0.1s, box-shadow 0.1s;
+  display: inline-block;
+}
+body.blueprint-mode .btn-primary { color: #ffffff; }
+.btn-primary:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px #000000;
+}
+.btn-primary:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #000000;
+}
+
+.btn-outline {
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 12px 22px;
+  text-decoration: none;
+  border-radius: 2px;
+  font-weight: 700;
+  box-shadow: var(--shadow-hard);
+  transition: transform 0.1s, border-color 0.2s;
+  display: inline-block;
+}
+.btn-outline:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translate(-1px, -1px);
+}
+
+/* 區塊標題 */
+.sec-header {
+  display: flex; align-items: center; gap: 12px;
+  margin-bottom: 22px;
+  border-bottom: 2px solid var(--border);
+  padding-bottom: 10px;
+}
+.sec-code {
+  background: var(--text);
+  color: var(--bg);
+  padding: 2px 8px;
+  font-weight: 900;
+  font-size: 0.82rem;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+.sec-header h2 {
+  font-size: clamp(1.2rem, 3.8vw, 1.55rem);
+  font-weight: 900;
+  letter-spacing: 0.5px;
+}
+
+/* 首頁即時公告欄（PCB 工業銘牌風） */
+.announcement-board {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.notice-item {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-left: 5px solid var(--secondary);
+  border-radius: 2px;
+  padding: 14px 18px;
+  box-shadow: var(--shadow-hard);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s, border-color 0.2s;
+}
+.notice-item:hover {
+  transform: translate(-2px, -2px);
+  border-color: var(--primary);
+}
+.notice-item.pinned {
+  border-left-color: var(--primary);
+  background: var(--surface-hover);
+}
+.notice-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.notice-badge {
+  font-size: 0.75rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 2px;
+  background: var(--bg);
+  color: var(--secondary);
+  border: 1px solid var(--secondary);
+}
+.notice-item.pinned .notice-badge {
+  background: var(--primary);
+  color: #111215;
+  border-color: var(--primary);
+}
+body.blueprint-mode .notice-item.pinned .notice-badge { color: #ffffff; }
+.notice-date {
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.notice-title {
+  font-weight: 800;
+  font-size: 0.96rem;
+}
+.notice-sub {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+/* 工程卡片 */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+.mech-card {
+  position: relative;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 2px;
+  padding: 24px;
+  box-shadow: var(--shadow-hard);
+  transition: transform 0.15s ease, border-color 0.2s, background-color 0.2s;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.mech-card::after {
+  content: "+";
+  position: absolute; top: 6px; right: 10px;
+  color: var(--muted);
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+.mech-card:hover {
+  border-color: var(--primary);
+  background: var(--surface-hover);
+  transform: translate(-2px, -2px);
+}
+.module-id {
+  font-size: 0.76rem;
+  color: var(--primary);
+  letter-spacing: 1px;
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 800;
+}
+.mech-card h3 { font-size: 1.2rem; font-weight: 800; margin-bottom: 10px; }
+.mech-card p { color: var(--muted); font-size: 0.92rem; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.tag {
+  font-size: 0.75rem; padding: 3px 9px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  color: var(--text);
+  font-weight: 600;
+}
+.resource-link-text {
+  margin-top: 18px; font-size: 0.86rem; font-weight: 800;
+  color: var(--primary); display: inline-block; text-decoration: none;
+}
+
+/* 社課時間表 */
+.table-wrapper {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 2px;
+  box-shadow: var(--shadow-hard);
+  overflow-x: auto;
+}
+.schedule-table { width: 100%; border-collapse: collapse; text-align: left; }
+.schedule-table th {
+  background: var(--bg);
+  color: var(--primary);
+  padding: 13px 16px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  border-bottom: 1.5px solid var(--border);
+}
+.schedule-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.92rem;
+}
+.schedule-table tr:last-child td { border-bottom: none; }
+.schedule-table tr:hover td { background: var(--surface-hover); }
+
+.week-badge {
+  display: inline-block; padding: 2px 7px;
+  background: var(--primary);
+  color: #111215;
+  border-radius: 2px; font-size: 0.78rem; font-weight: 900;
+  margin-right: 6px;
+}
+body.blueprint-mode .week-badge { color: #ffffff; }
+
+.status-pill {
+  font-size: 0.76rem; padding: 3px 9px; border-radius: 2px;
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--secondary);
+  border: 1px solid var(--secondary);
+  display: inline-block; font-weight: 800;
+}
+.status-pill.upcoming {
+  background: var(--bg);
+  color: var(--muted);
+  border-color: var(--border);
+}
+
+/* 分頁切換按鈕 */
+.access-tabs { display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
+.tab-btn {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  color: var(--muted);
+  padding: 11px 18px;
+  border-radius: 2px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.15s;
+  flex: 1 1 auto;
+  text-align: center;
+  box-shadow: var(--shadow-hard);
+}
+.tab-btn:hover { color: var(--text); border-color: var(--primary); }
+.tab-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #111215;
+}
+body.blueprint-mode .tab-btn.active { color: #ffffff; }
+
+.zone-panel { display: none; }
+.zone-panel.active { display: block; }
+
+/* 資訊框與營隊區塊 */
+.lock-box, .camp-hero {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 2px;
+  padding: 32px 20px;
+  text-align: center;
+  box-shadow: var(--shadow-hard);
+}
+.lock-box { max-width: 620px; margin: 16px auto; }
+.camp-info-list {
+  list-style: none; margin-top: 12px;
+  display: flex; flex-direction: column; gap: 10px;
+  color: var(--muted); font-size: 0.94rem;
+}
+.camp-info-list strong { color: var(--text); }
+
+/* 競賽倒數標籤 */
+.countdown-badge {
+  font-size: 0.75rem; font-weight: 800;
+  padding: 2px 8px; border-radius: 2px;
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--secondary); border: 1px solid var(--secondary);
+  white-space: nowrap;
+}
+.countdown-badge.urgent { background: var(--primary); color: #111215; border-color: var(--primary); }
+.countdown-badge.expired { background: var(--bg); color: var(--muted); border-color: var(--border); }
+.feed-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* FAQ 手風琴 */
+.faq-list { display: flex; flex-direction: column; gap: 14px; }
+.faq-item {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 2px;
+  box-shadow: var(--shadow-hard);
+  overflow: hidden;
+}
+.faq-item.active { border-color: var(--primary); }
+.faq-question {
+  width: 100%; background: transparent; border: none; color: var(--text);
+  padding: 16px 18px; text-align: left; font-size: 0.98rem; font-weight: 800;
+  font-family: inherit; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 14px;
+}
+.faq-question:hover { color: var(--primary); }
+.faq-icon { color: var(--primary); font-size: 1.25rem; font-weight: 900; transition: transform 0.25s ease; flex-shrink: 0; }
+.faq-item.active .faq-icon { transform: rotate(45deg); }
+.faq-answer {
+  max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease;
+  color: var(--muted); font-size: 0.92rem; padding: 0 18px;
+}
+.faq-item.active .faq-answer {
+  max-height: 320px; padding: 14px 18px 18px; border-top: 1px solid var(--border);
+}
+
+footer {
+  text-align: center; padding: 26px 16px;
+  border-top: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--muted); font-size: 0.82rem; font-weight: 600;
+}
+
+/* =====================================================================
+   手機端響應式設計 (小於 920px 自動收合選單 & 表格轉工程卡片)
+   ===================================================================== */
+@media (max-width: 920px) {
+  header { padding: 12px 16px; top: 10px; }
+  .mobile-menu-btn { display: inline-block; }
+  nav {
+    display: none; width: 100%; flex-direction: column; align-items: stretch;
+    gap: 8px; margin-top: 12px; padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  nav.nav-open { display: flex; }
+  nav a { padding: 10px 14px; font-size: 0.94rem; border: 1px solid var(--border); background: var(--bg); }
+  nav .mode-btn { margin-top: 4px; padding: 10px; text-align: center; font-size: 0.9rem; }
+  main { padding-top: 86px; }
+
+  .hero-compact { grid-template-columns: 1fr; gap: 24px; padding-top: 8px; }
+
+  .table-wrapper { background: transparent; border: none; box-shadow: none; overflow: visible; }
+  .schedule-table, .schedule-table tbody, .schedule-table tr, .schedule-table td { display: block; width: 100%; }
+  .schedule-table thead { display: none; }
+  .schedule-table tr {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-left: 5px solid var(--primary);
+    border-radius: 2px; padding: 14px 16px; margin-bottom: 14px;
+    box-shadow: var(--shadow-hard);
+  }
+  .schedule-table td { padding: 4px 0; border-bottom: none; font-size: 0.92rem; }
+  .schedule-table td:nth-child(1) { color: var(--primary); font-weight: 800; font-size: 0.88rem; margin-bottom: 4px; }
+  .schedule-table td:nth-child(2) {
+    font-size: 1.06rem; margin-bottom: 8px; padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .schedule-table td:nth-child(3)::before { content: "時間："; color: var(--muted); font-size: 0.85rem; }
+  .schedule-table td:nth-child(4)::before { content: "地點："; color: var(--muted); font-size: 0.85rem; }
+  .schedule-table td:nth-child(5) { margin-top: 8px; }
+
+  .cta-group a, .cta-group button { width: 100%; text-align: center; }
+}
