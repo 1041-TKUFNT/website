@@ -4,8 +4,150 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>社務公開與學習資料庫 | 淡江大學機器人研究社</title>
-  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="style.css?v=19">
   <style>
+    /* =================================================================
+       雙欄版面：左側懸浮跟隨目錄 (Left Sticky TOC) + 右側資料庫主內容
+       ================================================================= */
+    .doc-layout {
+      display: grid;
+      grid-template-columns: 235px minmax(0, 1fr);
+      gap: 32px;
+      align-items: start;
+    }
+
+    .toc-sidebar {
+      position: sticky;
+      top: 96px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 2px;
+      padding: 16px 14px;
+      box-shadow: var(--shadow-hard);
+    }
+
+    .toc-title {
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: var(--primary);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .toc-link {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-left: 2.5px solid transparent;
+      border-radius: 2px;
+      transition: all 0.15s ease;
+      line-height: 1.4;
+    }
+
+    .toc-link:hover {
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    .toc-link.active {
+      color: var(--primary);
+      background: var(--bg);
+      border-left-color: var(--primary);
+      font-weight: 900;
+    }
+
+    .toc-sub-list {
+      list-style: none;
+      padding-left: 14px;
+      margin-top: 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .toc-sub-link {
+      display: block;
+      text-decoration: none;
+      color: var(--secondary);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-left: 1.5px dashed var(--border);
+    }
+    .toc-sub-link:hover {
+      text-decoration: underline;
+    }
+
+    .toc-top-btn {
+      display: block;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      text-align: center;
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--secondary);
+    }
+    .toc-top-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* 手機與平板寬度下，目錄自動維持在正文上方並改為橫向膠囊列 */
+    @media (max-width: 960px) {
+      .doc-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      .toc-sidebar {
+        position: static;
+        padding: 12px 14px;
+      }
+      .toc-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .toc-link {
+        border-left: none;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        padding: 5px 10px;
+        font-size: 0.78rem;
+      }
+      .toc-link.active {
+        background: var(--primary);
+        color: #111215;
+        border-color: var(--primary);
+      }
+      body.blueprint-mode .toc-link.active {
+        color: #ffffff;
+      }
+      .toc-sub-list,
+      .toc-top-btn {
+        display: none;
+      }
+    }
+
     /* 社員專區登入面板樣式 */
     .member-portal-box {
       background: var(--surface);
@@ -14,7 +156,7 @@
       border-radius: 2px;
       padding: 22px 20px;
       box-shadow: var(--shadow-hard);
-      margin-bottom: 48px;
+      margin-bottom: 52px;
     }
 
     .member-login-row {
@@ -67,7 +209,7 @@
     }
   </style>
 </head>
-<body>
+<body id="top">
   <canvas id="circuit-canvas"></canvas>
 
   <header>
@@ -96,165 +238,200 @@
       彙整本社公開學習工具、課前環境安裝教學與社務規章；已入社社員可於下方輸入學期通行碼，解鎖各週課程資料包、教學程式碼庫與社員專屬資訊。
     </p>
 
-    <!-- =================================================================
-         區塊 01：社員專區登入與解鎖內容（驗證成功後才動態顯示）
-         ================================================================= -->
-    <div class="sec-header">
-      <span class="sec-code">[01]</span>
-      <h2>社員專屬工作區 // MEMBER ACCESS</h2>
-    </div>
-
-    <div class="member-portal-box" id="member-portal">
-      <!-- 未登入狀態：顯示密碼輸入框 -->
-      <div id="member-lock-view">
-        <div style="display: flex; align-items: center; gap: 8px; font-weight: 900; color: var(--primary); font-size: 0.95rem;">
-          <span>🔒 社員身分驗證（已鎖定）</span>
+    <!-- 雙欄主體：左側懸浮跟隨目錄 + 右側資料庫主內容 -->
+    <div class="doc-layout">
+      <!-- 左欄：懸浮跟隨目錄 (Left Sticky TOC) -->
+      <aside class="toc-sidebar" aria-label="本頁章節目錄">
+        <div class="toc-title">
+          <span>INDEX // 本頁目錄</span>
+          <span>3 區</span>
         </div>
-        <p style="color: var(--muted); font-size: 0.9rem; margin-top: 6px;">
-          請輸入本學期社員 LINE 群組記事本公告之「社員通行碼」，即可查看社課投影片資料包、教學 GitHub 程式碼庫與社辦器材預約資訊。
-        </p>
-        <form id="member-login-form" class="member-login-row">
-          <input
-            type="password"
-            id="member-passcode-input"
-            class="member-input"
-            placeholder="請輸入社員通行碼..."
-            autocomplete="off"
-            required
-          >
-          <button type="submit" id="member-login-btn" class="btn-primary" style="padding: 10px 20px;">
-            解鎖資料包
-          </button>
-        </form>
-        <div id="member-login-msg" class="member-msg"></div>
+        <ul class="toc-list">
+          <li>
+            <a href="#sec-member" class="toc-link active">
+              <span>01. 社員專屬工作區</span>
+              <span id="toc-lock-badge" style="font-size: 0.74rem;">🔒</span>
+            </a>
+            <!-- 登入後才會展開的子目錄快捷跳轉 -->
+            <ul class="toc-sub-list" id="toc-member-sub" style="display: none;">
+              <li><a href="#member-notices-container" class="toc-sub-link">↳ 社員內部通知</a></li>
+              <li><a href="#member-packs-container" class="toc-sub-link">↳ 課程資料包與程式碼庫</a></li>
+            </ul>
+          </li>
+          <li><a href="#sec-toolkit" class="toc-link">02. 公開學習資料庫</a></li>
+          <li><a href="#sec-governance" class="toc-link">03. 社務公開文件</a></li>
+        </ul>
+        <a href="#top" class="toc-top-btn">↑ 回到頁面最頂端</a>
+      </aside>
+
+      <!-- 右欄：主要內容區 -->
+      <div>
+        <!-- =================================================================
+             區塊 01：社員專區登入與解鎖內容（驗證成功後才動態顯示）
+             ================================================================= -->
+        <section id="sec-member" style="scroll-margin-top: 100px;">
+          <div class="sec-header">
+            <span class="sec-code">[01]</span>
+            <h2>社員專屬工作區 // MEMBER ACCESS</h2>
+          </div>
+
+          <div class="member-portal-box" id="member-portal">
+            <!-- 未登入狀態：顯示密碼輸入框 -->
+            <div id="member-lock-view">
+              <div style="display: flex; align-items: center; gap: 8px; font-weight: 900; color: var(--primary); font-size: 0.95rem;">
+                <span>🔒 社員身分驗證（已鎖定）</span>
+              </div>
+              <p style="color: var(--muted); font-size: 0.9rem; margin-top: 6px;">
+                請輸入本學期社員 LINE 群組記事本公告之「社員通行碼」，即可查看社課投影片資料包、教學 GitHub 程式碼庫與社辦器材預約資訊。
+              </p>
+              <form id="member-login-form" class="member-login-row">
+                <input
+                  type="password"
+                  id="member-passcode-input"
+                  class="member-input"
+                  placeholder="請輸入社員通行碼..."
+                  autocomplete="off"
+                  required
+                >
+                <button type="submit" id="member-login-btn" class="btn-primary" style="padding: 10px 20px;">
+                  解鎖資料包
+                </button>
+              </form>
+              <div id="member-login-msg" class="member-msg"></div>
+            </div>
+
+            <!-- 已登入狀態：驗證成功後由後端動態填入內容 -->
+            <div id="member-unlocked-view" style="display: none;">
+              <div class="member-unlocked-header">
+                <div>
+                  <span class="status-pill">ACCESS GRANTED // 已驗證社員身分</span>
+                  <h3 id="member-semester-title" style="font-size: 1.15rem; font-weight: 900; margin-top: 6px;">
+                    115 學年度社員專屬工作區
+                  </h3>
+                </div>
+                <button type="button" id="member-logout-btn" class="mode-btn">
+                  鎖定並登出
+                </button>
+              </div>
+
+              <!-- 社員專屬內部公告 -->
+              <div id="member-notices-container" class="member-notice-list" style="scroll-margin-top: 100px;"></div>
+
+              <!-- 課程資料包與教學 GitHub 卡片區 -->
+              <div id="member-packs-container" class="grid" style="scroll-margin-top: 100px;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             區塊 02：公開學習資料庫（免登入即可查看）
+             ================================================================= -->
+        <section id="sec-toolkit" style="scroll-margin-top: 100px;">
+          <div class="sec-header">
+            <span class="sec-code">[02]</span>
+            <h2>公開學習資料庫 // PUBLIC LEARNING TOOLKIT</h2>
+          </div>
+          <div class="grid" style="margin-bottom: 52px;">
+            <a href="setup.html" class="mech-card" style="border-color: var(--primary); border-left: 5px solid var(--primary);">
+              <div>
+                <span class="module-id">PRE-WORKSHOP // 課前必看</span>
+                <h3>⚡ 課前開發環境詳細安裝教學</h3>
+                <p>包含 Arduino IDE 2.x 下載、ESP32 開發板網址一鍵複製、CH340 / CP210x 驅動程式安裝與常見連接埠排錯百科。</p>
+                <div class="tags">
+                  <span class="tag">Windows / Mac 通用</span>
+                  <span class="tag">含左側章節目錄</span>
+                </div>
+              </div>
+              <span class="resource-link-text">進入詳細安裝教學 →</span>
+            </a>
+
+            <a href="https://wokwi.com/" target="_blank" class="mech-card">
+              <div>
+                <span class="module-id">SIMULATOR // WOKWI</span>
+                <h3>Wokwi 線上 ESP32 / Arduino 模擬器</h3>
+                <p>手邊暫時沒有實體開發板時，可以直接在網頁上接線模擬 ESP32、LED、伺服馬達與溫濕度感測器。</p>
+                <div class="tags">
+                  <span class="tag">免硬體模擬</span>
+                  <span class="tag">ESP32 支援</span>
+                </div>
+              </div>
+              <span class="resource-link-text">開啟 Wokwi 線上模擬器 ↗</span>
+            </a>
+
+            <a href="https://www.tinkercad.com/" target="_blank" class="mech-card">
+              <div>
+                <span class="module-id">3D CAD // TINKERCAD</span>
+                <h3>Tinkercad 3D 建模與基礎電路</h3>
+                <p>零基礎入門 3D 列印外殼設計與基礎麵包板電路模擬的最佳網頁工具。</p>
+                <div class="tags">
+                  <span class="tag">3D 列印建模</span>
+                  <span class="tag">新手推薦</span>
+                </div>
+              </div>
+              <span class="resource-link-text">開啟 Tinkercad ↗</span>
+            </a>
+          </div>
+        </section>
+
+        <!-- =================================================================
+             區塊 03：社務公開文件與規章
+             ================================================================= -->
+        <section id="sec-governance" style="scroll-margin-top: 100px;">
+          <div class="sec-header">
+            <span class="sec-code">[03]</span>
+            <h2>社務公開文件 // PUBLIC GOVERNANCE</h2>
+          </div>
+          <div class="grid">
+            <a href="https://www.instagram.com/tku_fnt" target="_blank" class="mech-card">
+              <div>
+                <span class="module-id">DOC-01 // CHARTER</span>
+                <h3>社團組織章程與幹部職掌</h3>
+                <p>載明本社宗旨、社員權利義務、幹部組織架構及期末社員大會運作規範。</p>
+                <div class="tags">
+                  <span class="tag">公開透明</span>
+                  <span class="tag">社務規章</span>
+                </div>
+              </div>
+              <span class="resource-link-text">索取最新章程電子檔 ↗</span>
+            </a>
+
+            <a href="faq.html" class="mech-card">
+              <div>
+                <span class="module-id">DOC-02 // EQUIPMENT</span>
+                <h3>社辦器材與開發板借用辦法</h3>
+                <p>說明 Arduino / ESP32 開發板、感測器模組、電烙鐵與 3D 列印機之登記借用與歸還流程。</p>
+                <div class="tags">
+                  <span class="tag">社員專屬福利</span>
+                  <span class="tag">免費借用</span>
+                </div>
+              </div>
+              <span class="resource-link-text">查看器材借用常見問題 →</span>
+            </a>
+
+            <a href="schedule.html" class="mech-card">
+              <div>
+                <span class="module-id">DOC-03 // CALENDAR</span>
+                <h3>學期社課總表與活動紀錄</h3>
+                <p>完整收錄 115-1 進行中課程與 115-2 學期 9 場實作課表規劃。</p>
+                <div class="tags">
+                  <span class="tag">即時同步</span>
+                  <span class="tag">115 學年度</span>
+                </div>
+              </div>
+              <span class="resource-link-text">前往查看完整社課行事曆 →</span>
+            </a>
+          </div>
+        </section>
       </div>
-
-      <!-- 已登入狀態：驗證成功後由後端動態填入內容 -->
-      <div id="member-unlocked-view" style="display: none;">
-        <div class="member-unlocked-header">
-          <div>
-            <span class="status-pill">ACCESS GRANTED // 已驗證社員身分</span>
-            <h3 id="member-semester-title" style="font-size: 1.15rem; font-weight: 900; margin-top: 6px;">
-              115 學年度社員專屬工作區
-            </h3>
-          </div>
-          <button type="button" id="member-logout-btn" class="mode-btn">
-            鎖定並登出
-          </button>
-        </div>
-
-        <!-- 社員專屬內部公告 -->
-        <div id="member-notices-container" class="member-notice-list"></div>
-
-        <!-- 課程資料包與教學 GitHub 卡片區 -->
-        <div id="member-packs-container" class="grid"></div>
-      </div>
-    </div>
-
-    <!-- =================================================================
-         區塊 02：公開學習資料庫（免登入即可查看）
-         ================================================================= -->
-    <div class="sec-header">
-      <span class="sec-code">[02]</span>
-      <h2>公開學習資料庫 // PUBLIC LEARNING TOOLKIT</h2>
-    </div>
-    <div class="grid" style="margin-bottom: 56px;">
-      <a href="setup.html" class="mech-card" style="border-color: var(--primary); border-left: 5px solid var(--primary);">
-        <div>
-          <span class="module-id">PRE-WORKSHOP // 課前必看</span>
-          <h3>⚡ 課前開發環境詳細安裝教學</h3>
-          <p>包含 Arduino IDE 2.x 下載、ESP32 開發板網址一鍵複製、CH340 / CP210x 驅動程式安裝與常見連接埠排錯百科。</p>
-          <div class="tags">
-            <span class="tag">Windows / Mac 通用</span>
-            <span class="tag">含左側章節目錄</span>
-          </div>
-        </div>
-        <span class="resource-link-text">進入詳細安裝教學 →</span>
-      </a>
-
-      <a href="https://wokwi.com/" target="_blank" class="mech-card">
-        <div>
-          <span class="module-id">SIMULATOR // WOKWI</span>
-          <h3>Wokwi 線上 ESP32 / Arduino 模擬器</h3>
-          <p>手邊暫時沒有實體開發板時，可以直接在網頁上接線模擬 ESP32、LED、伺服馬達與溫濕度感測器。</p>
-          <div class="tags">
-            <span class="tag">免硬體模擬</span>
-            <span class="tag">ESP32 支援</span>
-          </div>
-        </div>
-        <span class="resource-link-text">開啟 Wokwi 線上模擬器 ↗</span>
-      </a>
-
-      <a href="https://www.tinkercad.com/" target="_blank" class="mech-card">
-        <div>
-          <span class="module-id">3D CAD // TINKERCAD</span>
-          <h3>Tinkercad 3D 建模與基礎電路</h3>
-          <p>零基礎入門 3D 列印外殼設計與基礎麵包板電路模擬的最佳網頁工具。</p>
-          <div class="tags">
-            <span class="tag">3D 列印建模</span>
-            <span class="tag">新手推薦</span>
-          </div>
-        </div>
-        <span class="resource-link-text">開啟 Tinkercad ↗</span>
-      </a>
-    </div>
-
-    <!-- =================================================================
-         區塊 03：社務公開文件與規章
-         ================================================================= -->
-    <div class="sec-header">
-      <span class="sec-code">[03]</span>
-      <h2>社務公開文件 // PUBLIC GOVERNANCE</h2>
-    </div>
-    <div class="grid">
-      <a href="https://www.instagram.com/tku_fnt" target="_blank" class="mech-card">
-        <div>
-          <span class="module-id">DOC-01 // CHARTER</span>
-          <h3>社團組織章程與幹部職掌</h3>
-          <p>載明本社宗旨、社員權利義務、幹部組織架構及期末社員大會運作規範。</p>
-          <div class="tags">
-            <span class="tag">公開透明</span>
-            <span class="tag">社務規章</span>
-          </div>
-        </div>
-        <span class="resource-link-text">索取最新章程電子檔 ↗</span>
-      </a>
-
-      <a href="faq.html" class="mech-card">
-        <div>
-          <span class="module-id">DOC-02 // EQUIPMENT</span>
-          <h3>社辦器材與開發板借用辦法</h3>
-          <p>說明 Arduino / ESP32 開發板、感測器模組、電烙鐵與 3D 列印機之登記借用與歸還流程。</p>
-          <div class="tags">
-            <span class="tag">社員專屬福利</span>
-            <span class="tag">免費借用</span>
-          </div>
-        </div>
-        <span class="resource-link-text">查看器材借用常見問題 →</span>
-      </a>
-
-      <a href="schedule.html" class="mech-card">
-        <div>
-          <span class="module-id">DOC-03 // CALENDAR</span>
-          <h3>學期社課總表與活動紀錄</h3>
-          <p>完整收錄 115-1 進行中課程與 115-2 學期 9 場實作課表規劃。</p>
-          <div class="tags">
-            <span class="tag">即時同步</span>
-            <span class="tag">115 學年度</span>
-          </div>
-        </div>
-        <span class="resource-link-text">前往查看完整社課行事曆 →</span>
-      </a>
     </div>
   </main>
 
   <footer>WORKBENCH STATUS: ONLINE // © 2026 淡江大學機器人研究社 (@tku_fnt)</footer>
-  <script src="script.js?v=18"></script>
+  <script src="script.js?v=19"></script>
 
-  <!-- 社員專區後端驗證與動態渲染邏輯 -->
+  <!-- 社員專區後端驗證 + 左側目錄狀態同步與捲動追蹤 -->
   <script>
     (function() {
-      // 沿用你原本的 Google Apps Script 部署網址
       const MEMBER_AUTH_API = "https://script.google.com/macros/s/AKfycbw3YuxxVYaIeTxjsRYNDSAsITzyfnBwJCwmk4i01exnys6NRI1nHYvcLWMvqApRPUS1hg/exec";
 
       const lockView = document.getElementById('member-lock-view');
@@ -265,13 +442,26 @@
       const msgEl = document.getElementById('member-login-msg');
       const logoutBtn = document.getElementById('member-logout-btn');
 
+      // 左側目錄狀態元素
+      const tocLockBadge = document.getElementById('toc-lock-badge');
+      const tocMemberSub = document.getElementById('toc-member-sub');
+
+      function setTocUnlockedState(isUnlocked) {
+        if (tocLockBadge) {
+          tocLockBadge.textContent = isUnlocked ? '✓' : '🔒';
+          tocLockBadge.style.color = isUnlocked ? 'var(--secondary)' : '';
+        }
+        if (tocMemberSub) {
+          tocMemberSub.style.display = isUnlocked ? 'flex' : 'none';
+        }
+      }
+
       function renderMemberData(data) {
         if (!data || !data.success) return;
 
         const titleEl = document.getElementById('member-semester-title');
         if (titleEl && data.semester) titleEl.textContent = data.semester;
 
-        // 1. 渲染社員專屬通知
         const noticesBox = document.getElementById('member-notices-container');
         if (noticesBox && Array.isArray(data.notices)) {
           noticesBox.innerHTML = data.notices.map(n => `
@@ -285,7 +475,6 @@
           `).join('');
         }
 
-        // 2. 渲染課程資料包與教學 GitHub 卡片
         const packsBox = document.getElementById('member-packs-container');
         if (packsBox && Array.isArray(data.packs)) {
           packsBox.innerHTML = data.packs.map(p => `
@@ -305,6 +494,7 @@
 
         lockView.style.display = 'none';
         unlockedView.style.display = 'block';
+        setTocUnlockedState(true);
       }
 
       async function verifyPasscode(code, isAutoRestore = false) {
@@ -328,6 +518,7 @@
             renderMemberData(data);
           } else {
             sessionStorage.removeItem('tku_member_pass');
+            setTocUnlockedState(false);
             if (!isAutoRestore) {
               msgEl.textContent = data.message || '通行碼錯誤，請重新輸入。';
             }
@@ -358,10 +549,33 @@
           msgEl.textContent = '';
           unlockedView.style.display = 'none';
           lockView.style.display = 'block';
+          setTocUnlockedState(false);
         });
       }
 
-      // 若同一瀏覽器分頁已驗證過，自動維持解鎖狀態
+      // 捲動自動高亮左側目錄對應章節
+      const tocLinks = document.querySelectorAll('.toc-link');
+      const sections = Array.from(tocLinks).map(link => {
+        const id = link.getAttribute('href').slice(1);
+        return document.getElementById(id);
+      }).filter(Boolean);
+
+      function updateActiveToc() {
+        const scrollPos = window.scrollY + 140;
+        let currentId = sections[0] ? sections[0].id : '';
+        for (const sec of sections) {
+          if (sec.offsetTop <= scrollPos) {
+            currentId = sec.id;
+          }
+        }
+        tocLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
+        });
+      }
+
+      window.addEventListener('scroll', updateActiveToc, { passive: true });
+      updateActiveToc();
+
       const savedPass = sessionStorage.getItem('tku_member_pass');
       if (savedPass) {
         verifyPasscode(savedPass, true);
