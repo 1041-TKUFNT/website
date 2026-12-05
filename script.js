@@ -1,8 +1,7 @@
 // =====================================================================
-// 淡江大學機器人研究社 (@tku_fnt) 全站共用腳本 (script.js - 穩定防衝突版)
+// 淡江大學機器人研究社 (@tku_fnt) 全站共用腳本 (script.js - 乾淨完整版)
 // =====================================================================
 (function() {
-  // 防止重複載入或重複貼上造成變數衝突報錯
   if (window.__TKU_FNT_SCRIPT_LOADED__) return;
   window.__TKU_FNT_SCRIPT_LOADED__ = true;
 
@@ -392,172 +391,7 @@
   loadAnnouncements();
 
   // -------------------------------------------------------------------
-  // 9. 首頁洞洞板 11x11 LED 節慶造型燈板（完全依日期自動切換）
-  // -------------------------------------------------------------------
-  const matrixGridEl = document.getElementById('led-matrix-grid');
-  const ledReadoutEl = document.getElementById('led-readout');
-  const ledCodeEl = document.getElementById('led-code-preview');
-  let matrixTimer = null;
-
-  const LED_PATTERNS = {
-    xmas: {
-      badge: 'AUTO // XMAS_TREE',
-      caption: '🎄 12月限定：聖誕樹彩燈自動閃爍中',
-      rows: [
-        '.....Y.....',
-        '....YYY....',
-        '.....G.....',
-        '....GRG....',
-        '...GIGYG...',
-        '....GGG....',
-        '...GYGRG...',
-        '..GIGGGBG..',
-        '.GRGGYGGIG.',
-        '....BBB....',
-        '....BBB....'
-      ]
-    },
-    firework: {
-      badge: 'AUTO // NEW_YEAR',
-      caption: '🎆 新年慶典：高空煙火彩燈自動閃爍中',
-      rows: [
-        '.....R.....',
-        '..Y..R..Y..',
-        '...I.Y.I...',
-        '....RYR....',
-        'RR.Y.Y.Y.RR',
-        '...I.R.I...',
-        '..Y..R..Y..',
-        '.....I.....',
-        '...........',
-        '..Y.....Y..',
-        '.Y.Y...Y.Y.'
-      ]
-    },
-    pumpkin: {
-      badge: 'AUTO // HALLOWEEN',
-      caption: '🎃 萬聖節限定：微笑南瓜燈自動閃爍中',
-      rows: [
-        '.....G.....',
-        '....GGG....',
-        '..YYYYYYY..',
-        '.YYPYYYPYY.',
-        'YYYYYYYYYYY',
-        'YYYYYPYYYYY',
-        'YY.YYYYY.YY',
-        '.YY.YYY.YY.',
-        '..YYYYYYY..',
-        '...........',
-        '...........'
-      ]
-    },
-    spark: {
-      badge: 'AUTO // MAKER_SPARK',
-      caption: '⚡ 創客實作季：高壓電弧與能量核心脈動中',
-      rows: [
-        '......YY...',
-        '.....YYY...',
-        '....YYY....',
-        '...YYYY....',
-        '..YYYYYY...',
-        '.YYYYYYYY..',
-        '....YYYY...',
-        '....YYY....',
-        '...YYY.....',
-        '...YY......',
-        '..Y........'
-      ]
-    },
-    robot: {
-      badge: 'AUTO // TKU_FNT_BOT',
-      caption: '🤖 社團開學迎新季：TKU FNT 機器人燈板亮燈中',
-      rows: [
-        '.....R.....',
-        '.....Y.....',
-        '..GGGGGGG..',
-        '.G.II.II.G.',
-        '.G.II.II.G.',
-        '.GGGGGGGGG.',
-        '.G.YYYYY.G.',
-        '..GGGGGGG..',
-        '....Y.Y....',
-        '...YY.YY...',
-        '...........'
-      ]
-    }
-  };
-
-  const COLOR_CLASS_MAP = {
-    G: 'led-green',
-    R: 'led-red',
-    Y: 'led-amber',
-    B: 'led-brown',
-    I: 'led-ice',
-    P: 'led-purple'
-  };
-
-  function renderAutoLedPattern(patternKey) {
-    if (!matrixGridEl || !LED_PATTERNS[patternKey]) return;
-    const pattern = LED_PATTERNS[patternKey];
-
-    if (matrixTimer) {
-      clearInterval(matrixTimer);
-      matrixTimer = null;
-    }
-
-    if (ledReadoutEl) ledReadoutEl.textContent = pattern.badge;
-    if (ledCodeEl) ledCodeEl.textContent = pattern.caption;
-
-    matrixGridEl.innerHTML = '';
-    const ornamentDots = [];
-
-    pattern.rows.forEach(rowStr => {
-      for (let cIdx = 0; cIdx < rowStr.length; cIdx++) {
-        const code = rowStr[cIdx];
-        const dot = document.createElement('div');
-        dot.className = 'matrix-dot';
-
-        if (COLOR_CLASS_MAP[code]) {
-          dot.classList.add(COLOR_CLASS_MAP[code]);
-          if (code === 'R' || code === 'Y' || code === 'I' || code === 'P') {
-            ornamentDots.push(dot);
-          }
-        }
-        matrixGridEl.appendChild(dot);
-      }
-    });
-
-    if (ornamentDots.length > 0) {
-      let phase = 0;
-      matrixTimer = setInterval(() => {
-        phase = (phase + 1) % 2;
-        ornamentDots.forEach((dot, idx) => {
-          dot.classList.toggle('twinkle-dim', idx % 2 === phase);
-        });
-      }, 650);
-    }
-  }
-
-  if (matrixGridEl) {
-    const now = new Date();
-    const month = now.getMonth() + 1;
-    const day = now.getDate();
-
-    if (month === 12) {
-      renderAutoLedPattern('xmas');
-    } else if (month === 1 || month === 2) {
-      renderAutoLedPattern('firework');
-    } else if (month === 10 && day >= 20) {
-      renderAutoLedPattern('pumpkin');
-    } else if (month >= 5 && month <= 8) {
-      renderAutoLedPattern('spark');
-    } else {
-      renderAutoLedPattern('robot');
-    }
-  }
-
-// -------------------------------------------------------------------
-  // 10. 全站右下角「FNT-BOT 精緻機甲向量小寵物」互動問答助理
+  // 9. 全站右下角「FNT-BOT 精緻機甲向量小寵物」互動問答助理
   // -------------------------------------------------------------------
   if (!document.getElementById('fnt-pet-widget')) {
     const petStyle = document.createElement('style');
@@ -591,8 +425,6 @@
         0%, 100% { transform: translateY(0); }
         50% { transform: translateY(-7px); }
       }
-
-      /* SVG 內部微動畫：眨眼與天線呼吸燈 */
       .fnt-svg-eye {
         transform-origin: center;
         transform-box: fill-box;
@@ -609,7 +441,6 @@
         0%, 100% { opacity: 1; }
         50% { opacity: 0.35; }
       }
-
       .fnt-pet-badge {
         position: absolute;
         top: 2px;
@@ -771,38 +602,31 @@
         <div class="fnt-chat-messages" id="fnt-chat-messages">
           <div class="fnt-msg bot">
             系統啟動！我是淡江機器人研究社的機甲助理 <strong>FNT-BOT</strong> ⚡<br>
-            想詢問入社方式、社課時間，或查詢開發環境安裝教學嗎？點下方快捷鍵或直接發問吧！
+            想詢問入社方式、社課時間，或找 Fusion 360 / 雷切 / 3D列印教材嗎？點下方快捷鍵或直接問我吧！
           </div>
         </div>
         <div class="fnt-quick-pills" id="fnt-quick-pills">
           <button type="button" class="fnt-pill" data-q="怎麼加入社團？">怎麼入社？</button>
-          <button type="button" class="fnt-pill" data-q="沒有寫過程式可以參加嗎？">零基礎可以嗎？</button>
-          <button type="button" class="fnt-pill" data-q="社課時間是什麼時候？">社課時間</button>
+          <button type="button" class="fnt-pill" data-q="零基礎可以參加嗎？">零基礎可以嗎？</button>
+          <button type="button" class="fnt-pill" data-q="教學教材與GitHub在哪裡？">社課教材庫</button>
           <button type="button" class="fnt-pill" data-q="怎麼安裝課前開發環境？">環境安裝教學</button>
         </div>
         <form class="fnt-chat-form" id="fnt-chat-form">
-          <input type="text" class="fnt-chat-input" id="fnt-chat-input" placeholder="輸入關鍵字（例如：驅動抓不到）..." autocomplete="off">
+          <input type="text" class="fnt-chat-input" id="fnt-chat-input" placeholder="輸入關鍵字（例如：Fusion、雷切、驅動）..." autocomplete="off">
           <button type="submit" class="fnt-chat-send">送出</button>
         </form>
       </div>
 
       <button type="button" class="fnt-pet-btn" id="fnt-pet-toggle" aria-label="開啟機器人小助手">
         <span class="fnt-pet-badge">問我問題</span>
-        <!-- 精緻 SVG 機甲小機器人圖示 -->
         <svg width="68" height="68" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <!-- 頂部天線與呼吸訊號燈 -->
           <line x1="40" y1="16" x2="40" y2="7" stroke="#e5a93c" stroke-width="3" stroke-linecap="round"/>
           <circle class="fnt-svg-beacon" cx="40" cy="6" r="4" fill="#10b981"/>
-          <!-- 左右機甲耳罩感測器 -->
           <rect x="8" y="34" width="6" height="16" rx="2" fill="#e5a93c"/>
           <rect x="66" y="34" width="6" height="16" rx="2" fill="#e5a93c"/>
-          <!-- 機甲外殼頭盔 -->
           <rect x="14" y="18" width="52" height="44" rx="12" fill="#181a1f" stroke="#e5a93c" stroke-width="3"/>
-          <!-- 額頭裝甲線條 -->
           <path d="M28 18L32 23H48L52 18" stroke="#e5a93c" stroke-width="2" stroke-linejoin="round"/>
-          <!-- 黑色光學護目鏡面罩 -->
           <rect x="20" y="28" width="40" height="24" rx="7" fill="#0b0d10" stroke="#2e323b" stroke-width="1.5"/>
-          <!-- 發光電子眼（含高光點） -->
           <g class="fnt-svg-eye">
             <rect x="26" y="34" width="9" height="11" rx="3" fill="#38bdf8"/>
             <circle cx="29" cy="37" r="1.5" fill="#ffffff"/>
@@ -811,9 +635,7 @@
             <rect x="45" y="34" width="9" height="11" rx="3" fill="#38bdf8"/>
             <circle cx="48" cy="37" r="1.5" fill="#ffffff"/>
           </g>
-          <!-- 底部表情微笑與能量條 -->
           <path d="M35 55Q40 58 45 55" stroke="#10b981" stroke-width="2.2" stroke-linecap="round"/>
-          <!-- 懸浮推進器底座光暈 -->
           <ellipse cx="40" cy="69" rx="14" ry="3" fill="#38bdf8" fill-opacity="0.35"/>
         </svg>
       </button>
@@ -838,11 +660,15 @@
         reply: '我們準備了超詳細的圖文步驟！請前往 <a href="setup.html">課前開發環境詳細安裝教學</a>，裡面有 Arduino IDE 2.x、ESP32 網址一鍵複製與 CH340 驅動排錯。'
       },
       {
-        keys: ['資料包', '講義', '程式碼', 'github', '密碼', '通行碼', '社員'],
-        reply: '已入社的社員可以前往 <a href="resources.html">社務與資料庫</a>，輸入社員 LINE 群組公告的「社員通行碼」，就能解鎖各週課程資料包與教學 GitHub 喔！'
+        keys: ['fusion', '雷切', '雷射', '3d', '列印', 'nfc', '晨間', '工作坊', '教材', 'github', '講義', '程式碼'],
+        reply: '社團所有實作教材都在 <a href="https://github.com/1041-TKUFNT" target="_blank">TKUFNT 教學 GitHub</a>（含 Fusion 360、雷射切割、3D 設計列印與 AI+NFC 晨間簡報工作坊），也可到 <a href="resources.html">社務與資料庫</a> 登入社員專區查看完整分類！'
       },
       {
-        keys: ['借用', '器材', '開發板', '3d列印', '烙鐵', '筆電'],
+        keys: ['密碼', '通行碼', '社員', '資料包'],
+        reply: '已入社的社員可以前往 <a href="resources.html">社務與資料庫</a>，輸入社員 LINE 群組公告的「社員通行碼」，就能解鎖各週課程資料包與教學程式碼庫喔！'
+      },
+      {
+        keys: ['借用', '器材', '開發板', '烙鐵', '筆電'],
         reply: '社員可免費登記借用社辦的 Arduino / ESP32 開發板、感測器與 3D 列印機；如果沒有自己的筆電，社課現場也可以向幹部借用公用筆電實作！'
       },
       {
@@ -892,7 +718,7 @@
           return item.reply;
         }
       }
-      return '這個問題我還在學習中 🤖！你可以先看看 <a href="faq.html">入社與常見問題</a>，或是直接私訊社團官方 IG <a href="https://www.instagram.com/tku_fnt" target="_blank">@tku_fnt</a>，由真人幹部親自為你解答！';
+      return '這個問題我還在學習中 ⚡！你可以先看看 <a href="faq.html">入社與常見問題</a>，或是直接私訊社團官方 IG <a href="https://www.instagram.com/tku_fnt" target="_blank">@tku_fnt</a>，由真人幹部親自為你解答！';
     }
 
     function handleAsk(text) {
@@ -916,5 +742,4 @@
       });
     });
   }
-})();
 })();
