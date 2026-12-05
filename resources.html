@@ -5,6 +5,168 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>社務與學習資料庫 | 淡江大學機器人研究社</title>
   <link rel="stylesheet" href="style.css?v=25">
+  <style>
+    /* =================================================================
+       社員門禁驗證終端機樣式 (SECURITY GATE TERMINAL)
+       ================================================================= */
+    .terminal-auth-card {
+      max-width: 440px;
+      margin: 28px auto 48px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 3px;
+      padding: 28px 26px 26px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+    body.blueprint-mode .terminal-auth-card {
+      box-shadow: 4px 4px 0 rgba(24, 24, 27, 0.12);
+    }
+
+    .terminal-header {
+      text-align: center;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .terminal-shield {
+      width: 46px;
+      height: 46px;
+      margin: 0 auto 12px;
+      border: 1.5px solid var(--primary);
+      background: var(--bg);
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      box-shadow: 0 0 16px rgba(229, 169, 60, 0.2);
+    }
+
+    .terminal-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .terminal-sub {
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.6;
+    }
+
+    .auth-field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .auth-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .auth-label {
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .auth-label span.hint {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.72rem;
+    }
+
+    .terminal-input {
+      width: 100%;
+      box-sizing: border-box;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 2px;
+      color: var(--text);
+      padding: 12px 14px;
+      font-size: 0.96rem;
+      font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace, sans-serif;
+      letter-spacing: 0.5px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .terminal-input::placeholder {
+      color: var(--muted);
+      opacity: 0.55;
+      font-family: inherit;
+      font-size: 0.86rem;
+    }
+
+    .terminal-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(229, 169, 60, 0.18);
+    }
+    body.blueprint-mode .terminal-input:focus {
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .terminal-submit-btn {
+      width: 100%;
+      padding: 13px 18px;
+      background: var(--primary);
+      color: #111215;
+      border: none;
+      border-radius: 2px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    body.blueprint-mode .terminal-submit-btn {
+      color: #ffffff;
+    }
+    .terminal-submit-btn:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+    .terminal-submit-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .terminal-status-msg {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 2px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: center;
+      display: none;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .terminal-footer-note {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+  </style>
 </head>
 <body>
   <canvas id="circuit-canvas"></canvas>
@@ -120,23 +282,69 @@
     </div>
 
     <!-- =================================================================
-         分頁 2：社員專區（學號 + 個人密碼驗證）
+         分頁 2：社員專區（機甲門禁終端機登入介面）
          ================================================================= -->
     <div id="member-zone" class="zone-panel">
-      <div id="member-lock-screen" class="lock-box">
-        <div class="hud-tag">AUTHENTICATION REQUIRED // MEMBER ONLY</div>
-        <h3 style="margin-bottom: 10px;">社員專屬社課教材庫驗證</h3>
-        <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 20px;">
-          為保護社團自編講義與教學程式碼，社課教材僅限狀態為「啟用」之社員存取。請輸入你的<strong>學號</strong>與<strong>社員專屬密碼</strong>：
-        </p>
-        <form class="pass-form" id="member-auth-form" style="flex-direction: column; max-width: 320px; margin: 0 auto; gap: 10px;">
-          <input type="text" id="member-id-input" class="pass-input" style="width: 100%;" placeholder="請輸入學號（例如：411000001）" required autocomplete="username">
-          <input type="password" id="member-pass-input" class="pass-input" style="width: 100%;" placeholder="請輸入社員密碼..." required autocomplete="current-password">
-          <button type="submit" id="member-login-btn" class="btn-primary" style="width: 100%;">驗證並解鎖教材庫</button>
+      <div id="member-lock-screen" class="terminal-auth-card">
+        <div class="terminal-header">
+          <div class="terminal-shield">🔐</div>
+          <div class="hud-tag" style="margin-bottom: 8px;">SECURITY GATE // MEMBER ONLY</div>
+          <h3 class="terminal-title">社員專屬教材庫門禁驗證</h3>
+          <p class="terminal-sub">
+            僅限當學期狀態為「啟用」之本社社員存取。<br>
+            請輸入你的<strong>淡江學號</strong>與<strong>社員專屬密碼</strong>解鎖。
+          </p>
+        </div>
+
+        <form id="member-auth-form">
+          <div class="auth-field-group">
+            <div class="auth-field">
+              <label for="member-id-input" class="auth-label">
+                <span>STUDENT ID // 社員學號</span>
+                <span class="hint">9 碼學號</span>
+              </label>
+              <input
+                type="text"
+                id="member-id-input"
+                class="terminal-input"
+                placeholder="例如：411000001"
+                required
+                autocomplete="username"
+              >
+            </div>
+
+            <div class="auth-field">
+              <label for="member-pass-input" class="auth-label">
+                <span>ACCESS KEY // 專屬密碼</span>
+                <span class="hint">區分大小寫</span>
+              </label>
+              <input
+                type="password"
+                id="member-pass-input"
+                class="terminal-input"
+                placeholder="請輸入社員密碼..."
+                required
+                autocomplete="current-password"
+              >
+            </div>
+          </div>
+
+          <button type="submit" id="member-login-btn" class="terminal-submit-btn">
+            ⚡ 驗證身分並解鎖教材庫
+          </button>
         </form>
-        <p id="auth-error-msg" style="color: #ef4444; font-size: 0.85rem; margin-top: 12px; display: none;"></p>
+
+        <div id="auth-error-msg" class="terminal-status-msg"></div>
+
+        <div class="terminal-footer-note">
+          <span>忘記密碼或尚未開通權限？</span>
+          <a href="https://www.instagram.com/tku_fnt" target="_blank" style="color: var(--primary); font-weight: 800; text-decoration: none;">
+            私訊幹部 IG ↗
+          </a>
+        </div>
       </div>
 
+      <!-- 驗證通過後展開的社員專屬社課教材庫 -->
       <div id="member-unlocked-content" style="display: none;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
           <span id="member-welcome-tag" class="hud-tag" style="margin: 0; border-color: var(--secondary); color: var(--secondary);">
@@ -258,7 +466,8 @@
 
           errorMsg.style.display = 'block';
           errorMsg.style.color = 'var(--primary)';
-          errorMsg.textContent = '正在連線比對社員名單與狀態...';
+          errorMsg.style.borderColor = 'var(--primary)';
+          errorMsg.textContent = '⏳ 正在連線比對社員名單與狀態...';
           loginBtn.disabled = true;
 
           try {
@@ -279,11 +488,13 @@
               updateMemberView();
             } else {
               errorMsg.style.color = '#ef4444';
-              errorMsg.textContent = data.message || '學號或密碼錯誤，或帳號尚未啟用。';
+              errorMsg.style.borderColor = '#ef4444';
+              errorMsg.textContent = '⚠️ ' + (data.message || '學號或密碼錯誤，或帳號尚未啟用。');
             }
           } catch (err) {
             errorMsg.style.color = '#ef4444';
-            errorMsg.textContent = '驗證連線失敗，請確認 Apps Script 已重新部署新版本。';
+            errorMsg.style.borderColor = '#ef4444';
+            errorMsg.textContent = '⚠️ 驗證連線失敗，請確認 Apps Script 已重新部署新版本。';
           } finally {
             loginBtn.disabled = false;
           }
