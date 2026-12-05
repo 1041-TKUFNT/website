@@ -32,12 +32,12 @@
       <h2>社務與學習資料庫 // RESOURCE & MEMBER PORTAL</h2>
     </div>
     <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 20px;">
-      公開區域提供通用開發軟體與課前準備指引；<strong>所有社課實作教材、簡報、圖檔與程式碼</strong>均存放於社員專區，需登入社員通行碼方可檢視。
+      公開區域提供通用開發軟體與課前準備指引；<strong>所有社課實作教材、簡報、圖檔與程式碼</strong>均存放於社員專區，需登入社員學號與密碼方可檢視。
     </p>
 
     <div class="access-tabs">
       <button class="tab-btn active" data-target="public-zone">公開學習資源與社務（免登入）</button>
-      <button class="tab-btn" data-target="member-zone">🔒 社員專屬社課教材庫（需通行碼）</button>
+      <button class="tab-btn" data-target="member-zone">🔒 社員專屬社課教材庫（需學號登入）</button>
     </div>
 
     <!-- =================================================================
@@ -113,34 +113,33 @@
             <p>本學期 Fusion 360、雷射切割、3D 列印、Arduino 自走車及工作坊教材僅限本社社員閱覽。</p>
           </div>
           <button type="button" class="resource-link-text" style="background:none; border:none; padding:0; cursor:pointer; font-family:inherit; text-align:left;" onclick="document.querySelector('[data-target=\'member-zone\']').click();">
-            切換至社員專區輸入通行碼 →
+            切換至社員專區登入學號 →
           </button>
         </div>
       </div>
     </div>
 
     <!-- =================================================================
-         分頁 2：社員專區（所有社課教學內容均鎖在此處，輸入通行碼才顯示）
+         分頁 2：社員專區（學號 + 個人密碼驗證）
          ================================================================= -->
     <div id="member-zone" class="zone-panel">
       <div id="member-lock-screen" class="lock-box">
         <div class="hud-tag">AUTHENTICATION REQUIRED // MEMBER ONLY</div>
         <h3 style="margin-bottom: 10px;">社員專屬社課教材庫驗證</h3>
         <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 20px;">
-          為保護社團自編講義與教學程式碼，社課教材僅限本社社員存取。請輸入「社員通行碼」（公佈於社員 LINE 群組記事本）：
+          為保護社團自編講義與教學程式碼，社課教材僅限狀態為「啟用」之社員存取。請輸入你的<strong>學號</strong>與<strong>社員專屬密碼</strong>：
         </p>
-        <form class="pass-form" id="member-auth-form">
-          <input type="password" id="member-pass-input" class="pass-input" placeholder="請輸入社員通行碼..." required>
-          <button type="submit" class="btn-primary">解鎖教材庫</button>
+        <form class="pass-form" id="member-auth-form" style="flex-direction: column; max-width: 320px; margin: 0 auto; gap: 10px;">
+          <input type="text" id="member-id-input" class="pass-input" style="width: 100%;" placeholder="請輸入學號（例如：411000001）" required autocomplete="username">
+          <input type="password" id="member-pass-input" class="pass-input" style="width: 100%;" placeholder="請輸入社員密碼..." required autocomplete="current-password">
+          <button type="submit" id="member-login-btn" class="btn-primary" style="width: 100%;">驗證並解鎖教材庫</button>
         </form>
-        <p id="auth-error-msg" style="color: #ef4444; font-size: 0.85rem; margin-top: 12px; display: none;">
-          通行碼錯誤，請確認社員群組公告或洽詢幹部。
-        </p>
+        <p id="auth-error-msg" style="color: #ef4444; font-size: 0.85rem; margin-top: 12px; display: none;"></p>
       </div>
 
       <div id="member-unlocked-content" style="display: none;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
-          <span class="hud-tag" style="margin: 0; border-color: var(--secondary); color: var(--secondary);">
+          <span id="member-welcome-tag" class="hud-tag" style="margin: 0; border-color: var(--secondary); color: var(--secondary);">
             ACCESS GRANTED // 社員已登入・社課教材庫已解鎖
           </span>
           <button class="mode-btn" id="member-logout-btn">登出並重新上鎖</button>
@@ -217,46 +216,89 @@
   <footer>WORKBENCH STATUS: ONLINE // © 2026 淡江大學機器人研究社 (@tku_fnt)</footer>
   <script src="script.js?v=25"></script>
   <script>
-    const MEMBER_PASSCODE = "TKUFNT2026";
-    const authForm = document.getElementById('member-auth-form');
-    const passInput = document.getElementById('member-pass-input');
-    const errorMsg = document.getElementById('auth-error-msg');
-    const lockScreen = document.getElementById('member-lock-screen');
-    const unlockedContent = document.getElementById('member-unlocked-content');
-    const logoutBtn = document.getElementById('member-logout-btn');
+    (function() {
+      const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbw3YuxxVYaIeTxjsRYNDSAsITzyfnBwJCwmk4i01exnys6NRI1nHYvcLWMvqApRPUS1hg/exec';
+      const STORAGE_KEY = 'tku_fnt_member_session_v1';
 
-    function updateMemberView() {
-      if (localStorage.getItem('tku_member_unlocked') === 'true') {
-        lockScreen.style.display = 'none';
-        unlockedContent.style.display = 'block';
-      } else {
+      const authForm = document.getElementById('member-auth-form');
+      const idInput = document.getElementById('member-id-input');
+      const passInput = document.getElementById('member-pass-input');
+      const loginBtn = document.getElementById('member-login-btn');
+      const errorMsg = document.getElementById('auth-error-msg');
+      const lockScreen = document.getElementById('member-lock-screen');
+      const unlockedContent = document.getElementById('member-unlocked-content');
+      const welcomeTag = document.getElementById('member-welcome-tag');
+      const logoutBtn = document.getElementById('member-logout-btn');
+
+      function updateMemberView() {
+        const saved = sessionStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          try {
+            const member = JSON.parse(saved);
+            lockScreen.style.display = 'none';
+            unlockedContent.style.display = 'block';
+            if (welcomeTag && member.name) {
+              welcomeTag.textContent = `ACCESS GRANTED // 歡迎，${member.name}（${member.studentId}）· 教材庫已解鎖`;
+            }
+            return;
+          } catch (e) {
+            sessionStorage.removeItem(STORAGE_KEY);
+          }
+        }
         lockScreen.style.display = 'block';
         unlockedContent.style.display = 'none';
       }
-    }
 
-    if (authForm) {
-      authForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        if (passInput.value.trim().toUpperCase() === MEMBER_PASSCODE) {
-          localStorage.setItem('tku_member_unlocked', 'true');
-          errorMsg.style.display = 'none';
-          passInput.value = '';
-          updateMemberView();
-        } else {
+      if (authForm) {
+        authForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const studentId = idInput.value.trim();
+          const password = passInput.value.trim();
+          if (!studentId || !password) return;
+
           errorMsg.style.display = 'block';
-        }
-      });
-    }
+          errorMsg.style.color = 'var(--primary)';
+          errorMsg.textContent = '正在連線比對社員名單與狀態...';
+          loginBtn.disabled = true;
 
-    if (logoutBtn) {
-      logoutBtn.addEventListener('click', () => {
-        localStorage.removeItem('tku_member_unlocked');
-        updateMemberView();
-      });
-    }
+          try {
+            const res = await fetch(GAS_API_URL, {
+              method: 'POST',
+              body: JSON.stringify({ studentId, password })
+            });
+            const data = await res.json();
 
-    updateMemberView();
+            if (data.success) {
+              sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
+                studentId: data.studentId,
+                name: data.name
+              }));
+              errorMsg.style.display = 'none';
+              idInput.value = '';
+              passInput.value = '';
+              updateMemberView();
+            } else {
+              errorMsg.style.color = '#ef4444';
+              errorMsg.textContent = data.message || '學號或密碼錯誤，或帳號尚未啟用。';
+            }
+          } catch (err) {
+            errorMsg.style.color = '#ef4444';
+            errorMsg.textContent = '驗證連線失敗，請確認 Apps Script 已重新部署新版本。';
+          } finally {
+            loginBtn.disabled = false;
+          }
+        });
+      }
+
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', () => {
+          sessionStorage.removeItem(STORAGE_KEY);
+          updateMemberView();
+        });
+      }
+
+      updateMemberView();
+    })();
   </script>
 </body>
 </html>
