@@ -3,58 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>社務與資料庫 | 淡江大學機器人研究社</title>
+  <title>社務與學習資料庫 | 淡江大學機器人研究社</title>
   <link rel="stylesheet" href="style.css?v=25">
-  <style>
-    .lock-panel {
-      background: var(--surface);
-      border: 1.5px solid var(--border);
-      border-top: 4px solid var(--primary);
-      padding: 28px 24px;
-      border-radius: 3px;
-      max-width: 540px;
-      margin: 24px auto 48px;
-      text-align: center;
-    }
-    .passcode-form {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      margin-top: 18px;
-      flex-wrap: wrap;
-    }
-    .passcode-input {
-      background: var(--bg);
-      border: 1.5px solid var(--border);
-      color: var(--text);
-      padding: 10px 14px;
-      font-size: 0.95rem;
-      font-family: inherit;
-      border-radius: 2px;
-      min-width: 210px;
-      outline: none;
-    }
-    .passcode-input:focus {
-      border-color: var(--primary);
-    }
-    .member-zone {
-      display: none;
-      margin-top: 24px;
-    }
-    .member-zone.unlocked {
-      display: block;
-    }
-    .member-notice-box {
-      background: var(--surface);
-      border-left: 4px solid var(--secondary, #10b981);
-      border-top: 1px solid var(--border);
-      border-right: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-      padding: 16px 20px;
-      margin-bottom: 14px;
-      border-radius: 2px;
-    }
-  </style>
 </head>
 <body>
   <canvas id="circuit-canvas"></canvas>
@@ -77,244 +27,236 @@
   </header>
 
   <main>
-    <div class="hud-tag">CLUB ARCHIVES &amp; MEMBER WORKSPACE</div>
-    <h1 style="font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 900; margin-bottom: 10px;">
-      社務與<span style="color: var(--primary);">教學資料庫</span>
-    </h1>
-    <p style="color: var(--muted); max-width: 680px; margin-bottom: 36px;">
-      彙整社課實作教學程式碼庫、軟體環境安裝指南，以及已入社社員專屬之課程資料包與專題補助資訊。
+    <div class="sec-header">
+      <span class="sec-code">[HUB]</span>
+      <h2>社務與學習資料庫 // RESOURCE & MEMBER PORTAL</h2>
+    </div>
+    <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 20px;">
+      公開區域提供通用開發軟體與課前準備指引；<strong>所有社課實作教材、簡報、圖檔與程式碼</strong>均存放於社員專區，需登入社員通行碼方可檢視。
     </p>
 
-    <!-- 區塊 01：公開實作教學 GitHub 教材庫 -->
-    <div class="sec-header">
-      <span class="sec-code">[01]</span>
-      <h2>社團公開教學教材庫 // PUBLIC TUTORIAL REPOSITORIES</h2>
+    <div class="access-tabs">
+      <button class="tab-btn active" data-target="public-zone">公開學習資源與社務（免登入）</button>
+      <button class="tab-btn" data-target="member-zone">🔒 社員專屬社課教材庫（需通行碼）</button>
     </div>
 
-    <div class="grid" style="margin-bottom: 52px;">
-      <a href="https://github.com/1041-TKUFNT" target="_blank" class="mech-card">
-        <div>
-          <span class="module-id">GITHUB // ALL WORKSHOPS</span>
-          <h3>TKUFNT 社課教學總覽程式碼庫</h3>
-          <p>收錄本社所有工作坊之完整講義、範例程式碼、3D 模型檔與課後練習解答。</p>
-          <div class="tags">
-            <span class="tag">官方教學總庫</span>
-            <span class="tag">開源共享</span>
+    <!-- =================================================================
+         分頁 1：公開資源（僅保留通用軟體與社務窗口，不含社課教材連結）
+         ================================================================= -->
+    <div id="public-zone" class="zone-panel active">
+      <div class="sec-header" style="margin-top: 8px;">
+        <span class="sec-code">[TOOLS-01]</span>
+        <h2>通用開發軟體與課前環境準備 // PUBLIC SETUP</h2>
+      </div>
+      <div class="grid" style="margin-bottom: 40px;">
+        <div class="mech-card">
+          <div>
+            <span class="module-id">SETUP // 01</span>
+            <h3>Arduino IDE 官方下載</h3>
+            <p>開發 Arduino 與 ESP32 必備的程式編輯與燒錄環境（支援 Windows / macOS）。</p>
+          </div>
+          <a href="https://www.arduino.cc/en/software" target="_blank" class="resource-link-text">前往 Arduino 官網下載 ↗</a>
+        </div>
+
+        <div class="mech-card">
+          <div>
+            <span class="module-id">SETUP // 02</span>
+            <h3>課前開發環境詳細安裝教學</h3>
+            <p>零基礎圖文一步步教學：Arduino IDE 安裝、ESP32 套件設定、CH340 驅動與紅字排錯。</p>
+          </div>
+          <a href="setup.html" class="resource-link-text">進入完整圖文安裝教學 →</a>
+        </div>
+
+        <div class="mech-card">
+          <div>
+            <span class="module-id">SETUP // 03</span>
+            <h3>Visual Studio Code 與 Google Colab</h3>
+            <p>進階專題寫 Python / 網頁介面推薦使用 VS Code；雲端 AI 視覺模型訓練可使用 Google Colab。</p>
+          </div>
+          <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:16px;">
+            <a href="https://code.visualstudio.com/" target="_blank" class="resource-link-text" style="margin-top:0;">VS Code ↗</a>
+            <a href="https://colab.research.google.com/" target="_blank" class="resource-link-text" style="margin-top:0;">Google Colab ↗</a>
           </div>
         </div>
-        <span class="resource-link-text">前往 TKUFNT GitHub 首頁 ↗</span>
-      </a>
-
-      <a href="https://github.com/1041-TKUFNT/AI-NFC-Morning-Briefing-Workshop" target="_blank" class="mech-card">
-        <div>
-          <span class="module-id">WORKSHOP // AI + NFC</span>
-          <h3>AI + NFC 晨間簡報工作坊</h3>
-          <p>結合 NFC 感應標籤、嵌入式開發板與 AI 語音／自動簡報推播的進階物聯網實作教材。</p>
-          <div class="tags">
-            <span class="tag">AI 應用</span>
-            <span class="tag">NFC 物聯網</span>
-          </div>
-        </div>
-        <span class="resource-link-text">開啟工作坊教材 ↗</span>
-      </a>
-
-      <a href="https://github.com/1041-TKUFNT/Fusion-Tutorial" target="_blank" class="mech-card">
-        <div>
-          <span class="module-id">CAD // FUSION 360</span>
-          <h3>Fusion 360 3D 機構建模教學</h3>
-          <p>從草圖繪製、擠出成體到齒輪與機器人外殼組裝的參數化建模完整講義。</p>
-          <div class="tags">
-            <span class="tag">3D 建模</span>
-            <span class="tag">機構設計</span>
-          </div>
-        </div>
-        <span class="resource-link-text">開啟 Fusion 教學庫 ↗</span>
-      </a>
-
-      <a href="https://github.com/1041-TKUFNT/Laser-Cutting-Tutorial" target="_blank" class="mech-card">
-        <div>
-          <span class="module-id">MAKER // LASER CUTTING</span>
-          <h3>雷射切割設計與實作教學</h3>
-          <p>包含卡榫結構設計、切縫補償（Kerf）設定與木板／壓克力雷切機台操作規範。</p>
-          <div class="tags">
-            <span class="tag">雷射切割</span>
-            <span class="tag">卡榫機構</span>
-          </div>
-        </div>
-        <span class="resource-link-text">開啟雷切教學庫 ↗</span>
-      </a>
-
-      <a href="https://github.com/1041-TKUFNT/3D-Design-Printing-Tutorial" target="_blank" class="mech-card">
-        <div>
-          <span class="module-id">MAKER // 3D PRINTING</span>
-          <h3>3D 設計與列印切片實戰教學</h3>
-          <p>涵蓋切片軟體參數調校、支撐材設定、列印公差測試與常見噴頭卡料排除。</p>
-          <div class="tags">
-            <span class="tag">3D 列印</span>
-            <span class="tag">切片設定</span>
-          </div>
-        </div>
-        <span class="resource-link-text">開啟 3D 列印教學庫 ↗</span>
-      </a>
-
-      <a href="setup.html" class="mech-card">
-        <div>
-          <span class="module-id">SETUP // IDE &amp; DRIVERS</span>
-          <h3>課前開發環境詳細安裝教學</h3>
-          <p>Arduino IDE 2.x 安裝、ESP32 開發板網址設定與 CH340 序列埠驅動程式排錯指南。</p>
-          <div class="tags">
-            <span class="tag">課前必備</span>
-            <span class="tag">驅動排錯</span>
-          </div>
-        </div>
-        <span class="resource-link-text">查看安裝步驟 →</span>
-      </a>
-    </div>
-
-    <!-- 區塊 02：社員專屬通行碼驗證工作區 -->
-    <div class="sec-header">
-      <span class="sec-code">[02]</span>
-      <h2>社員專屬工作區 // MEMBER-ONLY WORKSPACE</h2>
-    </div>
-
-    <div class="lock-panel" id="member-lock-panel">
-      <div style="font-size: 1.5rem; margin-bottom: 6px;">🔒</div>
-      <h3 style="font-size: 1.15rem; margin-bottom: 8px;">輸入本學期社員通行碼解鎖</h3>
-      <p style="color: var(--muted); font-size: 0.88rem;">
-        請輸入社員 LINE 群組記事本公告之「社員通行碼」，即可查看社辦器材借用規範、專題材料補助辦法與當週課程資料包。
-      </p>
-      <form class="passcode-form" id="member-unlock-form">
-        <input type="password" class="passcode-input" id="member-passcode-input" placeholder="請輸入社員通行碼..." required>
-        <button type="submit" class="btn-primary" id="member-unlock-btn">驗證解鎖</button>
-      </form>
-      <p id="member-lock-msg" style="color: #ef4444; font-size: 0.85rem; margin-top: 12px; min-height: 1.2em;"></p>
-    </div>
-
-    <!-- 驗證通過後展開的社員專區 -->
-    <div class="member-zone" id="member-unlocked-zone">
-      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px;">
-        <h3 id="member-semester-title" style="color: var(--secondary, #10b981); font-size: 1.2rem;">
-          ✅ 已解鎖社員專屬工作區
-        </h3>
-        <button type="button" class="mode-btn" id="member-lock-reset">重新上鎖</button>
       </div>
 
-      <div id="member-notices-container" style="margin-bottom: 28px;"></div>
+      <div class="sec-header">
+        <span class="sec-code">[AFFAIRS-02]</span>
+        <h2>社團公開窗口與資訊 // CLUB AFFAIRS</h2>
+      </div>
+      <div class="grid">
+        <div class="mech-card">
+          <div>
+            <span class="module-id">AFFAIRS // 01</span>
+            <h3>社辦位置與開放時間</h3>
+            <p>社團辦公室位於<strong>淡江大學體育館 SG121</strong>，社課與器材借用資訊請洽幹部群。</p>
+          </div>
+          <a href="faq.html" class="resource-link-text">查看社辦與常見問題 →</a>
+        </div>
 
-      <h4 style="margin-bottom: 14px; color: var(--primary);">📦 當期課程資料包與教材捷徑</h4>
-      <div class="grid" id="member-packs-container"></div>
+        <div class="mech-card">
+          <div>
+            <span class="module-id">AFFAIRS // 02</span>
+            <h3>官方 Instagram 與聯絡信箱</h3>
+            <p>社課異動、營隊與招新最新消息皆同步發布於官方 IG（@tku_fnt），合作洽詢歡迎來信。</p>
+          </div>
+          <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:16px;">
+            <a href="https://www.instagram.com/tku_fnt" target="_blank" class="resource-link-text" style="margin-top:0;">官方 IG ↗</a>
+            <a href="mailto:1041@tkueca.org" class="resource-link-text" style="margin-top:0;">1041@tkueca.org</a>
+          </div>
+        </div>
+
+        <div class="mech-card">
+          <div>
+            <span class="module-id">MEMBER // LOCKED</span>
+            <h3>想看本學期社課講義與程式碼？</h3>
+            <p>本學期 Fusion 360、雷射切割、3D 列印、Arduino 自走車及工作坊教材僅限本社社員閱覽。</p>
+          </div>
+          <button type="button" class="resource-link-text" style="background:none; border:none; padding:0; cursor:pointer; font-family:inherit; text-align:left;" onclick="document.querySelector('[data-target=\'member-zone\']').click();">
+            切換至社員專區輸入通行碼 →
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================
+         分頁 2：社員專區（所有社課教學內容均鎖在此處，輸入通行碼才顯示）
+         ================================================================= -->
+    <div id="member-zone" class="zone-panel">
+      <div id="member-lock-screen" class="lock-box">
+        <div class="hud-tag">AUTHENTICATION REQUIRED // MEMBER ONLY</div>
+        <h3 style="margin-bottom: 10px;">社員專屬社課教材庫驗證</h3>
+        <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 20px;">
+          為保護社團自編講義與教學程式碼，社課教材僅限本社社員存取。請輸入「社員通行碼」（公佈於社員 LINE 群組記事本）：
+        </p>
+        <form class="pass-form" id="member-auth-form">
+          <input type="password" id="member-pass-input" class="pass-input" placeholder="請輸入社員通行碼..." required>
+          <button type="submit" class="btn-primary">解鎖教材庫</button>
+        </form>
+        <p id="auth-error-msg" style="color: #ef4444; font-size: 0.85rem; margin-top: 12px; display: none;">
+          通行碼錯誤，請確認社員群組公告或洽詢幹部。
+        </p>
+      </div>
+
+      <div id="member-unlocked-content" style="display: none;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
+          <span class="hud-tag" style="margin: 0; border-color: var(--secondary); color: var(--secondary);">
+            ACCESS GRANTED // 社員已登入・社課教材庫已解鎖
+          </span>
+          <button class="mode-btn" id="member-logout-btn">登出並重新上鎖</button>
+        </div>
+
+        <div class="sec-header" style="margin-top: 8px;">
+          <span class="sec-code">[COURSEWARE]</span>
+          <h2>社員專屬社課與工作坊教材庫 // TKU FNT COURSEWARE</h2>
+        </div>
+
+        <div class="grid">
+          <div class="mech-card">
+            <div>
+              <span class="module-id">GITHUB // ALL REPOS</span>
+              <h3>TKUFNT 社課教材與範例程式碼總庫</h3>
+              <p>收錄社團所有實作課程之範例程式碼、講義簡報與專案練習檔案（社員專屬入口）。</p>
+            </div>
+            <a href="https://github.com/1041-TKUFNT" target="_blank" class="resource-link-text">前往 GitHub 教學倉庫 ↗</a>
+          </div>
+
+          <div class="mech-card">
+            <div>
+              <span class="module-id">CAD & FAB // W01–W04</span>
+              <h3>Fusion 360、雷射切割與 3D 設計列印</h3>
+              <p>包含 3D 參數化機構建模、雷射切割板材圖檔規範，以及 3D 列印切片實作課程教材。</p>
+            </div>
+            <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:16px;">
+              <a href="https://github.com/1041-TKUFNT/Fusion-360" target="_blank" class="resource-link-text" style="margin-top:0;">Fusion 360 ↗</a>
+              <a href="https://github.com/1041-TKUFNT/Laser-cutting" target="_blank" class="resource-link-text" style="margin-top:0;">雷射切割 ↗</a>
+              <a href="https://github.com/1041-TKUFNT/3D_Print" target="_blank" class="resource-link-text" style="margin-top:0;">3D 設計列印 ↗</a>
+            </div>
+          </div>
+
+          <div class="mech-card">
+            <div>
+              <span class="module-id">WORKSHOP // AI + NFC</span>
+              <h3>晨間簡報（AI + NFC 感應晶片）</h3>
+              <p>跨領域工作坊教材：結合 AI 自動化腳本與 NFC 感應標籤觸發晨間智慧簡報系統。</p>
+            </div>
+            <a href="https://github.com/1041-TKUFNT/Morning-Briefing_AI-NFC" target="_blank" class="resource-link-text">開啟工作坊教材庫 ↗</a>
+          </div>
+
+          <div class="mech-card">
+            <div>
+              <span class="module-id">MEMBER // 01</span>
+              <h3>本學期社課簡報與實作資料包</h3>
+              <p>社課當週講義 PDF、接線圖與材料清單（請搭配社員雲端連結或向幹部領取當週檔案）。</p>
+            </div>
+            <a href="https://www.instagram.com/tku_fnt" target="_blank" class="resource-link-text">洽詢幹部領取最新資料包 ↗</a>
+          </div>
+
+          <div class="mech-card">
+            <div>
+              <span class="module-id">MEMBER // 02</span>
+              <h3>社辦器材與開發板借用登記</h3>
+              <p>社員可免費借用 Arduino、ESP32、感測器套件與 3D 列印機（請於社課時間向器材長登記）。</p>
+            </div>
+            <a href="faq.html" class="resource-link-text">查看器材借用規則 →</a>
+          </div>
+
+          <div class="mech-card">
+            <div>
+              <span class="module-id">MEMBER // 03</span>
+              <h3>期末專題分組與材料費補助申請</h3>
+              <p>開放社員自由組隊提案，通過幹部群審核後即可申請專題材料補助並參加校外競賽。</p>
+            </div>
+            <a href="competitions.html" class="resource-link-text">查看近期可報名競賽 →</a>
+          </div>
+        </div>
+      </div>
     </div>
   </main>
 
   <footer>WORKBENCH STATUS: ONLINE // © 2026 淡江大學機器人研究社 (@tku_fnt)</footer>
-
-  <!-- 社員通行碼驗證腳本 -->
-  <script>
-    (function() {
-      const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbw3YuxxVYaIeTxjsRYNDSAsITzyfnBwJCwmk4i01exnys6NRI1nHYvcLWMvqApRPUS1hg/exec';
-      const STORAGE_KEY = 'tku_fnt_member_data_v1';
-
-      const lockPanel = document.getElementById('member-lock-panel');
-      const unlockedZone = document.getElementById('member-unlocked-zone');
-      const form = document.getElementById('member-unlock-form');
-      const input = document.getElementById('member-passcode-input');
-      const msgEl = document.getElementById('member-lock-msg');
-      const unlockBtn = document.getElementById('member-unlock-btn');
-      const resetBtn = document.getElementById('member-lock-reset');
-
-      function renderMemberContent(data) {
-        if (!data || !data.success) return;
-        lockPanel.style.display = 'none';
-        unlockedZone.classList.add('unlocked');
-
-        const titleEl = document.getElementById('member-semester-title');
-        if (titleEl && data.semester) {
-          titleEl.textContent = '✅ ' + data.semester;
-        }
-
-        const noticesEl = document.getElementById('member-notices-container');
-        if (noticesEl && Array.isArray(data.notices)) {
-          noticesEl.innerHTML = data.notices.map(n => `
-            <div class="member-notice-box">
-              <span class="notice-badge" style="margin-bottom: 6px; display: inline-block;">${n.badge || '社員公告'}</span>
-              <div style="font-weight: 800; margin-bottom: 4px;">${n.title}</div>
-              <div style="color: var(--muted); font-size: 0.9rem;">${n.detail}</div>
-            </div>
-          `).join('');
-        }
-
-        const packsEl = document.getElementById('member-packs-container');
-        if (packsEl && Array.isArray(data.packs)) {
-          packsEl.innerHTML = data.packs.map(p => `
-            <a href="${p.url}" target="_blank" class="mech-card">
-              <div>
-                <span class="module-id">${p.id}</span>
-                <h3>${p.title}</h3>
-                <p>${p.desc}</p>
-                <div class="tags">
-                  ${(p.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}
-                </div>
-              </div>
-              <span class="resource-link-text">${p.linkText || '開啟資源 ↗'}</span>
-            </a>
-          `).join('');
-        }
-      }
-
-      const saved = sessionStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        try {
-          renderMemberContent(JSON.parse(saved));
-        } catch (e) {
-          sessionStorage.removeItem(STORAGE_KEY);
-        }
-      }
-
-      if (form) {
-        form.addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const code = input.value.trim();
-          if (!code) return;
-
-          msgEl.style.color = 'var(--primary)';
-          msgEl.textContent = '正在連線驗證通行碼...';
-          unlockBtn.disabled = true;
-
-          try {
-            const res = await fetch(GAS_API_URL, {
-              method: 'POST',
-              body: JSON.stringify({ passcode: code })
-            });
-            const data = await res.json();
-
-            if (data.success) {
-              sessionStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-              renderMemberContent(data);
-            } else {
-              msgEl.style.color = '#ef4444';
-              msgEl.textContent = data.message || '通行碼錯誤，請重新確認。';
-            }
-          } catch (err) {
-            msgEl.style.color = '#ef4444';
-            msgEl.textContent = '驗證連線失敗，請檢查網路或確認 Apps Script 部署狀態。';
-          } finally {
-            unlockBtn.disabled = false;
-          }
-        });
-      }
-
-      if (resetBtn) {
-        resetBtn.addEventListener('click', () => {
-          sessionStorage.removeItem(STORAGE_KEY);
-          unlockedZone.classList.remove('unlocked');
-          lockPanel.style.display = 'block';
-          input.value = '';
-          msgEl.textContent = '';
-        });
-      }
-    })();
-  </script>
-
   <script src="script.js?v=25"></script>
+  <script>
+    const MEMBER_PASSCODE = "TKUFNT2026";
+    const authForm = document.getElementById('member-auth-form');
+    const passInput = document.getElementById('member-pass-input');
+    const errorMsg = document.getElementById('auth-error-msg');
+    const lockScreen = document.getElementById('member-lock-screen');
+    const unlockedContent = document.getElementById('member-unlocked-content');
+    const logoutBtn = document.getElementById('member-logout-btn');
+
+    function updateMemberView() {
+      if (localStorage.getItem('tku_member_unlocked') === 'true') {
+        lockScreen.style.display = 'none';
+        unlockedContent.style.display = 'block';
+      } else {
+        lockScreen.style.display = 'block';
+        unlockedContent.style.display = 'none';
+      }
+    }
+
+    if (authForm) {
+      authForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (passInput.value.trim().toUpperCase() === MEMBER_PASSCODE) {
+          localStorage.setItem('tku_member_unlocked', 'true');
+          errorMsg.style.display = 'none';
+          passInput.value = '';
+          updateMemberView();
+        } else {
+          errorMsg.style.display = 'block';
+        }
+      });
+    }
+
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', () => {
+        localStorage.removeItem('tku_member_unlocked');
+        updateMemberView();
+      });
+    }
+
+    updateMemberView();
+  </script>
 </body>
 </html>
