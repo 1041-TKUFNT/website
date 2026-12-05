@@ -29,69 +29,39 @@
   <main>
     <div class="sec-header">
       <span class="sec-code">[03]</span>
-      <h2>社務公開與開源資料庫 // GOVERNANCE & DATA HUB</h2>
+      <h2>社務資訊與學習資料庫 // GOVERNANCE & DATA HUB</h2>
     </div>
     <p style="color: var(--muted); margin-bottom: 28px;">
-      彙整社團組織章程、經費收支明細與會議紀錄供全體社員查閱；社課程式碼與機構圖檔統一整理於社團 GitHub，簡報與大型教材則透過 Google 雲端硬碟依社員帳號權限控管。
+      依資訊性質分為「對外公開區」與「社員專屬權限區」。社員限定之經費明細、會議紀錄與進階教材，均透過 Google 雲端硬碟與 GitHub 原生帳號權限控管。
     </p>
 
-    <!-- 區塊 1：社務公開與法規專區（組織章程、經費使用公告、會議紀錄） -->
+    <!-- =========================================================
+         區塊 1：對外公開資訊（章程、公開入門程式、環境安裝）
+         ========================================================= -->
     <h3 style="color: var(--primary); font-size: 1.05rem; margin-bottom: 14px;">
-      ▶ 社務公開與法規專區 // GOVERNANCE & TRANSPARENCY
+      ▶ 對外公開資訊與入門資源 // PUBLIC ACCESS
     </h3>
-    <div class="grid" style="margin-bottom: 42px;">
+    <div class="grid" style="margin-bottom: 44px;">
       <div class="mech-card">
         <div>
-          <span class="module-id">DOC-01 // CHARTER</span>
-          <h3>社團組織章程與辦法</h3>
-          <p>收錄淡江大學機器人研究社現行組織章程、幹部職掌分工、器材借用管理規範與選舉罷免辦法。</p>
+          <span class="module-id">PUBLIC // CHARTER & RULES</span>
+          <h3>社團組織章程與器材規範</h3>
+          <p>公開淡江大學機器人研究社現行組織章程、幹部職掌分工與社辦器材借用管理辦法。</p>
           <div class="tags">
+            <span class="tag">對外公開</span>
             <span class="tag">現行章程 PDF</span>
-            <span class="tag">器材借用規範</span>
           </div>
         </div>
-        <a href="#" target="_blank" class="resource-link-text" onclick="if(this.getAttribute('href')==='#'){alert('章程資料夾整理中，近期開放檢視！');return false;}">開啟章程資料夾（籌備中） ↗</a>
+        <a href="#" target="_blank" class="resource-link-text" onclick="if(this.getAttribute('href')==='#'){alert('章程檔案整理中，近期開放檢視！');return false;}">檢視組織章程（籌備中） ↗</a>
       </div>
 
-      <div class="mech-card">
-        <div>
-          <span class="module-id">DOC-02 // FINANCE</span>
-          <h3>學期經費使用與收支公告</h3>
-          <p>定期公開社費收入、電子零件與耗材採購明細、活動結算報表與補助核銷紀錄，供全體社員查核。</p>
-          <div class="tags">
-            <span class="tag">115-1 收支明細</span>
-            <span class="tag">財務透明公開</span>
-          </div>
-        </div>
-        <a href="#" target="_blank" class="resource-link-text" onclick="if(this.getAttribute('href')==='#'){alert('115-1 經費明細將於期末社大同步公開！');return false;}">查看經費收支報表（籌備中） ↗</a>
-      </div>
-
-      <div class="mech-card">
-        <div>
-          <span class="module-id">DOC-03 // MINUTES</span>
-          <h3>社大與幹部會議紀錄</h3>
-          <p>彙整期初／期中／期末社員大會決議事項、社課籌備會議紀錄與活動檢討摘要。</p>
-          <div class="tags">
-            <span class="tag">社員大會紀錄</span>
-            <span class="tag">幹部會議摘要</span>
-          </div>
-        </div>
-        <a href="#" target="_blank" class="resource-link-text" onclick="if(this.getAttribute('href')==='#'){alert('會議紀錄資料夾整理中，近期開放檢視！');return false;}">瀏覽歷次會議紀錄（籌備中） ↗</a>
-      </div>
-    </div>
-
-    <!-- 區塊 2：公開入門資源 -->
-    <h3 style="color: var(--primary); font-size: 1.05rem; margin-bottom: 14px;">
-      ▶ 公開入門資源 // PUBLIC ACCESS
-    </h3>
-    <div class="grid" style="margin-bottom: 42px;">
       <div class="mech-card">
         <div>
           <span class="module-id">PUBLIC // GITHUB REPO</span>
           <h3>社課公開範例程式庫</h3>
-          <p>收錄歷屆與當期社課基礎範例（Arduino、ESP32、感測器測試與 3D 測試模型），依學期與週次分類整理。</p>
+          <p>收錄歷屆與當期社課基礎範例（Arduino、ESP32、感測器測試與 3D 測試模型），開放新生與訪客瀏覽。</p>
           <div class="tags">
-            <span class="tag">GitHub 統整</span>
+            <span class="tag">GitHub 公開庫</span>
             <span class="tag">籌備整理中</span>
           </div>
         </div>
@@ -112,22 +82,25 @@
       </div>
     </div>
 
-    <!-- 區塊 3：社員限定資料庫（由 GitHub / Google Drive 原生權限控管） -->
+    <!-- =========================================================
+         區塊 2：僅限社員檢視（經費明細、會議紀錄、進階程式與簡報）
+         ========================================================= -->
     <h3 style="color: var(--secondary); font-size: 1.05rem; margin-bottom: 14px;">
-      ▶ 社員專屬資料庫 // MEMBER REPOSITORY
+      ▶ 社員專屬權限區（需使用已授權之社員帳號登入） // MEMBER ONLY
     </h3>
     <div class="grid">
       <div class="mech-card">
         <div>
-          <span class="module-id">MEMBER // GITHUB PRIVATE</span>
-          <h3>進階專題與競賽原始碼</h3>
-          <p>收錄自走車 PID 調校、機械手臂運動學與歷屆競賽完整專案原碼。入社登記 GitHub 帳號後由幹部開啟存取權限。</p>
+          <span class="module-id">MEMBER // FINANCE & MINUTES</span>
+          <h3>經費收支明細與會議紀錄</h3>
+          <p>收錄社費收支逐筆帳目、器材採購核銷明細，以及社員大會與幹部會議完整紀錄（僅開放已登記社員 Google 帳號檢視）。</p>
           <div class="tags">
-            <span class="tag">GitHub 權限控管</span>
+            <span class="tag">Google Drive 權限控管</span>
             <span class="tag">僅限社員</span>
           </div>
         </div>
-        <span class="resource-link-text" style="color: var(--muted);">請使用已授權之社員 GitHub 帳號存取</span>
+        <!-- 建好受限制的 Google Drive 資料夾後，將 # 替換成資料夾網址 -->
+        <a href="#" target="_blank" class="resource-link-text" onclick="if(this.getAttribute('href')==='#'){alert('社員專屬雲端資料夾將於開學完成社員名單登錄後開通權限！');return false;}">開啟社員社務雲端（僅限授權帳號） ↗</a>
       </div>
 
       <div class="mech-card">
@@ -140,7 +113,20 @@
             <span class="tag">僅限社員</span>
           </div>
         </div>
-        <span class="resource-link-text" style="color: var(--muted);">開學完成入社登記後自動開通權限</span>
+        <a href="#" target="_blank" class="resource-link-text" onclick="if(this.getAttribute('href')==='#'){alert('社員教材雲端將於開學完成社員名單登錄後開通權限！');return false;}">開啟社課教材雲端（僅限授權帳號） ↗</a>
+      </div>
+
+      <div class="mech-card">
+        <div>
+          <span class="module-id">MEMBER // GITHUB PRIVATE</span>
+          <h3>進階專題與競賽原始碼</h3>
+          <p>收錄自走車 PID 調校、機械手臂運動學與歷屆競賽完整專案原碼。入社登記 GitHub 帳號後由幹部開啟存取權限。</p>
+          <div class="tags">
+            <span class="tag">GitHub Private 權限</span>
+            <span class="tag">僅限社員</span>
+          </div>
+        </div>
+        <span class="resource-link-text" style="color: var(--muted);">請使用已授權之社員 GitHub 帳號存取</span>
       </div>
     </div>
   </main>
