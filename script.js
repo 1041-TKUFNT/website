@@ -370,149 +370,167 @@ async function loadAnnouncements() {
 loadAnnouncements();
 
 // =====================================================================
-// 9. 首頁 5mm 砲彈型 LED 節慶感應與氛圍燈飾引擎
+// 9. 首頁洞洞板 11x11 LED 節慶造型燈板（完全依日期自動切換，無手動按鈕）
 // =====================================================================
-const ledWorkbenchEl = document.querySelector('.led-workbench');
-const ledUnits = document.querySelectorAll('.led-unit');
+const matrixGridEl = document.getElementById('led-matrix-grid');
 const ledReadoutEl = document.getElementById('led-readout');
 const ledCodeEl = document.getElementById('led-code-preview');
-let ledTimer = null;
+let matrixTimer = null;
 
-function setLedColors(colors) {
-  ledUnits.forEach((unit, idx) => {
-    unit.dataset.color = colors[idx % colors.length];
-  });
-}
-
-function updateLedReadout(customLabel = null) {
-  if (!ledUnits.length || !ledReadoutEl) return;
-  let binaryStr = '';
-
-  ledUnits.forEach(unit => {
-    const isOn = unit.classList.contains('on');
-    binaryStr += isOn ? '1' : '0';
-    const tag = unit.querySelector('.led-state-tag');
-    if (tag) tag.textContent = isOn ? 'ON' : 'OFF';
-  });
-
-  if (customLabel) {
-    ledReadoutEl.textContent = customLabel;
-  } else {
-    const decValue = parseInt(binaryStr, 2);
-    const hexValue = '0x' + decValue.toString(16).toUpperCase().padStart(2, '0');
-    ledReadoutEl.textContent = `BIN: 0b${binaryStr} | DEC: ${decValue} | HEX: ${hexValue}`;
+// 色碼對照：. 熄滅 | G 綠 | R 紅 | Y 暖金 | B 樹幹棕 | I 冰藍 | P 紫
+const LED_PATTERNS = {
+  xmas: {
+    badge: 'AUTO // XMAS_TREE',
+    caption: '🎄 12月限定：聖誕樹彩燈自動閃爍中',
+    rows: [
+      '.....Y.....',
+      '....YYY....',
+      '.....G.....',
+      '....GRG....',
+      '...GIGYG...',
+      '....GGG....',
+      '...GYGRG...',
+      '..GIGGGBG..',
+      '.GRGGYGGIG.',
+      '....BBB....',
+      '....BBB....'
+    ]
+  },
+  firework: {
+    badge: 'AUTO // NEW_YEAR',
+    caption: '🎆 新年慶典：高空煙火彩燈自動閃爍中',
+    rows: [
+      '.....R.....',
+      '..Y..R..Y..',
+      '...I.Y.I...',
+      '....RYR....',
+      'RR.Y.Y.Y.RR',
+      '...I.R.I...',
+      '..Y..R..Y..',
+      '.....I.....',
+      '...........',
+      '..Y.....Y..',
+      '.Y.Y...Y.Y.'
+    ]
+  },
+  pumpkin: {
+    badge: 'AUTO // HALLOWEEN',
+    caption: '🎃 萬聖節限定：微笑南瓜燈自動閃爍中',
+    rows: [
+      '.....G.....',
+      '....GGG....',
+      '..YYYYYYY..',
+      '.YYPYYYPYY.',
+      'YYYYYYYYYYY',
+      'YYYYYPYYYYY',
+      'YY.YYYYY.YY',
+      '.YY.YYY.YY.',
+      '..YYYYYYY..',
+      '...........',
+      '...........'
+    ]
+  },
+  spark: {
+    badge: 'AUTO // MAKER_SPARK',
+    caption: '⚡ 創客實作季：高壓電弧與能量核心脈動中',
+    rows: [
+      '......YY...',
+      '.....YYY...',
+      '....YYY....',
+      '...YYYY....',
+      '..YYYYYY...',
+      '.YYYYYYYY..',
+      '....YYYY...',
+      '....YYY....',
+      '...YYY.....',
+      '...YY......',
+      '..Y........'
+    ]
+  },
+  robot: {
+    badge: 'AUTO // TKU_FNT_BOT',
+    caption: '🤖 社團開學迎新季：TKU FNT 機器人燈板亮燈中',
+    rows: [
+      '.....R.....',
+      '.....Y.....',
+      '..GGGGGGG..',
+      '.G.II.II.G.',
+      '.G.II.II.G.',
+      '.GGGGGGGGG.',
+      '.G.YYYYY.G.',
+      '..GGGGGGG..',
+      '....Y.Y....',
+      '...YY.YY...',
+      '...........'
+    ]
   }
-}
+};
 
-function stopLedAnimation() {
-  if (ledTimer) {
-    clearInterval(ledTimer);
-    ledTimer = null;
+const COLOR_CLASS_MAP = {
+  G: 'led-green',
+  R: 'led-red',
+  Y: 'led-amber',
+  B: 'led-brown',
+  I: 'led-ice',
+  P: 'led-purple'
+};
+
+function renderAutoLedPattern(patternKey) {
+  if (!matrixGridEl || !LED_PATTERNS[patternKey]) return;
+  const pattern = LED_PATTERNS[patternKey];
+
+  if (matrixTimer) {
+    clearInterval(matrixTimer);
+    matrixTimer = null;
   }
-  if (ledWorkbenchEl) ledWorkbenchEl.classList.remove('breathing');
-  document.querySelectorAll('[data-led-mode]').forEach(btn => btn.classList.remove('active-filter'));
-}
 
-function activateLedMode(mode) {
-  if (!ledUnits.length) return;
-  stopLedAnimation();
+  if (ledReadoutEl) ledReadoutEl.textContent = pattern.badge;
+  if (ledCodeEl) ledCodeEl.textContent = pattern.caption;
 
-  const activeBtn = document.querySelector(`[data-led-mode="${mode}"]`);
-  if (activeBtn) activeBtn.classList.add('active-filter');
+  matrixGridEl.innerHTML = '';
+  const ornamentDots = [];
 
-  // 模式 1：聖誕節彩燈（紅、綠、暖金、星光冰藍交錯閃爍）
-  if (mode === 'xmas') {
-    setLedColors(['red', 'green', 'amber', 'ice']);
-    let step = 0;
-    if (ledCodeEl) ledCodeEl.textContent = '🎄 聖誕節彩燈模式：紅綠暖金與冰藍交錯閃爍';
-    ledUnits.forEach((u, idx) => u.classList.toggle('on', idx % 2 === 0));
-    updateLedReadout('DECO // XMAS_LIGHTS');
+  pattern.rows.forEach(rowStr => {
+    for (let cIdx = 0; cIdx < rowStr.length; cIdx++) {
+      const code = rowStr[cIdx];
+      const dot = document.createElement('div');
+      dot.className = 'matrix-dot';
 
-    ledTimer = setInterval(() => {
-      step = (step + 1) % 4;
-      ledUnits.forEach((u, idx) => {
-        if (step < 2) {
-          u.classList.toggle('on', idx % 2 === step);
-        } else {
-          u.classList.add('on');
+      if (COLOR_CLASS_MAP[code]) {
+        dot.classList.add(COLOR_CLASS_MAP[code]);
+        if (code === 'R' || code === 'Y' || code === 'I' || code === 'P') {
+          ornamentDots.push(dot);
         }
+      }
+      matrixGridEl.appendChild(dot);
+    }
+  });
+
+  if (ornamentDots.length > 0) {
+    let phase = 0;
+    matrixTimer = setInterval(() => {
+      phase = (phase + 1) % 2;
+      ornamentDots.forEach((dot, idx) => {
+        dot.classList.toggle('twinkle-dim', idx % 2 === phase);
       });
-      updateLedReadout('DECO // XMAS_LIGHTS');
     }, 650);
-    return;
-  }
-
-  // 模式 2：跨年煙火 / 慶典星閃（隨機星光閃爍）
-  if (mode === 'twinkle') {
-    setLedColors(['amber', 'ice', 'red', 'amber']);
-    if (ledCodeEl) ledCodeEl.textContent = '🎆 慶典星閃模式：隨機 PWM 星光點綴';
-    ledUnits.forEach(u => u.classList.add('on'));
-    updateLedReadout('DECO // STAR_TWINKLE');
-
-    ledTimer = setInterval(() => {
-      const targetIdx = Math.floor(Math.random() * ledUnits.length);
-      ledUnits[targetIdx].classList.toggle('on');
-      // 確保至少亮兩顆維持裝飾感
-      const onCount = document.querySelectorAll('.led-unit.on').length;
-      if (onCount < 2) ledUnits[(targetIdx + 1) % ledUnits.length].classList.add('on');
-      updateLedReadout('DECO // STAR_TWINKLE');
-    }, 320);
-    return;
-  }
-
-  // 模式 3：暖光呼吸燈（PWM 漸亮漸暗）
-  if (mode === 'breathe') {
-    setLedColors(['amber', 'amber', 'green', 'amber']);
-    ledUnits.forEach(u => u.classList.add('on'));
-    if (ledWorkbenchEl) ledWorkbenchEl.classList.add('breathing');
-    if (ledCodeEl) ledCodeEl.textContent = '✨ 暖光呼吸燈：analogWrite(PIN, PWM_WAVE);';
-    updateLedReadout('DECO // WARM_BREATHE');
-    return;
-  }
-
-  // 模式 4：跑馬燈掃描
-  if (mode === 'knight') {
-    setLedColors(['amber', 'amber', 'green', 'red']);
-    let pos = 0;
-    let dir = 1;
-    if (ledCodeEl) ledCodeEl.textContent = '⚡ 跑馬燈掃描：digitalWrite(D3..D0, HIGH);';
-    ledTimer = setInterval(() => {
-      ledUnits.forEach((u, idx) => u.classList.toggle('on', idx === pos));
-      updateLedReadout();
-      pos += dir;
-      if (pos >= ledUnits.length - 1 || pos <= 0) dir *= -1;
-    }, 180);
   }
 }
 
-if (ledUnits.length) {
-  // 點擊單顆 LED 切換亮滅（進入手動控制）
-  ledUnits.forEach(unit => {
-    unit.addEventListener('click', () => {
-      stopLedAnimation();
-      const isNowOn = unit.classList.toggle('on');
-      const pinName = unit.dataset.pin || 'D0';
-      if (ledCodeEl) {
-        ledCodeEl.textContent = `手動控制：digitalWrite(${pinName}, ${isNowOn ? 'HIGH' : 'LOW'});`;
-      }
-      updateLedReadout();
-    });
-  });
+if (matrixGridEl) {
+  const now = new Date();
+  const month = now.getMonth() + 1;
+  const day = now.getDate();
 
-  // 綁定燈效按鈕
-  document.querySelectorAll('[data-led-mode]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      activateLedMode(btn.dataset.ledMode);
-    });
-  });
-
-  // 根據當下月份自動套用應景節慶燈效
-  const currentMonth = new Date().getMonth() + 1; // 1 ~ 12
-  if (currentMonth === 12) {
-    activateLedMode('xmas');      // 12月自動開啟聖誕彩燈
-  } else if (currentMonth === 1 || currentMonth === 2) {
-    activateLedMode('twinkle');   // 1-2月跨年與新春星閃
+  if (month === 12) {
+    renderAutoLedPattern('xmas');
+  } else if (month === 1 || month === 2) {
+    renderAutoLedPattern('firework');
+  } else if (month === 10 && day >= 20) {
+    renderAutoLedPattern('pumpkin');
+  } else if (month >= 5 && month <= 8) {
+    renderAutoLedPattern('spark');
   } else {
-    activateLedMode('breathe');   // 平常日自動開啟暖光呼吸燈飾
+    renderAutoLedPattern('robot');
   }
 }
