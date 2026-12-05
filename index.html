@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>首頁總覽 | 淡江大學機器人研究社</title>
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <canvas id="circuit-canvas"></canvas>
@@ -27,6 +27,7 @@
   </header>
 
   <main>
+    <!-- 首屏：社名 + 一句話介紹 + 有效入社入口 + 社員實作照 -->
     <section class="hero-compact">
       <div>
         <div class="hud-tag">TKU ROBOTICS CLUB // FEAR NOTHING</div>
@@ -52,7 +53,76 @@
       </div>
     </section>
 
-    <div class="sec-header" style="margin-top: 20px;">
+    <!-- 互動體驗：8-Bit LED 邏輯實驗板（點擊單顆撥動或一鍵跑馬燈） -->
+    <section class="led-workbench" aria-label="互動式 LED 邏輯實驗板">
+      <div class="led-wb-header">
+        <div class="led-wb-title">
+          <span>⚡ 互動體驗 // 8-BIT LED 邏輯實驗板（點擊燈泡切換高低電位）</span>
+        </div>
+        <div class="led-readout" id="led-readout">
+          BIN: 0b01000110 | DEC: 70 | HEX: 0x46 · ASCII 'F'
+        </div>
+      </div>
+
+      <!-- 預設亮起 ASCII 'F' (01000110 = 70)，代表 FNT -->
+      <div class="led-bank">
+        <div class="led-unit" data-pin="D7" data-color="amber">
+          <span class="led-pin-label">D7</span>
+          <div class="led-bulb"></div>
+          <span class="led-state-tag">LOW</span>
+        </div>
+        <div class="led-unit on" data-pin="D6" data-color="amber">
+          <span class="led-pin-label">D6</span>
+          <div class="led-bulb"></div>
+          <span class="led-state-tag">HIGH</span>
+        </div>
+        <div class="led-unit" data-pin="D5" data-color="amber">
+          <span class="led-pin-label">D5</span>
+          <div class="led-bulb"></div>
+          <span class="led-state-tag">LOW</span>
+        </div>
+        <div class="led-unit" data-pin="D4" data-color="green">
+          <span class="led-pin-label">D4</span>
+          <div class="led-bulb"></div>
+          <span class="led-state-tag">LOW</span>
+        </div>
+        <div class="led-unit" data-pin="D3" data-color="green">
+          <span class="led-pin-label">D3</span>
+          <div class="led-bulb"></div>
+          <span class="led-state-tag">LOW</span>
+        </div>
+        <div class="led-unit on" data-pin="D2" data-color="green">
+          <span class="led-pin-label">D2</span>
+          <div class="led-bulb"></div>
+          <span class="led-state-tag">HIGH</span>
+        </div>
+        <div class="led-unit on" data-pin="D1" data-color="red">
+          <span class="led-pin-label">D1</span>
+          <div class="led-bulb"></div>
+          <span class="led-state-tag">HIGH</span>
+        </div>
+        <div class="led-unit" data-pin="D0" data-color="red">
+          <span class="led-pin-label">D0</span>
+          <div class="led-bulb"></div>
+          <span class="led-state-tag">LOW</span>
+        </div>
+      </div>
+
+      <div class="led-controls">
+        <div class="led-btn-group">
+          <button type="button" class="mode-btn" data-led-mode="knight">流水跑馬燈</button>
+          <button type="button" class="mode-btn" data-led-mode="blink">交錯閃爍</button>
+          <button type="button" class="mode-btn" data-led-mode="all">全亮測試</button>
+          <button type="button" class="mode-btn" data-led-mode="clear">全部歸零</button>
+        </div>
+        <div class="led-code-preview" id="led-code-preview">
+          預設顯示：ASCII 'F' (FNT Robotics) · 點擊任意 LED 可單獨控制
+        </div>
+      </div>
+    </section>
+
+    <!-- 社團最新公告欄（自動同步 Google 試算表 Announcements） -->
+    <div class="sec-header">
       <span class="sec-code">[01]</span>
       <h2>社團最新公告 // CLUB BULLETINS</h2>
     </div>
@@ -62,6 +132,7 @@
       </div>
     </div>
 
+    <!-- 115-2 近期社課規劃預告 -->
     <div class="sec-header">
       <span class="sec-code">[02]</span>
       <h2>115-2 學期社課規劃預告 // UPCOMING WORKSHOPS</h2>
@@ -124,6 +195,7 @@
       <a href="schedule.html" class="btn-outline">查看 115-1 剩餘場次與 115-2 完整 9 場課表 →</a>
     </div>
 
+    <!-- 全球開源機器人專案參考 -->
     <div class="sec-header" style="margin-top: 64px;">
       <span class="sec-code">[03]</span>
       <h2>全球開源機器人專案參考 // OPEN-SOURCE BENCHMARK</h2>
@@ -138,6 +210,6 @@
   </main>
 
   <footer>WORKBENCH STATUS: ONLINE // © 2026 淡江大學機器人研究社 (@tku_fnt)</footer>
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
