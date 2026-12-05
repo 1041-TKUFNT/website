@@ -175,10 +175,10 @@ main {
 /* 首頁緊湊雙欄 Hero */
 .hero-compact {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
+  grid-template-columns: 1.05fr 0.95fr;
   gap: 32px;
   align-items: center;
-  padding: 16px 0 32px;
+  padding: 16px 0 44px;
 }
 .hero-lead {
   font-size: 1.06rem;
@@ -188,73 +188,48 @@ main {
   border-left: 4px solid var(--primary);
   padding-left: 16px;
 }
-.hero-photo-box {
-  position: relative;
-  border-radius: 2px;
-  overflow: hidden;
-  border: 1.5px solid var(--border);
-  background: var(--surface);
-  box-shadow: var(--shadow-hard);
-}
-.hero-photo-box img {
-  width: 100%;
-  height: 290px;
-  object-fit: cover;
-  display: block;
-}
-.photo-caption {
-  padding: 10px 14px;
-  font-size: 0.8rem;
-  color: var(--muted);
-  background: var(--surface);
-  border-top: 1.5px solid var(--border);
-  font-weight: 600;
-}
 
 /* =====================================================================
-   首頁互動式 8-Bit 實體砲彈型 LED 邏輯實驗板
+   首屏右側：互動式 5mm 砲彈型 LED 麵包板實驗台
    ===================================================================== */
 .led-workbench {
   background: var(--surface);
   border: 1.5px solid var(--border);
   border-radius: 2px;
-  padding: 20px 22px;
+  padding: 18px;
   box-shadow: var(--shadow-hard);
-  margin-bottom: 44px;
+  width: 100%;
 }
 .led-wb-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 10px;
-  padding-bottom: 12px;
-  margin-bottom: 18px;
+  gap: 8px;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
   border-bottom: 1.5px solid var(--border);
 }
 .led-wb-title {
-  font-size: 0.88rem;
+  font-size: 0.82rem;
   font-weight: 900;
-  letter-spacing: 1px;
+  letter-spacing: 0.8px;
   color: var(--primary);
-  display: flex;
-  align-items: center;
-  gap: 8px;
 }
 .led-readout {
-  font-size: 0.82rem;
+  font-size: 0.76rem;
   font-weight: 800;
   background: var(--terminal-bg);
   color: var(--terminal-text);
-  padding: 5px 12px;
+  padding: 4px 9px;
   border: 1px solid var(--border);
   border-radius: 2px;
 }
 .led-bank {
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 10px;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 .led-unit {
   background: var(--bg);
@@ -286,52 +261,48 @@ main {
   margin: 4px 0 2px;
 }
 .led-dome {
-  width: 24px;
-  height: 30px;
-  border-radius: 12px 12px 3px 3px;
+  width: 26px;
+  height: 32px;
+  border-radius: 13px 13px 3px 3px;
   background: linear-gradient(135deg, rgba(255,255,255,0.22) 0%, rgba(120,125,135,0.25) 45%, rgba(45,48,56,0.6) 100%);
   border: 1.5px solid #525866;
   position: relative;
   overflow: hidden;
   transition: all 0.15s ease;
 }
-/* LED 玻璃外殼反光高光條 */
 .led-dome::before {
   content: "";
   position: absolute;
   top: 4px;
   left: 4px;
   width: 4px;
-  height: 15px;
+  height: 16px;
   border-radius: 4px;
   background: rgba(255, 255, 255, 0.45);
 }
-/* LED 內部金屬反光杯 / 晶片支架 */
 .led-dome::after {
   content: "";
   position: absolute;
   bottom: 2px;
   left: 50%;
   transform: translateX(-50%);
-  width: 10px;
+  width: 11px;
   height: 9px;
   background: rgba(160, 165, 175, 0.45);
   clip-path: polygon(15% 0%, 85% 0%, 100% 100%, 0% 100%);
   transition: background 0.15s;
 }
-/* LED 底部樹脂凸緣 (Rim) */
 .led-rim {
-  width: 28px;
+  width: 30px;
   height: 5px;
   border-radius: 2px;
   background: #3f4451;
   border: 1px solid #525866;
   transition: all 0.15s ease;
 }
-/* LED 兩根金屬接腳：左長 (+正極) 右短 (-負極) */
 .led-legs {
   display: flex;
-  gap: 7px;
+  gap: 8px;
   align-items: flex-start;
   height: 18px;
 }
@@ -347,10 +318,9 @@ main {
   background: linear-gradient(to bottom, #d4d4d8, #71717a);
   border-radius: 0 0 1px 1px;
 }
-/* 麵包板銅箔插孔 */
 .led-pads {
   display: flex;
-  gap: 5px;
+  gap: 6px;
   margin-top: -4px;
 }
 .led-pad {
@@ -361,7 +331,6 @@ main {
   background: var(--terminal-bg);
 }
 
-/* 明亮製圖紙模式下未亮燈的實體外殼質感 */
 body.blueprint-mode .led-dome {
   background: linear-gradient(135deg, rgba(255,255,255,0.85) 0%, rgba(212,212,216,0.75) 100%);
   border-color: #3f3f46;
@@ -377,9 +346,7 @@ body.blueprint-mode .led-rim {
   border-color: #fef08a;
   box-shadow: 0 0 16px #f59e0b, 0 0 32px rgba(245, 158, 11, 0.55);
 }
-.led-unit.on[data-color="amber"] .led-dome::after {
-  background: #ffffff;
-}
+.led-unit.on[data-color="amber"] .led-dome::after { background: #ffffff; }
 .led-unit.on[data-color="amber"] .led-rim {
   background: #f59e0b;
   border-color: #fef08a;
@@ -392,9 +359,7 @@ body.blueprint-mode .led-rim {
   border-color: #a7f3d0;
   box-shadow: 0 0 16px #10b981, 0 0 32px rgba(16, 185, 129, 0.55);
 }
-.led-unit.on[data-color="green"] .led-dome::after {
-  background: #ffffff;
-}
+.led-unit.on[data-color="green"] .led-dome::after { background: #ffffff; }
 .led-unit.on[data-color="green"] .led-rim {
   background: #10b981;
   border-color: #a7f3d0;
@@ -407,9 +372,7 @@ body.blueprint-mode .led-rim {
   border-color: #fecaca;
   box-shadow: 0 0 16px #ef4444, 0 0 32px rgba(239, 68, 68, 0.55);
 }
-.led-unit.on[data-color="red"] .led-dome::after {
-  background: #ffffff;
-}
+.led-unit.on[data-color="red"] .led-dome::after { background: #ffffff; }
 .led-unit.on[data-color="red"] .led-rim {
   background: #ef4444;
   border-color: #fecaca;
@@ -421,9 +384,7 @@ body.blueprint-mode .led-rim {
   font-weight: 800;
   color: var(--muted);
 }
-.led-unit.on .led-pin-label {
-  color: var(--text);
-}
+.led-unit.on .led-pin-label { color: var(--text); }
 .led-state-tag {
   font-size: 0.68rem;
   font-weight: 800;
@@ -438,25 +399,31 @@ body.blueprint-mode .led-rim {
   color: #111215;
   border-color: var(--primary);
 }
-body.blueprint-mode .led-unit.on .led-state-tag {
-  color: #ffffff;
-}
+body.blueprint-mode .led-unit.on .led-state-tag { color: #ffffff; }
+
 .led-controls {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
+  flex-direction: column;
+  gap: 10px;
 }
 .led-btn-group {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.led-btn-group .mode-btn {
+  padding: 6px 4px;
+  text-align: center;
+  font-size: 0.74rem;
 }
 .led-code-preview {
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   color: var(--muted);
   font-weight: 600;
+  background: var(--bg);
+  padding: 6px 10px;
+  border: 1px solid var(--border);
+  border-radius: 2px;
 }
 
 /* 工業標籤與按鈕 */
@@ -487,9 +454,7 @@ body.blueprint-mode .led-unit.on .led-state-tag {
   transition: transform 0.1s, box-shadow 0.1s;
   display: inline-block;
 }
-body.blueprint-mode .btn-primary {
-  color: #ffffff;
-}
+body.blueprint-mode .btn-primary { color: #ffffff; }
 .btn-primary:hover:not(:disabled) {
   transform: translate(-1px, -1px);
   box-shadow: 5px 5px 0px #000000;
@@ -589,9 +554,7 @@ body.blueprint-mode .btn-primary {
   color: #111215;
   border-color: var(--primary);
 }
-body.blueprint-mode .notice-item.pinned .notice-badge {
-  color: #ffffff;
-}
+body.blueprint-mode .notice-item.pinned .notice-badge { color: #ffffff; }
 .notice-date {
   font-size: 0.82rem;
   color: var(--muted);
@@ -817,13 +780,7 @@ footer {
   nav .mode-btn { margin-top: 4px; padding: 10px; text-align: center; font-size: 0.9rem; }
   main { padding-top: 86px; }
 
-  .hero-compact { grid-template-columns: 1fr; gap: 22px; padding-top: 8px; }
-  .hero-photo-box img { height: 220px; }
-
-  .led-bank {
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
-  }
+  .hero-compact { grid-template-columns: 1fr; gap: 24px; padding-top: 8px; }
 
   .table-wrapper { background: transparent; border: none; box-shadow: none; overflow: visible; }
   .schedule-table, .schedule-table tbody, .schedule-table tr, .schedule-table td { display: block; width: 100%; }
