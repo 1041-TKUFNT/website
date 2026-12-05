@@ -368,3 +368,101 @@ async function loadAnnouncements() {
 }
 
 loadAnnouncements();
+
+// =====================================================================
+// 9. 首頁互動式 8-Bit LED 邏輯實驗板
+// =====================================================================
+const ledUnits = document.querySelectorAll('.led-unit');
+const ledReadoutEl = document.getElementById('led-readout');
+const ledCodeEl = document.getElementById('led-code-preview');
+let ledTimer = null;
+
+function updateLedReadout() {
+  if (!ledUnits.length || !ledReadoutEl) return;
+  let binaryStr = '';
+  let lastPin = 'D7';
+  let lastState = 'LOW';
+
+  ledUnits.forEach(unit => {
+    const isOn = unit.classList.contains('on');
+    binaryStr += isOn ? '1' : '0';
+    const tag = unit.querySelector('.led-state-tag');
+    if (tag) tag.textContent = isOn ? 'HIGH' : 'LOW';
+  });
+
+  const decValue = parseInt(binaryStr, 2);
+  const hexValue = '0x' + decValue.toString(16).toUpperCase().padStart(2, '0');
+  const asciiChar = (decValue >= 33 && decValue <= 126) ? ` · ASCII '${String.fromCharCode(decValue)}'` : '';
+  ledReadoutEl.textContent = `BIN: 0b${binaryStr} | DEC: ${decValue} | HEX: ${hexValue}${asciiChar}`;
+}
+
+function stopLedAnimation() {
+  if (ledTimer) {
+    clearInterval(ledTimer);
+    ledTimer = null;
+  }
+  document.querySelectorAll('[data-led-mode]').forEach(btn => btn.classList.remove('active-filter'));
+}
+
+if (ledUnits.length) {
+  ledUnits.forEach(unit => {
+    unit.addEventListener('click', () => {
+      stopLedAnimation();
+      const isNowOn = unit.classList.toggle('on');
+      const pinName = unit.dataset.pin || 'D7';
+      if (ledCodeEl) {
+        ledCodeEl.textContent = `Arduino 指令：digitalWrite(${pinName}, ${isNowOn ? 'HIGH' : 'LOW'});`;
+      }
+      updateLedReadout();
+    });
+  });
+
+  document.querySelectorAll('[data-led-mode]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.ledMode;
+      stopLedAnimation();
+
+      if (mode === 'clear') {
+        ledUnits.forEach(u => u.classList.remove('on'));
+        if (ledCodeEl) ledCodeEl.textContent = '指令：所有接腳設為 LOW (0V)';
+        updateLedReadout();
+        return;
+      }
+
+      if (mode === 'all') {
+        ledUnits.forEach(u => u.classList.add('on'));
+        if (ledCodeEl) ledCodeEl.textContent = '指令：PORTD = 0xFF; // 全數點亮';
+        updateLedReadout();
+        return;
+      }
+
+      btn.classList.add('active-filter');
+
+      if (mode === 'blink') {
+        let state = true;
+        if (ledCodeEl) ledCodeEl.textContent = '執行中：Arduino Blink 基礎閃爍測試 (500ms)';
+        ledUnits.forEach((u, idx) => u.classList.toggle('on', idx % 2 === 0));
+        updateLedReadout();
+        ledTimer = setInterval(() => {
+          state = !state;
+          ledUnits.forEach((u, idx) => u.classList.toggle('on', state ? idx % 2 === 0 : idx % 2 !== 0));
+          updateLedReadout();
+        }, 500);
+      }
+
+      if (mode === 'knight') {
+        let pos = 0;
+        let dir = 1;
+        if (ledCodeEl) ledCodeEl.textContent = '執行中：流水跑馬燈掃描測試 (Knight Rider)';
+        ledTimer = setInterval(() => {
+          ledUnits.forEach((u, idx) => u.classList.toggle('on', idx === pos));
+          updateLedReadout();
+          pos += dir;
+          if (pos >= ledUnits.length - 1 || pos <= 0) dir *= -1;
+        }, 120);
+      }
+    });
+  });
+
+  updateLedReadout();
+}
