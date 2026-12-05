@@ -27,6 +27,7 @@
   </header>
 
   <main>
+    <!-- ===== 首屏：社名 + 一句話介紹 + 有效入社入口 + 社員實作照 ===== -->
     <section class="hero-compact">
       <div>
         <div class="hud-tag">TKU ROBOTICS CLUB // FEAR NOTHING</div>
@@ -52,7 +53,19 @@
       </div>
     </section>
 
-    <div class="sec-header" style="margin-top: 24px;">
+    <!-- ===== 社團即時公告欄（自動同步 Google 試算表 Announcements） ===== -->
+    <div class="sec-header" style="margin-top: 20px;">
+      <span class="sec-code">[ALERT]</span>
+      <h2>社團最新公告 // LIVE BULLETINS</h2>
+    </div>
+    <div id="announcement-list" class="announcement-board" style="margin-bottom: 48px;">
+      <div style="color: var(--muted); font-size: 0.9rem;">
+        正在載入最新社團公告...
+      </div>
+    </div>
+
+    <!-- ===== 115-2 近期社課搶先預告 ===== -->
+    <div class="sec-header">
       <span class="sec-code">[NEXT]</span>
       <h2>115-2 學期社課搶先預告 // UPCOMING SESSIONS</h2>
     </div>
@@ -114,6 +127,7 @@
       <a href="schedule.html" class="btn-outline">查看 115-1 剩餘場次與 115-2 完整 9 場課表 →</a>
     </div>
 
+    <!-- ===== 開源機器人專案靈感（自動從 GitHub API 同步） ===== -->
     <div class="sec-header" style="margin-top: 64px;">
       <span class="sec-code">[RADAR]</span>
       <h2>開源機器人專案靈感 // OPEN-SOURCE FEED</h2>
