@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>首頁總覽 | 淡江大學機器人研究社</title>
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
   <canvas id="circuit-canvas"></canvas>
@@ -53,57 +53,127 @@
       </div>
     </section>
 
-    <!-- 互動體驗：8-Bit LED 邏輯實驗板（點擊單顆撥動或一鍵跑馬燈） -->
+    <!-- 互動體驗：5mm 砲彈型 LED 麵包板實驗台 -->
     <section class="led-workbench" aria-label="互動式 LED 邏輯實驗板">
       <div class="led-wb-header">
         <div class="led-wb-title">
-          <span>⚡ 互動體驗 // 8-BIT LED 邏輯實驗板（點擊燈泡切換高低電位）</span>
+          <span>⚡ 互動體驗 // 5MM LED 麵包板實驗台（點擊 LED 切換高低電位）</span>
         </div>
         <div class="led-readout" id="led-readout">
           BIN: 0b01000110 | DEC: 70 | HEX: 0x46 · ASCII 'F'
         </div>
       </div>
 
-      <!-- 預設亮起 ASCII 'F' (01000110 = 70)，代表 FNT -->
       <div class="led-bank">
-        <div class="led-unit" data-pin="D7" data-color="amber">
+        <div class="led-unit" data-pin="D7" data-color="amber" title="點擊切換 D7 電位（長腳正極 + / 短腳負極 -）">
           <span class="led-pin-label">D7</span>
-          <div class="led-bulb"></div>
+          <div class="led-component">
+            <div class="led-dome"></div>
+            <div class="led-rim"></div>
+            <div class="led-legs">
+              <span class="led-leg-anode"></span>
+              <span class="led-leg-cathode"></span>
+            </div>
+            <div class="led-pads"><span class="led-pad"></span><span class="led-pad"></span></div>
+          </div>
           <span class="led-state-tag">LOW</span>
         </div>
-        <div class="led-unit on" data-pin="D6" data-color="amber">
+
+        <div class="led-unit on" data-pin="D6" data-color="amber" title="點擊切換 D6 電位">
           <span class="led-pin-label">D6</span>
-          <div class="led-bulb"></div>
+          <div class="led-component">
+            <div class="led-dome"></div>
+            <div class="led-rim"></div>
+            <div class="led-legs">
+              <span class="led-leg-anode"></span>
+              <span class="led-leg-cathode"></span>
+            </div>
+            <div class="led-pads"><span class="led-pad"></span><span class="led-pad"></span></div>
+          </div>
           <span class="led-state-tag">HIGH</span>
         </div>
-        <div class="led-unit" data-pin="D5" data-color="amber">
+
+        <div class="led-unit" data-pin="D5" data-color="amber" title="點擊切換 D5 電位">
           <span class="led-pin-label">D5</span>
-          <div class="led-bulb"></div>
+          <div class="led-component">
+            <div class="led-dome"></div>
+            <div class="led-rim"></div>
+            <div class="led-legs">
+              <span class="led-leg-anode"></span>
+              <span class="led-leg-cathode"></span>
+            </div>
+            <div class="led-pads"><span class="led-pad"></span><span class="led-pad"></span></div>
+          </div>
           <span class="led-state-tag">LOW</span>
         </div>
-        <div class="led-unit" data-pin="D4" data-color="green">
+
+        <div class="led-unit" data-pin="D4" data-color="green" title="點擊切換 D4 電位">
           <span class="led-pin-label">D4</span>
-          <div class="led-bulb"></div>
+          <div class="led-component">
+            <div class="led-dome"></div>
+            <div class="led-rim"></div>
+            <div class="led-legs">
+              <span class="led-leg-anode"></span>
+              <span class="led-leg-cathode"></span>
+            </div>
+            <div class="led-pads"><span class="led-pad"></span><span class="led-pad"></span></div>
+          </div>
           <span class="led-state-tag">LOW</span>
         </div>
-        <div class="led-unit" data-pin="D3" data-color="green">
+
+        <div class="led-unit" data-pin="D3" data-color="green" title="點擊切換 D3 電位">
           <span class="led-pin-label">D3</span>
-          <div class="led-bulb"></div>
+          <div class="led-component">
+            <div class="led-dome"></div>
+            <div class="led-rim"></div>
+            <div class="led-legs">
+              <span class="led-leg-anode"></span>
+              <span class="led-leg-cathode"></span>
+            </div>
+            <div class="led-pads"><span class="led-pad"></span><span class="led-pad"></span></div>
+          </div>
           <span class="led-state-tag">LOW</span>
         </div>
-        <div class="led-unit on" data-pin="D2" data-color="green">
+
+        <div class="led-unit on" data-pin="D2" data-color="green" title="點擊切換 D2 電位">
           <span class="led-pin-label">D2</span>
-          <div class="led-bulb"></div>
+          <div class="led-component">
+            <div class="led-dome"></div>
+            <div class="led-rim"></div>
+            <div class="led-legs">
+              <span class="led-leg-anode"></span>
+              <span class="led-leg-cathode"></span>
+            </div>
+            <div class="led-pads"><span class="led-pad"></span><span class="led-pad"></span></div>
+          </div>
           <span class="led-state-tag">HIGH</span>
         </div>
-        <div class="led-unit on" data-pin="D1" data-color="red">
+
+        <div class="led-unit on" data-pin="D1" data-color="red" title="點擊切換 D1 電位">
           <span class="led-pin-label">D1</span>
-          <div class="led-bulb"></div>
+          <div class="led-component">
+            <div class="led-dome"></div>
+            <div class="led-rim"></div>
+            <div class="led-legs">
+              <span class="led-leg-anode"></span>
+              <span class="led-leg-cathode"></span>
+            </div>
+            <div class="led-pads"><span class="led-pad"></span><span class="led-pad"></span></div>
+          </div>
           <span class="led-state-tag">HIGH</span>
         </div>
-        <div class="led-unit" data-pin="D0" data-color="red">
+
+        <div class="led-unit" data-pin="D0" data-color="red" title="點擊切換 D0 電位">
           <span class="led-pin-label">D0</span>
-          <div class="led-bulb"></div>
+          <div class="led-component">
+            <div class="led-dome"></div>
+            <div class="led-rim"></div>
+            <div class="led-legs">
+              <span class="led-leg-anode"></span>
+              <span class="led-leg-cathode"></span>
+            </div>
+            <div class="led-pads"><span class="led-pad"></span><span class="led-pad"></span></div>
+          </div>
           <span class="led-state-tag">LOW</span>
         </div>
       </div>
@@ -116,7 +186,7 @@
           <button type="button" class="mode-btn" data-led-mode="clear">全部歸零</button>
         </div>
         <div class="led-code-preview" id="led-code-preview">
-          預設顯示：ASCII 'F' (FNT Robotics) · 點擊任意 LED 可單獨控制
+          長腳正極 (+) / 短腳負極 (-) · 點擊任意 LED 可單獨控制
         </div>
       </div>
     </section>
@@ -210,6 +280,6 @@
   </main>
 
   <footer>WORKBENCH STATUS: ONLINE // © 2026 淡江大學機器人研究社 (@tku_fnt)</footer>
-  <script src="script.js?v=6"></script>
+  <script src="script.js?v=7"></script>
 </body>
 </html>
