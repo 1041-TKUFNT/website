@@ -7,6 +7,7 @@
   const idInput = get('member-id-input'), passwordInput = get('member-pass-input');
   const loginButton = get('member-login-btn'), errorBox = get('auth-error-msg');
   const lockScreen = get('member-lock-screen'), content = get('member-unlocked-content'), list = get('member-resource-list');
+  const announcementList = get('member-announcement-list');
   let session = null, expirationTimer = null, generation = 0;
   try { sessionStorage.removeItem('tku_fnt_member_session_v1'); } catch (_) {}
   function message(text, error = false) {
@@ -17,7 +18,7 @@
   }
   function reset(text = '') {
     generation++; session = null; clearTimeout(expirationTimer); expirationTimer = null;
-    passwordInput.value = ''; list.replaceChildren(); content.style.display = 'none'; lockScreen.style.display = 'block'; loginButton.disabled = false;
+    passwordInput.value = ''; list.replaceChildren(); announcementList?.replaceChildren(); content.style.display = 'none'; lockScreen.style.display = 'block'; loginButton.disabled = false;
     message(text, Boolean(text));
   }
   async function request(payload) {
@@ -55,6 +56,26 @@
       list.appendChild(card);
     });
   }
+  async function loadMemberAnnouncements(current, version) {
+    if (!announcementList) return;
+    announcementList.textContent = '正在讀取社員公告…';
+    try {
+      const data = await request({ action: 'memberAnnouncements', token: current.token });
+      if (version !== generation || session !== current) return;
+      if (!Array.isArray(data.announcements)) throw new Error('Invalid announcements');
+      announcementList.replaceChildren();
+      if (!data.announcements.length) { announcementList.textContent = '目前沒有社員專屬公告。'; return; }
+      data.announcements.slice(0, 100).forEach(item => {
+        if (!item || typeof item.title !== 'string') return;
+        const card = document.createElement('article'); card.className = 'mech-card';
+        const tag = document.createElement('span'); tag.className = 'hud-tag'; tag.textContent = [item.status === '置頂' ? '置頂' : '', item.tag, item.date].filter(x => typeof x === 'string' && x).join(' · ');
+        const heading = document.createElement('h3'); heading.textContent = item.title;
+        const detail = document.createElement('p'); detail.style.whiteSpace = 'pre-wrap'; detail.textContent = typeof item.detail === 'string' ? item.detail : '';
+        card.append(tag, heading, detail); announcementList.appendChild(card);
+      });
+    } catch (_) { if (version === generation && session === current) announcementList.textContent = '社員公告暫時無法載入，請按重新整理公告再試。'; }
+  }
+  get('member-announcements-refresh')?.addEventListener('click', () => { if (session) loadMemberAnnouncements(session, generation); });
   async function download(resourceId, button) {
     const current = session, version = generation;
     if (!current) { reset('登入已失效，請重新登入。'); return; }
@@ -87,7 +108,8 @@
       if (version !== generation || session !== current) return;
       if (!Array.isArray(data.resources)) throw new Error('Invalid resources');
       renderResources(data.resources); get('member-welcome-tag').textContent = '歡迎，' + (typeof data.name === 'string' ? data.name : '社員');
-      lockScreen.style.display = 'none'; content.style.display = 'block'; idInput.value = ''; message('');
+      lockScreen.style.display = 'none'; content.style.display = 'block';
+      loadMemberAnnouncements(current, version); idInput.value = ''; message('');
       expirationTimer = setTimeout(() => reset('登入已逾時，請重新登入。'), Math.min(result.expiresAt - Date.now(), 1800000));
     } catch (_) { if (version === generation) reset('驗證未通過或暫時無法登入，請稍後再試或聯絡幹部。'); }
     finally { passwordInput.value = ''; if (version === generation) loginButton.disabled = false; }

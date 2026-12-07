@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://api.rss2json.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>社員專區 | 淡江大學機器人研究社</title>
+  <link rel="stylesheet" href="style.css?v=25">
+  <style>
+    /* =================================================================
+       社員門禁驗證終端機樣式 (SECURITY GATE TERMINAL)
+       ================================================================= */
+    .terminal-auth-card {
+      max-width: 440px;
+      margin: 28px auto 48px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 3px;
+      padding: 28px 26px 26px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+    body.blueprint-mode .terminal-auth-card {
+      box-shadow: 4px 4px 0 rgba(24, 24, 27, 0.12);
+    }
+
+    .terminal-header {
+      text-align: center;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .terminal-shield {
+      width: 46px;
+      height: 46px;
+      margin: 0 auto 12px;
+      border: 1.5px solid var(--primary);
+      background: var(--bg);
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      box-shadow: 0 0 16px rgba(229, 169, 60, 0.2);
+    }
+
+    .terminal-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .terminal-sub {
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.6;
+    }
+
+    .auth-field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .auth-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .auth-label {
+      font-size: 0.76rem;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      color: var(--primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .auth-label span.hint {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.72rem;
+    }
+
+    .terminal-input {
+      width: 100%;
+      box-sizing: border-box;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 2px;
+      color: var(--text);
+      padding: 12px 14px;
+      font-size: 0.96rem;
+      font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace, sans-serif;
+      letter-spacing: 0.5px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .terminal-input::placeholder {
+      color: var(--muted);
+      opacity: 0.55;
+      font-family: inherit;
+      font-size: 0.86rem;
+    }
+
+    .terminal-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(229, 169, 60, 0.18);
+    }
+    body.blueprint-mode .terminal-input:focus {
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .terminal-submit-btn {
+      width: 100%;
+      padding: 13px 18px;
+      background: var(--primary);
+      color: #111215;
+      border: none;
+      border-radius: 2px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 900;
+      letter-spacing: 1px;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    body.blueprint-mode .terminal-submit-btn {
+      color: #ffffff;
+    }
+    .terminal-submit-btn:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+    .terminal-submit-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .terminal-status-msg {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 2px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-align: center;
+      display: none;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .terminal-footer-note {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="circuit-canvas"></canvas>
+
+  <header>
+    <a href="index.html" class="brand">
+      <span class="status-dot"></span>
+      <span class="scramble" data-text="TKU FNT ROBOTICS">TKU FNT ROBOTICS</span>
+    </a>
+    <nav>
+      <a href="index.html">首頁總覽</a>
+      <a href="schedule.html">社課行事曆</a>
+      <a href="resources.html">公開資源與社務</a>
+      <a href="member.html" class="active">社員專區</a>
+      <a href="competitions.html">專題與競賽</a>
+      <a href="camp.html">暑期營隊</a>
+      <a href="news.html">創客靈感庫</a>
+      <a href="faq.html">入社與常見問題</a>
+      <button class="mode-btn" id="blueprint-toggle">切換製圖紙模式</button>
+    </nav>
+  </header>
+
+  <main>
+<div class="sec-header"><span class="sec-code">[MEMBERS]</span><h2>社員專區</h2></div><p style="color:var(--muted);margin-bottom:20px;">社員專屬公告與社課教學內容。<a href="resources.html">公開資源與社務 →</a></p>
+    <div id="member-zone" class="zone-panel active">
+      <div id="member-lock-screen" class="terminal-auth-card">
+        <div class="terminal-header">
+          <div class="terminal-shield">🔐</div>
+          <div class="hud-tag" style="margin-bottom: 8px;">SECURITY GATE // MEMBER ONLY</div>
+          <h3 class="terminal-title">登入社員專區</h3>
+          <p class="terminal-sub">
+            登入後可查看社員公告與教學教材；每次下載都會驗證社員資格。<br>
+            請輸入你的<strong>淡江學號</strong>與<strong>社員專屬密碼</strong>登入，請勿使用學校入口網站密碼。
+          </p>
+        </div>
+
+        <form id="member-auth-form">
+          <div class="auth-field-group">
+            <div class="auth-field">
+              <label for="member-id-input" class="auth-label">
+                <span>STUDENT ID // 社員學號</span>
+                <span class="hint">9 碼學號</span>
+              </label>
+              <input
+                type="text"
+                id="member-id-input"
+                class="terminal-input"
+                placeholder="例如：411000001" inputmode="numeric" pattern="[0-9]{9}" maxlength="9"
+                required
+                autocomplete="username"
+              >
+            </div>
+
+            <div class="auth-field">
+              <label for="member-pass-input" class="auth-label">
+                <span>ACCESS KEY // 專屬密碼</span>
+                <span class="hint">區分大小寫</span>
+              </label>
+              <input
+                type="password"
+                id="member-pass-input"
+                class="terminal-input"
+                placeholder="請輸入社員密碼..." maxlength="256"
+                required
+                autocomplete="current-password"
+              >
+            </div>
+          </div>
+
+          <button type="submit" id="member-login-btn" class="terminal-submit-btn">
+            ⚡ 驗證身分並解鎖教材庫
+          </button>
+        </form>
+
+        <div id="auth-error-msg" class="terminal-status-msg"></div>
+
+        <div class="terminal-footer-note">
+          <span>忘記密碼或尚未開通權限？</span>
+          <a href="https://www.instagram.com/tku_fnt" target="_blank" rel="noopener noreferrer" style="color: var(--primary); font-weight: 800; text-decoration: none;">
+            私訊幹部 IG ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Private resources are delivered only by the authenticated API. -->
+      <div id="member-unlocked-content" style="display: none;">
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:20px;">
+          <span id="member-welcome-tag" class="hud-tag">社員已登入</span>
+          <button class="mode-btn" id="member-logout-btn">登出</button>
+        </div>
+        <section aria-labelledby="member-announcements-heading" style="margin-bottom:36px;">
+          <div class="sec-header"><span class="sec-code">[MEMBER NEWS]</span><h2 id="member-announcements-heading">社員專屬公告</h2></div>
+          <div id="member-announcement-list" class="grid" aria-live="polite"></div>
+          <button type="button" id="member-announcements-refresh" class="mode-btn" style="margin-top:14px;">重新整理公告</button>
+        </section>
+        <div class="sec-header"><span class="sec-code">[COURSEWARE]</span><h2>社員教材下載</h2></div>
+        <p style="color:var(--muted);margin-bottom:20px;">登入有效時間為 30 分鐘。下載會記錄學號、時間、教材版本與處理結果，供社團教材管理使用。</p>
+        <div id="member-resource-list" class="grid"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>WORKBENCH STATUS: ONLINE // © 2026 淡江大學機器人研究社 (@tku_fnt)</footer>
+  <script src="script.js?v=security-20261207"></script>
+  <script src="member-auth.js?v=member-v8-split-20261207"></script>
+</body>
+</html>
