@@ -196,7 +196,7 @@
       <h2>社務與學習資料庫 // RESOURCE & MEMBER PORTAL</h2>
     </div>
     <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 20px;">
-      公開區域提供通用開發軟體與課前準備指引；登入後可使用<strong>社員教材與服務導覽</strong>。私人教材的存取資格仍由 GitHub 或雲端硬碟等來源平台驗證。
+      公開區域提供通用開發軟體與課前準備指引；登入後可使用<strong>社員教材與服務導覽</strong>。社員教材由後端驗證資格後提供下載，不會放在公開頁面中。
     </p>
 
     <div class="access-tabs">
@@ -293,7 +293,7 @@
           <div class="hud-tag" style="margin-bottom: 8px;">SECURITY GATE // MEMBER ONLY</div>
           <h3 class="terminal-title">社員專屬教材庫門禁驗證</h3>
           <p class="terminal-sub">
-            社員驗證提供教材導覽；私人教材仍須通過來源平台權限驗證。<br>
+            登入後可下載社團私人教材；每次下載都會驗證社員資格。<br>
             請輸入你的<strong>淡江學號</strong>與<strong>社員專屬密碼</strong>登入，請勿使用學校入口網站密碼。
           </p>
         </div>
@@ -346,85 +346,21 @@
         </div>
       </div>
 
-      <!-- 驗證通過後展開的社員專屬社課教材庫 -->
+      <!-- Private resources are delivered only by the authenticated API. -->
       <div id="member-unlocked-content" style="display: none;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px;">
-          <span id="member-welcome-tag" class="hud-tag" style="margin: 0; border-color: var(--secondary); color: var(--secondary);">
-            ACCESS GRANTED // 社員已登入・社課教材庫已解鎖
-          </span>
-          <button class="mode-btn" id="member-logout-btn">登出並重新上鎖</button>
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:20px;">
+          <span id="member-welcome-tag" class="hud-tag">社員已登入</span>
+          <button class="mode-btn" id="member-logout-btn">登出</button>
         </div>
-
-        <div class="sec-header" style="margin-top: 8px;">
-          <span class="sec-code">[COURSEWARE]</span>
-          <h2>社員專屬社課與工作坊教材庫 // TKU FNT COURSEWARE</h2>
-        </div>
-
-        <div class="grid">
-          <div class="mech-card">
-            <div>
-              <span class="module-id">GITHUB // ALL REPOS</span>
-              <h3>TKUFNT 社課教材與範例程式碼總庫</h3>
-              <p>收錄社團所有實作課程之範例程式碼、講義簡報與專案練習檔案（社員專屬入口）。</p>
-            </div>
-            <a href="https://github.com/1041-TKUFNT" target="_blank" rel="noopener noreferrer" class="resource-link-text">前往 GitHub 教學倉庫 ↗</a>
-          </div>
-
-          <div class="mech-card">
-            <div>
-              <span class="module-id">CAD & FAB // W01–W04</span>
-              <h3>Fusion 360、雷射切割與 3D 設計列印</h3>
-              <p>包含 3D 參數化機構建模、雷射切割板材圖檔規範，以及 3D 列印切片實作課程教材。</p>
-            </div>
-            <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:16px;">
-              <a href="https://github.com/1041-TKUFNT/Fusion-360" target="_blank" rel="noopener noreferrer" class="resource-link-text" style="margin-top:0;">Fusion 360 ↗</a>
-              <a href="https://github.com/1041-TKUFNT/Laser-cutting" target="_blank" rel="noopener noreferrer" class="resource-link-text" style="margin-top:0;">雷射切割 ↗</a>
-              <a href="https://github.com/1041-TKUFNT/3D_Print" target="_blank" rel="noopener noreferrer" class="resource-link-text" style="margin-top:0;">3D 設計列印 ↗</a>
-            </div>
-          </div>
-
-          <div class="mech-card">
-            <div>
-              <span class="module-id">WORKSHOP // AI + NFC</span>
-              <h3>晨間簡報（AI + NFC 感應晶片）</h3>
-              <p>跨領域工作坊教材：結合 AI 自動化腳本與 NFC 感應標籤觸發晨間智慧簡報系統。</p>
-            </div>
-            <a href="https://github.com/1041-TKUFNT/Morning-Briefing_AI-NFC" target="_blank" rel="noopener noreferrer" class="resource-link-text">開啟工作坊教材庫 ↗</a>
-          </div>
-
-          <div class="mech-card">
-            <div>
-              <span class="module-id">MEMBER // 01</span>
-              <h3>本學期社課簡報與實作資料包</h3>
-              <p>社課當週講義 PDF、接線圖與材料清單（請搭配社員雲端連結或向幹部領取當週檔案）。</p>
-            </div>
-            <a href="https://www.instagram.com/tku_fnt" target="_blank" rel="noopener noreferrer" class="resource-link-text">洽詢幹部領取最新資料包 ↗</a>
-          </div>
-
-          <div class="mech-card">
-            <div>
-              <span class="module-id">MEMBER // 02</span>
-              <h3>社辦器材與開發板借用登記</h3>
-              <p>社員可免費借用 Arduino、ESP32、感測器套件與 3D 列印機（請於社課時間向器材長登記）。</p>
-            </div>
-            <a href="faq.html" class="resource-link-text">查看器材借用規則 →</a>
-          </div>
-
-          <div class="mech-card">
-            <div>
-              <span class="module-id">MEMBER // 03</span>
-              <h3>期末專題分組與材料費補助申請</h3>
-              <p>開放社員自由組隊提案，通過幹部群審核後即可申請專題材料補助並參加校外競賽。</p>
-            </div>
-            <a href="competitions.html" class="resource-link-text">查看近期可報名競賽 →</a>
-          </div>
-        </div>
+        <div class="sec-header"><span class="sec-code">[COURSEWARE]</span><h2>社員教材下載</h2></div>
+        <p style="color:var(--muted);margin-bottom:20px;">每次下載都會重新驗證社員資格。登入有效時間為 30 分鐘，下載包版本為 2026-12-07。</p>
+        <div id="member-resource-list" class="grid"></div>
       </div>
     </div>
   </main>
 
   <footer>WORKBENCH STATUS: ONLINE // © 2026 淡江大學機器人研究社 (@tku_fnt)</footer>
   <script src="script.js?v=security-20261207"></script>
-  <script src="member-auth.js?v=security-20261207"></script>
+  <script src="member-auth.js?v=auth-v6-20261207"></script>
 </body>
 </html>
