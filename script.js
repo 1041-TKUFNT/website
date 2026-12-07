@@ -5,6 +5,26 @@
   if (window.__TKU_FNT_SCRIPT_LOADED__) return;
   window.__TKU_FNT_SCRIPT_LOADED__ = true;
 
+
+  // Treat remote data as text, and permit only HTTPS links or local HTML pages.
+  function escapeHtml(value) {
+    return String(value ?? '').replace(/[&<>"']/g, ch => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+  }
+
+  function safeLink(value, allowLocal = false) {
+    if (typeof value !== 'string' || /[\\\u0000-\u0020\u007f]/.test(value)) return null;
+    try {
+      const local = allowLocal && /^\/?[a-z0-9][a-z0-9/_-]*\.html(?:[?#].*)?$/i.test(value);
+      if (!local && !/^https:\/\//i.test(value)) return null;
+      const url = new URL(value, window.location.href);
+      if (url.protocol !== 'https:' || url.username || url.password) return null;
+      if (local && url.origin !== window.location.origin) return null;
+      return url.href;
+    } catch (_) { return null; }
+  }
+
   // -------------------------------------------------------------------
   // 0. 手機版漢堡選單自動生成
   // -------------------------------------------------------------------
@@ -183,23 +203,27 @@
       const response = await fetch(apiUrl);
       const data = await response.json();
 
-      if (data.status === 'ok' && data.items && data.items.length > 0) {
+      if (data.status === 'ok' && Array.isArray(data.items) && data.items.length > 0) {
         liveStatusEl.textContent = `已自動同步最新 ${Math.min(data.items.length, 6)} 筆相關競賽動態：`;
 
         data.items.slice(0, 6).forEach(item => {
-          const pubDate = item.pubDate ? item.pubDate.split(' ')[0] : '近期公告';
-          const cleanTitle = item.title.replace(/\s-\s[^-]+$/, '');
+          if (!item || typeof item !== 'object') return;
+          const href = safeLink(item.link);
+          if (!href) return;
+          const pubDate = item.pubDate ? String(item.pubDate).split(' ')[0] : '近期公告';
+          const cleanTitle = String(item.title ?? '').replace(/\s-\s[^-]+$/, '');
           const sourceName = item.author || '競賽情報網';
 
           const card = document.createElement('a');
-          card.href = item.link;
+          card.href = href;
           card.target = '_blank';
+          card.rel = 'noopener noreferrer';
           card.className = 'mech-card';
           card.innerHTML = `
             <div>
-              <span class="module-id">AUTO-SYNC // ${pubDate}</span>
-              <h3 style="font-size: 1.1rem;">${cleanTitle}</h3>
-              <p style="font-size: 0.85rem; margin-top: 8px;">情報來源：${sourceName}</p>
+              <span class="module-id">AUTO-SYNC // ${escapeHtml(pubDate)}</span>
+              <h3 style="font-size: 1.1rem;">${escapeHtml(cleanTitle)}</h3>
+              <p style="font-size: 0.85rem; margin-top: 8px;">情報來源：${escapeHtml(sourceName)}</p>
             </div>
             <span class="resource-link-text">查看詳細公告與簡章 ↗</span>
           `;
@@ -210,7 +234,7 @@
       }
     } catch (err) {
       liveStatusEl.innerHTML =
-        '自動雷達連線受限，可直接前往 <a href="https://bhuntr.com/tw/competitions?q=機器人" target="_blank" style="color:var(--primary);">獎金獵人機器人競賽專區 ↗</a> 查看最新比賽。';
+        '自動雷達連線受限，可直接前往 <a href="https://bhuntr.com/tw/competitions?q=機器人" target="_blank" rel="noopener noreferrer" style="color:var(--primary);">獎金獵人機器人競賽專區 ↗</a> 查看最新比賽。';
     }
   }
 
@@ -242,21 +266,25 @@
         const res = await fetch(ghUrl);
         const data = await res.json();
 
-        if (data.items && data.items.length > 0) {
+        if (Array.isArray(data.items) && data.items.length > 0) {
           if (statusEl) statusEl.textContent = `已同步最新 ${data.items.length} 個 GitHub 機器人開源專案：`;
-          data.items.forEach(repo => {
+          data.items.slice(0, limit).forEach(repo => {
+            if (!repo || typeof repo !== 'object') return;
+            const href = safeLink(repo.html_url);
+            if (!href) return;
             const lang = repo.language || 'Hardware / Code';
-            const desc = repo.description ? repo.description.slice(0, 85) + (repo.description.length > 85 ? '...' : '') : '開源機器人與嵌入式硬體專題專案';
+            const desc = repo.description ? String(repo.description).slice(0, 85) + (repo.description.length > 85 ? '...' : '') : '開源機器人與嵌入式硬體專題專案';
 
             const card = document.createElement('a');
-            card.href = repo.html_url;
+            card.href = href;
             card.target = '_blank';
+          card.rel = 'noopener noreferrer';
             card.className = 'mech-card';
             card.innerHTML = `
               <div>
-                <span class="module-id">GITHUB // ★ ${repo.stargazers_count} · ${lang}</span>
-                <h3 style="font-size: 1.1rem;">${repo.full_name}</h3>
-                <p style="font-size: 0.85rem; margin-top: 8px;">${desc}</p>
+                <span class="module-id">GITHUB // ★ ${escapeHtml(repo.stargazers_count)} · ${escapeHtml(lang)}</span>
+                <h3 style="font-size: 1.1rem;">${escapeHtml(repo.full_name)}</h3>
+                <p style="font-size: 0.85rem; margin-top: 8px;">${escapeHtml(desc)}</p>
               </div>
               <span class="resource-link-text">前往 GitHub 查看原始碼 ↗</span>
             `;
@@ -293,23 +321,27 @@
       const response = await fetch(apiUrl);
       const data = await response.json();
 
-      if (data.status === 'ok' && data.items && data.items.length > 0) {
+      if (data.status === 'ok' && Array.isArray(data.items) && data.items.length > 0) {
         if (statusEl) statusEl.textContent = `已自動載入最新 ${Math.min(data.items.length, limit)} 篇「${config.label}」：`;
 
         data.items.slice(0, limit).forEach(item => {
-          const pubDate = item.pubDate ? item.pubDate.split(' ')[0] : '近期發布';
-          const cleanTitle = item.title.replace(/\s-\s[^-]+$/, '');
+          if (!item || typeof item !== 'object') return;
+          const href = safeLink(item.link);
+          if (!href) return;
+          const pubDate = item.pubDate ? String(item.pubDate).split(' ')[0] : '近期發布';
+          const cleanTitle = String(item.title ?? '').replace(/\s-\s[^-]+$/, '');
           const author = item.author || config.label;
 
           const card = document.createElement('a');
-          card.href = item.link;
+          card.href = href;
           card.target = '_blank';
+          card.rel = 'noopener noreferrer';
           card.className = 'mech-card';
           card.innerHTML = `
             <div>
-              <span class="module-id">INSPIRATION // ${pubDate}</span>
-              <h3 style="font-size: 1.1rem;">${cleanTitle}</h3>
-              <p style="font-size: 0.85rem; margin-top: 8px;">來源：${author}</p>
+              <span class="module-id">INSPIRATION // ${escapeHtml(pubDate)}</span>
+              <h3 style="font-size: 1.1rem;">${escapeHtml(cleanTitle)}</h3>
+              <p style="font-size: 0.85rem; margin-top: 8px;">來源：${escapeHtml(author)}</p>
             </div>
             <span class="resource-link-text">查看實作教學與細節 ↗</span>
           `;
@@ -351,18 +383,23 @@
       const response = await fetch(GAS_API_URL);
       const data = await response.json();
 
-      if (data.success && data.announcements && data.announcements.length > 0) {
+      if (data.success && Array.isArray(data.announcements) && data.announcements.length > 0) {
         announcementBoard.innerHTML = '';
 
-        data.announcements.forEach(item => {
+        data.announcements.slice(0, 100).forEach(item => {
+          if (!item || typeof item !== 'object') return;
           const isPinned = item.status === '置頂';
-          const isLink = item.detail && (item.detail.startsWith('http') || item.detail.endsWith('.html'));
+          const href = safeLink(item.detail, true);
+          const isLink = Boolean(href);
 
           const el = document.createElement(isLink ? 'a' : 'div');
           el.className = `notice-item ${isPinned ? 'pinned' : ''}`;
           if (isLink) {
-            el.href = item.detail;
-            if (item.detail.startsWith('http')) el.target = '_blank';
+            el.href = href;
+            if (new URL(href).origin !== window.location.origin) {
+              el.target = '_blank';
+              el.rel = 'noopener noreferrer';
+            }
           }
 
           const badgeText = isPinned ? `置頂｜${item.tag}` : item.tag;
@@ -372,11 +409,11 @@
 
           el.innerHTML = `
             <div class="notice-left">
-              <span class="notice-badge">${badgeText}</span>
-              <span class="notice-date">${item.date}</span>
-              <span class="notice-title">${item.title}</span>
+              <span class="notice-badge">${escapeHtml(badgeText)}</span>
+              <span class="notice-date">${escapeHtml(item.date)}</span>
+              <span class="notice-title">${escapeHtml(item.title)}</span>
             </div>
-            ${rightText ? `<span class="notice-sub" style="${isLink ? 'color:var(--primary);font-weight:bold;' : ''}">${rightText}</span>` : ''}
+            ${rightText ? `<span class="notice-sub" style="${isLink ? 'color:var(--primary);font-weight:bold;' : ''}">${escapeHtml(rightText)}</span>` : ''}
           `;
           announcementBoard.appendChild(el);
         });
@@ -384,7 +421,7 @@
         announcementBoard.innerHTML = '<div style="color: var(--muted); font-size: 0.9rem;">目前暫無最新公告事項。</div>';
       }
     } catch (err) {
-      announcementBoard.innerHTML = '<div style="color: var(--muted); font-size: 0.9rem;">最新消息亦可追蹤官方 IG <a href="https://www.instagram.com/tku_fnt" target="_blank" style="color:var(--primary);">@tku_fnt</a>。</div>';
+      announcementBoard.innerHTML = '<div style="color: var(--muted); font-size: 0.9rem;">最新消息亦可追蹤官方 IG <a href="https://www.instagram.com/tku_fnt" target="_blank" rel="noopener noreferrer" style="color:var(--primary);">@tku_fnt</a>。</div>';
     }
   }
 
@@ -647,7 +684,7 @@
     const KNOWLEDGE_BASE = [
       {
         keys: ['入社', '加入', '報名', '社費', '費用', '多少錢'],
-        reply: '歡迎加入我們！你可以直接私訊官方 IG <a href="https://www.instagram.com/tku_fnt" target="_blank">@tku_fnt</a> 詢問當學期入社與社費細節，或先到 <a href="faq.html">入社與常見問題</a> 查看完整說明！'
+        reply: '歡迎加入我們！你可以直接私訊官方 IG <a href="https://www.instagram.com/tku_fnt" target="_blank" rel="noopener noreferrer">@tku_fnt</a> 詢問當學期入社與社費細節，或先到 <a href="faq.html">入社與常見問題</a> 查看完整說明！'
       },
       {
         keys: ['零基礎', '沒寫過', '不會', '新手', '文組', '商管', '非本科'],
@@ -663,7 +700,7 @@
       },
       {
         keys: ['fusion', '雷切', '雷射', '3d', '列印', 'nfc', '晨間', '工作坊', '教材', 'github', '講義', '程式碼', '密碼', '通行碼', '社員', '資料包'],
-        reply: '為保護社團自編教學資源，所有社課講義、圖檔與範例程式碼僅限本社社員閱覽 🔒！請已入社的同學前往 <a href="resources.html">社務與資料庫</a>，切換至「社員專屬社課教材庫」並輸入社員群組公告的通行碼即可解鎖。'
+        reply: '請前往 <a href="resources.html">社務與資料庫</a> 查看社員教材導覽；私人教材仍須取得來源平台的存取權限。需要開通或忘記密碼時，請聯絡社團幹部，請勿使用學校入口網站密碼。'
       },
       {
         keys: ['借用', '器材', '開發板', '烙鐵', '筆電'],
@@ -679,7 +716,7 @@
       },
       {
         keys: ['ig', 'instagram', '聯絡', '粉專', '找人'],
-        reply: '你可以透過官方 Instagram <a href="https://www.instagram.com/tku_fnt" target="_blank">@tku_fnt</a> 聯絡幹部群，我們通常很快就會回覆！'
+        reply: '你可以透過官方 Instagram <a href="https://www.instagram.com/tku_fnt" target="_blank" rel="noopener noreferrer">@tku_fnt</a> 聯絡幹部群，我們通常很快就會回覆！'
       }
     ];
 
@@ -704,7 +741,8 @@
     function appendMessage(html, sender) {
       const div = document.createElement('div');
       div.className = `fnt-msg ${sender}`;
-      div.innerHTML = html;
+      if (sender === 'user') div.textContent = html;
+      else div.innerHTML = html; // Only fixed, local knowledge-base replies.
       messagesEl.appendChild(div);
       messagesEl.scrollTop = messagesEl.scrollHeight;
     }
@@ -716,13 +754,13 @@
           return item.reply;
         }
       }
-      return '這個問題我還在學習中 ⚡！你可以先看看 <a href="faq.html">入社與常見問題</a>，或是直接私訊社團官方 IG <a href="https://www.instagram.com/tku_fnt" target="_blank">@tku_fnt</a>，由真人幹部親自為你解答！';
+      return '這個問題我還在學習中 ⚡！你可以先看看 <a href="faq.html">入社與常見問題</a>，或是直接私訊社團官方 IG <a href="https://www.instagram.com/tku_fnt" target="_blank" rel="noopener noreferrer">@tku_fnt</a>，由真人幹部親自為你解答！';
     }
 
     function handleAsk(text) {
       const trimmed = text.trim();
       if (!trimmed) return;
-      appendMessage(trimmed.replace(/</g, '&lt;'), 'user');
+      appendMessage(trimmed.slice(0, 1000), 'user');
       setTimeout(() => {
         appendMessage(getBotReply(trimmed), 'bot');
       }, 280);

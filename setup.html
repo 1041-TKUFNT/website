@@ -2,6 +2,8 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://api.rss2json.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>課前開發環境詳細安裝教學 | 淡江大學機器人研究社</title>
   <link rel="stylesheet" href="style.css?v=17">
@@ -347,7 +349,7 @@
                   <li>安裝到一半時，Windows 會跳出 2～3 次「<strong>您要允許此裝置軟體進行安裝嗎？（Arduino USB Driver / Adafruit）</strong>」，請<strong>全部點擊「安裝」</strong>，否則之後會抓不到板子。</li>
                 </ol>
               </div>
-              <a href="https://www.arduino.cc/en/software" target="_blank" class="resource-link-text">
+              <a href="https://www.arduino.cc/en/software" target="_blank" rel="noopener noreferrer" class="resource-link-text">
                 前往 Arduino 官網下載頁面 ↗
               </a>
             </div>
@@ -365,7 +367,7 @@
                   <strong>介面切換成繁體中文：</strong>打開 IDE 後，按快捷鍵 <code>Ctrl + ,</code>（Mac 為 <code>Cmd + ,</code>）開啟偏好設定，將 <strong>Language</strong> 改成 <code>中文（繁體）</code> 並按 OK，畫面就會變成全中文。
                 </div>
               </div>
-              <a href="https://www.arduino.cc/en/software" target="_blank" class="resource-link-text">
+              <a href="https://www.arduino.cc/en/software" target="_blank" rel="noopener noreferrer" class="resource-link-text">
                 前往 Arduino 官網下載頁面 ↗
               </a>
             </div>
@@ -395,7 +397,7 @@
 
                 <div class="code-copy-box">
                   <span id="esp32-url">https://espressif.github.io/arduino-esp32/package_esp32_index.json</span>
-                  <button type="button" class="copy-mini-btn" onclick="copyText('esp32-url', this)">一鍵複製網址</button>
+                  <button type="button" class="copy-mini-btn" data-copy-target="esp32-url">一鍵複製網址</button>
                 </div>
 
                 <div class="tip-callout warn">
@@ -440,7 +442,7 @@
                   <li><strong>macOS 安裝</strong>：解壓縮後執行 <code>.pkg</code> 安裝檔。若安裝完成後插上板子仍沒反應，請打開 Mac 的<strong>「系統設定 → 隱私權與安全性」</strong>，滑到下方允許來自「Jiangsu Qinheng」的系統軟體載入。</li>
                 </ol>
               </div>
-              <a href="https://www.wch-ic.com/downloads/CH341SER_EXE.html" target="_blank" class="resource-link-text">
+              <a href="https://www.wch-ic.com/downloads/CH341SER_EXE.html" target="_blank" rel="noopener noreferrer" class="resource-link-text">
                 前往下載 CH340 驅動程式 ↗
               </a>
             </div>
@@ -454,7 +456,7 @@
                   <li><strong>如何分辨線材能不能用？</strong>把手機用這條線連上電腦，如果電腦能讀取手機相簿或檔案，代表這條是<strong>資料傳輸線（可用）</strong>；如果手機只有顯示充電符號、電腦完全沒反應，代表這是純充電線，請務必換一條線帶來上課。</li>
                 </ol>
               </div>
-              <a href="https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers?tab=downloads" target="_blank" class="resource-link-text">
+              <a href="https://www.silabs.com/developers/usb-to-uart-bridge-vcp-drivers?tab=downloads" target="_blank" rel="noopener noreferrer" class="resource-link-text">
                 前往下載 CP210x 驅動程式 ↗
               </a>
             </div>
@@ -491,7 +493,7 @@ void loop() {
   digitalWrite(2, LOW);  // 熄燈
   delay(500);            // 等待 0.5 秒
 }</pre>
-                  <button type="button" class="copy-mini-btn" onclick="copyText('blink-code', this)">複製測試程式</button>
+                  <button type="button" class="copy-mini-btn" data-copy-target="blink-code">複製測試程式</button>
                 </div>
 
                 <ol class="step-list" start="4">
@@ -507,7 +509,7 @@ void loop() {
                   <h3>Google Colab 帳號測試（AI 視覺課用）</h3>
                   <p>115-2「AI 視覺辨識相機」課程將使用 Google 提供的免費雲端 GPU 訓練模型，不吃你筆電的效能。課前只要點擊下方連結確認能正常登入 <strong>Google 帳號</strong>並看到歡迎畫面即可。</p>
                 </div>
-                <a href="https://colab.research.google.com/" target="_blank" class="resource-link-text">
+                <a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer" class="resource-link-text">
                   開啟 Google Colab 測試登入 ↗
                 </a>
               </div>
@@ -518,7 +520,7 @@ void loop() {
                   <h3>Visual Studio Code（選用安裝）</h3>
                   <p>未來做專題想寫 Python 機器人控制、物聯網網頁儀表板或使用 GitHub 協作時非常推薦安裝。初學者第一堂課先裝好 Arduino IDE 即可，VS Code 可等開學後再安裝。</p>
                 </div>
-                <a href="https://code.visualstudio.com/" target="_blank" class="resource-link-text">
+                <a href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer" class="resource-link-text">
                   前往下載 VS Code ↗
                 </a>
               </div>
@@ -592,44 +594,7 @@ void loop() {
   </main>
 
   <footer>WORKBENCH STATUS: ONLINE // © 2026 淡江大學機器人研究社 (@tku_fnt)</footer>
-  <script src="script.js?v=17"></script>
-  <script>
-    // 1. 一鍵複製功能
-    function copyText(elementId, btn) {
-      const text = document.getElementById(elementId).textContent.trim();
-      navigator.clipboard.writeText(text).then(() => {
-        const orig = btn.textContent;
-        btn.textContent = '已複製 ✓';
-        setTimeout(() => { btn.textContent = orig; }, 1800);
-      });
-    }
-
-    // 2. 捲動自動追蹤並高亮左側目錄對應章節
-    (function() {
-      const tocLinks = document.querySelectorAll('.toc-link');
-      const sections = Array.from(tocLinks).map(link => {
-        const id = link.getAttribute('href').slice(1);
-        return document.getElementById(id);
-      }).filter(Boolean);
-
-      function updateActiveToc() {
-        const scrollPos = window.scrollY + 140;
-        let currentId = sections[0] ? sections[0].id : '';
-
-        for (const sec of sections) {
-          if (sec.offsetTop <= scrollPos) {
-            currentId = sec.id;
-          }
-        }
-
-        tocLinks.forEach(link => {
-          link.classList.toggle('active', link.getAttribute('href') === '#' + currentId);
-        });
-      }
-
-      window.addEventListener('scroll', updateActiveToc, { passive: true });
-      updateActiveToc();
-    })();
-  </script>
+  <script src="script.js?v=security-20261207"></script>
+  <script src="setup-guide.js?v=security-20261207"></script>
 </body>
 </html>

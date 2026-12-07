@@ -2,6 +2,8 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://api.rss2json.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>專題與競賽資訊 | 淡江大學機器人研究社</title>
   <link rel="stylesheet" href="style.css?v=25">
@@ -50,7 +52,7 @@
             <span class="tag">截止：2026/12/30</span>
           </div>
         </div>
-        <a href="https://robofest.me/" target="_blank" class="resource-link-text">前往官方簡章與報名 →</a>
+        <a href="https://robofest.me/" target="_blank" rel="noopener noreferrer" class="resource-link-text">前往官方簡章與報名 →</a>
       </div>
 
       <div class="mech-card comp-card" data-deadline="2027-07-10">
@@ -67,7 +69,7 @@
             <span class="tag">每年 5～7 月報名</span>
           </div>
         </div>
-        <a href="https://niicc.cilab.csie.ncu.edu.tw/" target="_blank" class="resource-link-text">瀏覽競賽官網 →</a>
+        <a href="https://niicc.cilab.csie.ncu.edu.tw/" target="_blank" rel="noopener noreferrer" class="resource-link-text">瀏覽競賽官網 →</a>
       </div>
 
       <div class="mech-card comp-card" data-deadline="2027-07-05">
@@ -83,7 +85,7 @@
             <span class="tag">大專研究所</span>
           </div>
         </div>
-        <a href="https://www.biomimicrytaiwan.org/" target="_blank" class="resource-link-text">查看仿生協會公告 →</a>
+        <a href="https://www.biomimicrytaiwan.org/" target="_blank" rel="noopener noreferrer" class="resource-link-text">查看仿生協會公告 →</a>
       </div>
 
       <div class="mech-card comp-card" data-deadline="2027-03-02">
@@ -99,7 +101,7 @@
             <span class="tag">感測控制</span>
           </div>
         </div>
-        <a href="https://tira.org.tw/" target="_blank" class="resource-link-text">前往 TIRA 協會網站 →</a>
+        <a href="https://tira.org.tw/" target="_blank" rel="noopener noreferrer" class="resource-link-text">前往 TIRA 協會網站 →</a>
       </div>
     </div>
 
@@ -125,6 +127,6 @@
   </main>
 
   <footer>WORKBENCH STATUS: ONLINE // © 2026 淡江大學機器人研究社 (@tku_fnt)</footer>
-  <script src="script.js?v=25"></script>
+  <script src="script.js?v=security-20261207"></script>
 </body>
 </html>

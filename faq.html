@@ -2,6 +2,8 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://api.rss2json.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>入社資訊與常見問題 | 淡江大學機器人研究社</title>
   <link rel="stylesheet" href="style.css?v=5">
@@ -92,7 +94,7 @@
         目前線上入社表單尚未開放，歡迎直接私訊官方 IG 詢問社課旁聽或入社方式，幹部會盡快回覆你！
       </p>
       <div class="cta-group">
-        <a href="https://www.instagram.com/tku_fnt" target="_blank" class="btn-primary">
+        <a href="https://www.instagram.com/tku_fnt" target="_blank" rel="noopener noreferrer" class="btn-primary">
           私訊官方 IG (@tku_fnt) 詢問入社 ↗
         </a>
         <a href="mailto:1041@tkueca.org" class="btn-outline">
@@ -103,6 +105,6 @@
   </main>
 
   <footer>WORKBENCH STATUS: ONLINE // © 2026 淡江大學機器人研究社 (@tku_fnt)</footer>
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=security-20261207"></script>
 </body>
 </html>

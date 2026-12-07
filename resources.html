@@ -2,6 +2,8 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://api.rss2json.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>社務與學習資料庫 | 淡江大學機器人研究社</title>
   <link rel="stylesheet" href="style.css?v=25">
@@ -217,7 +219,7 @@
             <h3>Arduino IDE 官方下載</h3>
             <p>開發 Arduino 與 ESP32 必備的程式編輯與燒錄環境（支援 Windows / macOS）。</p>
           </div>
-          <a href="https://www.arduino.cc/en/software" target="_blank" class="resource-link-text">前往 Arduino 官網下載 ↗</a>
+          <a href="https://www.arduino.cc/en/software" target="_blank" rel="noopener noreferrer" class="resource-link-text">前往 Arduino 官網下載 ↗</a>
         </div>
 
         <div class="mech-card">
@@ -236,8 +238,8 @@
             <p>進階專題寫 Python / 網頁介面推薦使用 VS Code；雲端 AI 視覺模型訓練可使用 Google Colab。</p>
           </div>
           <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:16px;">
-            <a href="https://code.visualstudio.com/" target="_blank" class="resource-link-text" style="margin-top:0;">VS Code ↗</a>
-            <a href="https://colab.research.google.com/" target="_blank" class="resource-link-text" style="margin-top:0;">Google Colab ↗</a>
+            <a href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer" class="resource-link-text" style="margin-top:0;">VS Code ↗</a>
+            <a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer" class="resource-link-text" style="margin-top:0;">Google Colab ↗</a>
           </div>
         </div>
       </div>
@@ -263,7 +265,7 @@
             <p>社課異動、營隊與招新最新消息皆同步發布於官方 IG（@tku_fnt），合作洽詢歡迎來信。</p>
           </div>
           <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:16px;">
-            <a href="https://www.instagram.com/tku_fnt" target="_blank" class="resource-link-text" style="margin-top:0;">官方 IG ↗</a>
+            <a href="https://www.instagram.com/tku_fnt" target="_blank" rel="noopener noreferrer" class="resource-link-text" style="margin-top:0;">官方 IG ↗</a>
             <a href="mailto:1041@tkueca.org" class="resource-link-text" style="margin-top:0;">1041@tkueca.org</a>
           </div>
         </div>
@@ -274,7 +276,7 @@
             <h3>想看本學期社課講義與程式碼？</h3>
             <p>本學期 Fusion 360、雷射切割、3D 列印、Arduino 自走車及工作坊教材僅限本社社員閱覽。</p>
           </div>
-          <button type="button" class="resource-link-text" style="background:none; border:none; padding:0; cursor:pointer; font-family:inherit; text-align:left;" onclick="document.querySelector('[data-target=\'member-zone\']').click();">
+          <button type="button" class="resource-link-text" style="background:none; border:none; padding:0; cursor:pointer; font-family:inherit; text-align:left;" id="open-member-zone">
             切換至社員專區登入學號 →
           </button>
         </div>
@@ -291,8 +293,8 @@
           <div class="hud-tag" style="margin-bottom: 8px;">SECURITY GATE // MEMBER ONLY</div>
           <h3 class="terminal-title">社員專屬教材庫門禁驗證</h3>
           <p class="terminal-sub">
-            僅限當學期狀態為「啟用」之本社社員存取。<br>
-            請輸入你的<strong>淡江學號</strong>與<strong>社員專屬密碼</strong>解鎖。
+            社員驗證提供教材導覽；私人教材仍須通過來源平台權限驗證。<br>
+            請輸入你的<strong>淡江學號</strong>與<strong>社員專屬密碼</strong>登入，請勿使用學校入口網站密碼。
           </p>
         </div>
 
@@ -307,7 +309,7 @@
                 type="text"
                 id="member-id-input"
                 class="terminal-input"
-                placeholder="例如：411000001"
+                placeholder="例如：411000001" inputmode="numeric" pattern="[0-9]{9}" maxlength="9"
                 required
                 autocomplete="username"
               >
@@ -322,7 +324,7 @@
                 type="password"
                 id="member-pass-input"
                 class="terminal-input"
-                placeholder="請輸入社員密碼..."
+                placeholder="請輸入社員密碼..." maxlength="256"
                 required
                 autocomplete="current-password"
               >
@@ -338,7 +340,7 @@
 
         <div class="terminal-footer-note">
           <span>忘記密碼或尚未開通權限？</span>
-          <a href="https://www.instagram.com/tku_fnt" target="_blank" style="color: var(--primary); font-weight: 800; text-decoration: none;">
+          <a href="https://www.instagram.com/tku_fnt" target="_blank" rel="noopener noreferrer" style="color: var(--primary); font-weight: 800; text-decoration: none;">
             私訊幹部 IG ↗
           </a>
         </div>
@@ -365,7 +367,7 @@
               <h3>TKUFNT 社課教材與範例程式碼總庫</h3>
               <p>收錄社團所有實作課程之範例程式碼、講義簡報與專案練習檔案（社員專屬入口）。</p>
             </div>
-            <a href="https://github.com/1041-TKUFNT" target="_blank" class="resource-link-text">前往 GitHub 教學倉庫 ↗</a>
+            <a href="https://github.com/1041-TKUFNT" target="_blank" rel="noopener noreferrer" class="resource-link-text">前往 GitHub 教學倉庫 ↗</a>
           </div>
 
           <div class="mech-card">
@@ -375,9 +377,9 @@
               <p>包含 3D 參數化機構建模、雷射切割板材圖檔規範，以及 3D 列印切片實作課程教材。</p>
             </div>
             <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:16px;">
-              <a href="https://github.com/1041-TKUFNT/Fusion-360" target="_blank" class="resource-link-text" style="margin-top:0;">Fusion 360 ↗</a>
-              <a href="https://github.com/1041-TKUFNT/Laser-cutting" target="_blank" class="resource-link-text" style="margin-top:0;">雷射切割 ↗</a>
-              <a href="https://github.com/1041-TKUFNT/3D_Print" target="_blank" class="resource-link-text" style="margin-top:0;">3D 設計列印 ↗</a>
+              <a href="https://github.com/1041-TKUFNT/Fusion-360" target="_blank" rel="noopener noreferrer" class="resource-link-text" style="margin-top:0;">Fusion 360 ↗</a>
+              <a href="https://github.com/1041-TKUFNT/Laser-cutting" target="_blank" rel="noopener noreferrer" class="resource-link-text" style="margin-top:0;">雷射切割 ↗</a>
+              <a href="https://github.com/1041-TKUFNT/3D_Print" target="_blank" rel="noopener noreferrer" class="resource-link-text" style="margin-top:0;">3D 設計列印 ↗</a>
             </div>
           </div>
 
@@ -387,7 +389,7 @@
               <h3>晨間簡報（AI + NFC 感應晶片）</h3>
               <p>跨領域工作坊教材：結合 AI 自動化腳本與 NFC 感應標籤觸發晨間智慧簡報系統。</p>
             </div>
-            <a href="https://github.com/1041-TKUFNT/Morning-Briefing_AI-NFC" target="_blank" class="resource-link-text">開啟工作坊教材庫 ↗</a>
+            <a href="https://github.com/1041-TKUFNT/Morning-Briefing_AI-NFC" target="_blank" rel="noopener noreferrer" class="resource-link-text">開啟工作坊教材庫 ↗</a>
           </div>
 
           <div class="mech-card">
@@ -396,7 +398,7 @@
               <h3>本學期社課簡報與實作資料包</h3>
               <p>社課當週講義 PDF、接線圖與材料清單（請搭配社員雲端連結或向幹部領取當週檔案）。</p>
             </div>
-            <a href="https://www.instagram.com/tku_fnt" target="_blank" class="resource-link-text">洽詢幹部領取最新資料包 ↗</a>
+            <a href="https://www.instagram.com/tku_fnt" target="_blank" rel="noopener noreferrer" class="resource-link-text">洽詢幹部領取最新資料包 ↗</a>
           </div>
 
           <div class="mech-card">
@@ -422,94 +424,7 @@
   </main>
 
   <footer>WORKBENCH STATUS: ONLINE // © 2026 淡江大學機器人研究社 (@tku_fnt)</footer>
-  <script src="script.js?v=25"></script>
-  <script>
-    (function() {
-      const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbw3YuxxVYaIeTxjsRYNDSAsITzyfnBwJCwmk4i01exnys6NRI1nHYvcLWMvqApRPUS1hg/exec';
-      const STORAGE_KEY = 'tku_fnt_member_session_v1';
-
-      const authForm = document.getElementById('member-auth-form');
-      const idInput = document.getElementById('member-id-input');
-      const passInput = document.getElementById('member-pass-input');
-      const loginBtn = document.getElementById('member-login-btn');
-      const errorMsg = document.getElementById('auth-error-msg');
-      const lockScreen = document.getElementById('member-lock-screen');
-      const unlockedContent = document.getElementById('member-unlocked-content');
-      const welcomeTag = document.getElementById('member-welcome-tag');
-      const logoutBtn = document.getElementById('member-logout-btn');
-
-      function updateMemberView() {
-        const saved = sessionStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          try {
-            const member = JSON.parse(saved);
-            lockScreen.style.display = 'none';
-            unlockedContent.style.display = 'block';
-            if (welcomeTag && member.name) {
-              welcomeTag.textContent = `ACCESS GRANTED // 歡迎，${member.name}（${member.studentId}）· 教材庫已解鎖`;
-            }
-            return;
-          } catch (e) {
-            sessionStorage.removeItem(STORAGE_KEY);
-          }
-        }
-        lockScreen.style.display = 'block';
-        unlockedContent.style.display = 'none';
-      }
-
-      if (authForm) {
-        authForm.addEventListener('submit', async (e) => {
-          e.preventDefault();
-          const studentId = idInput.value.trim();
-          const password = passInput.value.trim();
-          if (!studentId || !password) return;
-
-          errorMsg.style.display = 'block';
-          errorMsg.style.color = 'var(--primary)';
-          errorMsg.style.borderColor = 'var(--primary)';
-          errorMsg.textContent = '⏳ 正在連線比對社員名單與狀態...';
-          loginBtn.disabled = true;
-
-          try {
-            const res = await fetch(GAS_API_URL, {
-              method: 'POST',
-              body: JSON.stringify({ studentId, password })
-            });
-            const data = await res.json();
-
-            if (data.success) {
-              sessionStorage.setItem(STORAGE_KEY, JSON.stringify({
-                studentId: data.studentId,
-                name: data.name
-              }));
-              errorMsg.style.display = 'none';
-              idInput.value = '';
-              passInput.value = '';
-              updateMemberView();
-            } else {
-              errorMsg.style.color = '#ef4444';
-              errorMsg.style.borderColor = '#ef4444';
-              errorMsg.textContent = '⚠️ ' + (data.message || '學號或密碼錯誤，或帳號尚未啟用。');
-            }
-          } catch (err) {
-            errorMsg.style.color = '#ef4444';
-            errorMsg.style.borderColor = '#ef4444';
-            errorMsg.textContent = '⚠️ 驗證連線失敗，請確認 Apps Script 已重新部署新版本。';
-          } finally {
-            loginBtn.disabled = false;
-          }
-        });
-      }
-
-      if (logoutBtn) {
-        logoutBtn.addEventListener('click', () => {
-          sessionStorage.removeItem(STORAGE_KEY);
-          updateMemberView();
-        });
-      }
-
-      updateMemberView();
-    })();
-  </script>
+  <script src="script.js?v=security-20261207"></script>
+  <script src="member-auth.js?v=security-20261207"></script>
 </body>
 </html>

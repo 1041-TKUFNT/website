@@ -2,6 +2,8 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://api.rss2json.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>社課行事曆 | 淡江大學機器人研究社</title>
   <link rel="stylesheet" href="style.css?v=5">
@@ -32,7 +34,7 @@
       <h2>社課行事曆與歷屆課程紀錄 // CURRICULUM LOG</h2>
     </div>
     <p style="color: var(--muted); margin-bottom: 22px;">
-      可切換檢視「當期與下學期社課規劃」或「歷屆社課紀錄」。最新異動同步公告於官方 IG：<a href="https://www.instagram.com/tku_fnt" target="_blank" style="color: var(--primary);">@tku_fnt</a>
+      可切換檢視「當期與下學期社課規劃」或「歷屆社課紀錄」。最新異動同步公告於官方 IG：<a href="https://www.instagram.com/tku_fnt" target="_blank" rel="noopener noreferrer" style="color: var(--primary);">@tku_fnt</a>
     </p>
 
     <div class="access-tabs">
@@ -274,12 +276,12 @@
     </div>
 
     <div style="margin-top: 32px; text-align: center; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
-      <a href="https://www.instagram.com/tku_fnt" target="_blank" class="btn-primary">私訊官方 IG @tku_fnt 詢問入社 ↗</a>
+      <a href="https://www.instagram.com/tku_fnt" target="_blank" rel="noopener noreferrer" class="btn-primary">私訊官方 IG @tku_fnt 詢問入社 ↗</a>
       <a href="faq.html" class="btn-outline">查看社費與入社說明 →</a>
     </div>
   </main>
 
   <footer>WORKBENCH STATUS: ONLINE // © 2026 淡江大學機器人研究社 (@tku_fnt)</footer>
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=security-20261207"></script>
 </body>
 </html>

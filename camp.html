@@ -2,6 +2,8 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://api.rss2json.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>機器人暑期營隊 | 淡江大學機器人研究社</title>
   <link rel="stylesheet" href="style.css?v=25">
@@ -41,10 +43,10 @@
         專為高中職學生設計的實作型科技營隊，從機構組裝、感測器認識到程式邏輯控制，由淡江機器人研究社團隊帶領學員親手完成專屬機器人專題。
       </p>
       <div class="cta-group">
-        <a href="https://www.facebook.com/2026FNT/" target="_blank" class="btn-primary">
+        <a href="https://www.facebook.com/2026FNT/" target="_blank" rel="noopener noreferrer" class="btn-primary">
           前往營隊官方 Facebook 粉專查看最新資訊 ↗
         </a>
-        <a href="https://www.instagram.com/tku_fnt" target="_blank" class="btn-outline">
+        <a href="https://www.instagram.com/tku_fnt" target="_blank" rel="noopener noreferrer" class="btn-outline">
           追蹤社團官方 IG (@tku_fnt) ↗
         </a>
       </div>
@@ -61,7 +63,7 @@
             <li><strong>活動地點：</strong>淡江大學淡水校區</li>
           </ul>
         </div>
-        <a href="https://www.facebook.com/2026FNT/" target="_blank" class="resource-link-text">前往 FB 粉專確認最新檔期 ↗</a>
+        <a href="https://www.facebook.com/2026FNT/" target="_blank" rel="noopener noreferrer" class="resource-link-text">前往 FB 粉專確認最新檔期 ↗</a>
       </div>
 
       <div class="mech-card">
@@ -74,7 +76,7 @@
             <li><strong>聯絡信箱：</strong>1041@tkueca.org</li>
           </ul>
         </div>
-        <a href="https://www.facebook.com/2026FNT/" target="_blank" class="resource-link-text">前往 FB 粉專私訊詢問 ↗</a>
+        <a href="https://www.facebook.com/2026FNT/" target="_blank" rel="noopener noreferrer" class="resource-link-text">前往 FB 粉專私訊詢問 ↗</a>
       </div>
     </div>
 
@@ -122,6 +124,6 @@
   </main>
 
   <footer>WORKBENCH STATUS: ONLINE // © 2026 淡江大學機器人研究社 (@tku_fnt)</footer>
-  <script src="script.js?v=25"></script>
+  <script src="script.js?v=security-20261207"></script>
 </body>
 </html>
