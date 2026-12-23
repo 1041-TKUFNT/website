@@ -59,11 +59,15 @@
       let flow;try{flow=JSON.parse(sessionStorage.getItem(FLOW));}finally{sessionStorage.removeItem(FLOW);}
       if(!site||!flow||flow.site!==site||flow.state!==state||!/^[a-f0-9]{64}$/.test(code||'')||!/^[a-f0-9]{64}$/.test(flow.verifier||'')||!Number.isFinite(flow.createdAt)||Date.now()-flow.createdAt>300000||flow.createdAt>Date.now())throw new Error('登入確認不符或已過期，請從此頁重新登入。');
       const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),45000);
+      const started=performance.now();
       let result;try{result=await send({op:'exchange',site,code,state,verifier:flow.verifier},controller.signal);}finally{clearTimeout(timeout);}
-      if(result.owner!==OWNER||!/^[a-f0-9]{64}$/.test(result.token||'')||!Number.isFinite(result.expiresAt)||result.expiresAt<=Date.now()||result.expiresAt>Date.now()+1800000+10000)throw new Error('管理員驗證未通過。');
-      session={token:result.token,expiresAt:result.expiresAt};
+      if(result.owner!==OWNER||!/^[a-f0-9]{64}$/.test(result.token||'')||!Number.isFinite(result.expiresAt)||result.expiresAt<=0)throw new Error('管理員驗證未通過。');
+      // Server enforces its absolute expiry. Use elapsed time for the local UI timer,
+      // so a different device clock cannot reject an otherwise valid Google login.
+      const localExpiresAt=Date.now()+Math.max(0,1800000-(performance.now()-started));
+      session={token:result.token,expiresAt:localExpiresAt};
       $('identity').textContent='管理員：'+OWNER;$('admin-login').hidden=true;$('admin-workspace').hidden=false;$('admin-logout').hidden=false;
-      timer=setTimeout(()=>end('管理員登入已過期，請重新登入。'),result.expiresAt-Date.now());
+      timer=setTimeout(()=>end('管理員登入已過期，請重新登入。'),localExpiresAt-Date.now());
       note('社團 Google 帳號已驗證。');readyResolve({owner:OWNER});
     }catch(error){end(error.message||'登入確認失敗，請重試。');}
     finally{$('google-login').disabled=false;}
