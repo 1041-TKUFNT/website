@@ -36,6 +36,8 @@ body.blueprint-mode {
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
+a { color: var(--primary); text-underline-offset: 0.2em; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--primary); outline-offset: 4px; }
 
 body {
   background-color: var(--bg);
@@ -163,7 +165,7 @@ main {
   width: 100%;
   max-width: 1060px;
   margin: 0 auto;
-  padding: 108px 18px 60px;
+  padding: var(--content-top, 148px) 18px 60px;
 }
 
 .hero-compact {
@@ -715,7 +717,7 @@ footer {
   nav.nav-open { display: flex; }
   nav a { padding: 10px 14px; font-size: 0.94rem; border: 1px solid var(--border); background: var(--bg); }
   nav .mode-btn { margin-top: 4px; padding: 10px; text-align: center; font-size: 0.9rem; }
-  main { padding-top: 86px; }
+  main { padding-top: var(--content-top, 100px); }
   .hero-compact { grid-template-columns: 1fr; gap: 24px; padding-top: 8px; }
   .table-wrapper { background: transparent; border: none; box-shadow: none; overflow: visible; }
   .schedule-table, .schedule-table tbody, .schedule-table tr, .schedule-table td { display: block; width: 100%; }

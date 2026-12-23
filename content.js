@@ -42,12 +42,26 @@
       if (!events.childElementCount) events.textContent = '目前沒有公開的活動。';
     }
   }
+  let loading = false;
   async function load() {
+    if (loading) return;
+    loading = true;
     const targets = [home, current, archive, events].filter(Boolean); targets.forEach(n => { n.textContent = '正在載入最新內容…'; n.setAttribute('aria-busy', 'true'); });
-    const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 30000);
-    try { const response = await fetch(API, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: controller.signal }); if (!response.ok) throw new Error('Load failed'); render(await response.json()); }
+    try {
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 15000);
+        try {
+          const response = await fetch(API, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: controller.signal });
+          if (!response.ok) throw new Error('Load failed');
+          render(await response.json());
+          break;
+        } catch (error) {
+          if (attempt === 1) throw error;
+        } finally { clearTimeout(timer); }
+      }
+    }
     catch (_) { targets.forEach(n => { n.textContent = '最新內容暫時無法載入。'; const retry = el('button', '重新載入', 'mode-btn'); retry.type = 'button'; retry.addEventListener('click', load); n.append(retry); }); }
-    finally { clearTimeout(timer); targets.forEach(n => n.removeAttribute('aria-busy')); }
+    finally { loading = false; targets.forEach(n => n.removeAttribute('aria-busy')); }
   }
   load();
 })();

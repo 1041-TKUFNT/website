@@ -30,6 +30,16 @@
   // -------------------------------------------------------------------
   const headerEl = document.querySelector('header');
   const navEl = document.querySelector('header nav');
+  // Keep content below the actual header, including wrapped links and the mobile menu.
+  if (headerEl) {
+    const updateHeaderSpace = () => {
+      document.documentElement.style.setProperty('--content-top',
+        Math.ceil(headerEl.getBoundingClientRect().bottom + 24) + 'px');
+    };
+    updateHeaderSpace();
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(updateHeaderSpace).observe(headerEl);
+    window.addEventListener('resize', updateHeaderSpace);
+  }
   if (headerEl && navEl && !document.querySelector('.mobile-menu-btn')) {
     const menuBtn = document.createElement('button');
     menuBtn.className = 'mobile-menu-btn';
