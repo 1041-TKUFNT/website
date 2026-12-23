@@ -1,63 +1,65 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://api.rss2json.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
-  <meta name="referrer" content="no-referrer">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>社課行事曆 | 淡江大學機器人研究社</title>
-  <link rel="stylesheet" href="style.css?v=5">
-</head>
-<body>
-  <canvas id="circuit-canvas"></canvas>
-
-  <header>
-    <a href="index.html" class="brand">
-      <span class="status-dot"></span>
-      <span class="scramble" data-text="TKU FNT ROBOTICS">TKU FNT ROBOTICS</span>
-    </a>
-    <nav>
-      <a href="index.html">首頁總覽</a>
-      <a href="schedule.html" class="active">社課行事曆</a>
-      <a href="resources.html">公開資源與社務</a>
-      <a href="login.html">登入／社員專區</a>
-      <a href="competitions.html">專題與競賽</a>
-      <a href="camp.html">活動與營隊</a>
-      <a href="news.html">創客靈感庫</a>
-      <a href="faq.html">入社與常見問題</a>
-      <button class="mode-btn" id="blueprint-toggle">切換製圖紙模式</button>
-    </nav>
-  </header>
-
-  <main>
-    <div class="sec-header">
-      <span class="sec-code">[SCHEDULE]</span>
-      <h2>社課行事曆與歷屆課程紀錄 // CURRICULUM LOG</h2>
-    </div>
-    <p style="color: var(--muted); margin-bottom: 22px;">
-      可切換檢視「當期與下學期社課規劃」或「歷屆社課紀錄」。最新異動同步公告於官方 IG：<a href="https://www.instagram.com/tku_fnt" target="_blank" rel="noopener noreferrer" style="color: var(--primary);">@tku_fnt</a>
-    </p>
-
-    <div class="access-tabs">
-      <button class="tab-btn active" data-target="current-schedule">
-        社課規劃與當期課程
-      </button>
-      <button class="tab-btn" data-target="archive-schedule">
-        歷屆社課紀錄
-      </button>
-    </div>
-
-    <div id="current-schedule" class="zone-panel active"><div id="cms-current-courses" aria-live="polite">正在載入最新社課…</div></div>
-    <div id="archive-schedule" class="zone-panel"><div id="cms-archive-courses" aria-live="polite">正在載入歷屆社課…</div></div>
-
-    <div style="margin-top: 32px; text-align: center; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
-      <a href="https://www.instagram.com/tku_fnt" target="_blank" rel="noopener noreferrer" class="btn-primary">私訊官方 IG @tku_fnt 詢問入社 ↗</a>
-      <a href="faq.html" class="btn-outline">查看社費與入社說明 →</a>
-    </div>
-  </main>
-
-  <footer>WORKBENCH STATUS: ONLINE // © 2026 淡江大學機器人研究社 (@tku_fnt) · <a href="login.html">登入與管理</a></footer>
-  <script src="script.js?v=layout-2"></script>
-  <script src="content.js?v=cms-2"></script>
-</body>
-</html>
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://api.rss2json.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>社課行事曆 | 淡江大學機器人研究社</title>
+  <link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+  <canvas id="circuit-canvas"></canvas>
+
+  <header>
+    <a href="index.html" class="brand">
+      <span class="status-dot"></span>
+      <span class="scramble" data-text="TKU FNT ROBOTICS">TKU FNT ROBOTICS</span>
+    </a>
+    <a href="login.html" class="account-link">登入</a>
+    <nav>
+      <a href="index.html">首頁總覽</a>
+      <a href="schedule.html" class="active">社課行事曆</a>
+      <a href="resources.html">公開資源與社務</a>
+      
+      <a href="competitions.html">專題與競賽</a>
+      <a href="camp.html">活動與營隊</a>
+      <a href="news.html">創客靈感庫</a>
+      <a href="faq.html">入社與常見問題</a>
+      <button class="mode-btn" id="blueprint-toggle">切換製圖紙模式</button>
+    <a href="login.html" class="mobile-account-link">登入／社員專區 →</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="sec-header">
+      <span class="sec-code">[SCHEDULE]</span>
+      <h2>社課行事曆與歷屆課程紀錄 // CURRICULUM LOG</h2>
+    </div>
+    <p style="color: var(--muted); margin-bottom: 22px;">
+      可切換檢視「當期與下學期社課規劃」或「歷屆社課紀錄」。最新異動同步公告於官方 IG：<a href="https://www.instagram.com/tku_fnt" target="_blank" rel="noopener noreferrer" style="color: var(--primary);">@tku_fnt</a>
+    </p>
+
+    <div class="access-tabs">
+      <button class="tab-btn active" data-target="current-schedule">
+        社課規劃與當期課程
+      </button>
+      <button class="tab-btn" data-target="archive-schedule">
+        歷屆社課紀錄
+      </button>
+    </div>
+
+    <div id="current-schedule" class="zone-panel active"><div id="cms-current-courses" aria-live="polite">正在載入最新社課…</div></div>
+    <div id="archive-schedule" class="zone-panel"><div id="cms-archive-courses" aria-live="polite">正在載入歷屆社課…</div></div>
+
+    <div style="margin-top: 32px; text-align: center; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+      <a href="https://www.instagram.com/tku_fnt" target="_blank" rel="noopener noreferrer" class="btn-primary">私訊官方 IG @tku_fnt 詢問入社 ↗</a>
+      <a href="faq.html" class="btn-outline">查看社費與入社說明 →</a>
+    </div>
+  </main>
+
+  <footer>WORKBENCH STATUS: ONLINE // © 2026 淡江大學機器人研究社 (@tku_fnt) · <a href="login.html">登入與管理</a></footer>
+  <script src="script.js?v=layout-2"></script>
+  <script src="content.js?v=cms-2"></script>
+</body>
+</html>
