@@ -38,13 +38,13 @@
   }
   function renderResources(resources) {
     list.replaceChildren();
-    resources.slice(0, 20).forEach(item => {
+    resources.slice(0, 500).forEach(item => {
       if (!item || typeof item.title !== 'string') return;
       const card = document.createElement('div'); card.className = 'mech-card';
       const heading = document.createElement('h3'); heading.textContent = item.title;
       const description = document.createElement('p'); description.textContent = typeof item.description === 'string' ? item.description : '';
       card.append(heading, description);
-      if (item.download === true && typeof item.id === 'string' && /^[a-z]+$/.test(item.id)) {
+      if (item.download === true && typeof item.id === 'string' && /^[a-z0-9-]{1,80}$/.test(item.id)) {
         const button = document.createElement('button'); button.type = 'button'; button.className = 'mode-btn resource-link-text'; button.textContent = '下載社員教材 ZIP';
         button.addEventListener('click', () => download(item.id, button)); card.appendChild(button);
       } else {

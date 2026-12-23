@@ -1,0 +1,53 @@
+(function () {
+  'use strict';
+  const API = 'https://script.google.com/macros/s/AKfycbw3YuxxVYaIeTxjsRYNDSAsITzyfnBwJCwmk4i01exnys6NRI1nHYvcLWMvqApRPUS1hg/exec?action=siteContent';
+  const home = document.getElementById('cms-home-courses'), current = document.getElementById('cms-current-courses'), archive = document.getElementById('cms-archive-courses'), events = document.getElementById('cms-events');
+  if (!home && !current && !archive && !events) return;
+  function el(tag, text, className) { const node = document.createElement(tag); if (text !== undefined) node.textContent = text; if (className) node.className = className; return node; }
+  function visible(rows) { return rows.filter(d => d && typeof d.title === 'string' && ['顯示', '置頂'].includes(d.status)).slice(0, 500); }
+  function tableCourses(container, courses) {
+    if (!container) return;
+    container.replaceChildren();
+    const groups = [...new Set(courses.map(d => d.group))];
+    groups.forEach(group => {
+      const heading = el('h3', group), wrap = el('div', undefined, 'table-wrapper'), table = el('table', undefined, 'schedule-table'), head = el('thead'), row = el('tr'), body = el('tbody');
+      ['週次／日期', '課程與說明', '時間', '地點', '狀態'].forEach(t => row.append(el('th', t))); head.append(row);
+      courses.filter(d => d.group === group).forEach(d => {
+        const tr = el('tr'), title = el('td'); title.append(el('strong', d.title)); if (d.detail) title.append(el('p', d.detail));
+        tr.append(el('td', [d.week ? 'W' + d.week : '', d.date || '日期待公告'].filter(Boolean).join(' · ')), title, el('td', d.time || '待公告'), el('td', d.place || '待公告'), el('td', d.label || '')); body.append(tr);
+      });
+      table.append(head, body); wrap.append(table); container.append(heading, wrap);
+    });
+    if (!groups.length) container.textContent = '目前沒有公開的社課資料。';
+  }
+  function render(data) {
+    if (!data || data.success !== true || !Array.isArray(data.courses) || !Array.isArray(data.events)) throw new Error('Invalid content');
+    const courses = visible(data.courses);
+    if (home) {
+      home.replaceChildren(); courses.filter(d => !String(d.group).includes('歷屆') && !String(d.group).includes('當期')).forEach(d => {
+        const card = el('article', undefined, 'mech-card'); card.append(el('span', [d.group, d.week ? '第 ' + d.week + ' 週' : '', d.date || '日期待公告'].filter(Boolean).join(' · '), 'module-id'), el('h3', d.title), el('p', d.detail || ''), el('p', [d.time || '時間待公告', d.place || '教室待公告'].join(' · '))); home.append(card);
+      });
+      if (!home.childElementCount) home.textContent = '目前沒有公開的社課規劃。';
+    }
+    tableCourses(current, courses.filter(d => !String(d.group).includes('歷屆')));
+    tableCourses(archive, courses.filter(d => String(d.group).includes('歷屆')));
+    if (events) {
+      events.replaceChildren(); visible(data.events).forEach(d => {
+        const card = el('article', undefined, 'mech-card'), detail = el('p', d.detail || ''); detail.style.whiteSpace = 'pre-wrap';
+        card.append(el('h2', d.title), detail);
+        [['活動對象', d.target], ['日期', d.date ? d.date + (d.endDate ? ' 至 ' + d.endDate : '') : '待公告'], ['時間', d.time || '待公告'], ['地點', d.place || '待公告'], ['費用', d.fee || '待公告']].forEach(([label, text]) => card.append(el('p', label + '：' + text)));
+        try { const u = new URL(d.url); if (u.protocol === 'https:' && !u.username && !u.password) { const link = el('a', d.linkLabel || '活動詳情／報名 →', 'resource-link-text'); link.href = u.href; link.target = '_blank'; link.rel = 'noopener noreferrer'; card.append(link); } } catch (_) {}
+        events.append(card);
+      });
+      if (!events.childElementCount) events.textContent = '目前沒有公開的活動。';
+    }
+  }
+  async function load() {
+    const targets = [home, current, archive, events].filter(Boolean); targets.forEach(n => { n.textContent = '正在載入最新內容…'; n.setAttribute('aria-busy', 'true'); });
+    const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 30000);
+    try { const response = await fetch(API, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', signal: controller.signal }); if (!response.ok) throw new Error('Load failed'); render(await response.json()); }
+    catch (_) { targets.forEach(n => { n.textContent = '最新內容暫時無法載入。'; const retry = el('button', '重新載入', 'mode-btn'); retry.type = 'button'; retry.addEventListener('click', load); n.append(retry); }); }
+    finally { clearTimeout(timer); targets.forEach(n => n.removeAttribute('aria-busy')); }
+  }
+  load();
+})();

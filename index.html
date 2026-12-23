@@ -122,7 +122,7 @@
       <a href="resources.html">公開資源與社務</a>
       <a href="member.html">社員專區</a>
       <a href="competitions.html">專題與競賽</a>
-      <a href="camp.html">暑期營隊</a>
+      <a href="camp.html">活動與營隊</a>
       <a href="news.html">創客靈感庫</a>
       <a href="faq.html">入社與常見問題</a>
       <button class="mode-btn" id="blueprint-toggle">切換製圖紙模式</button>
@@ -178,68 +178,10 @@
       </div>
     </div>
 
-    <!-- 115-2 近期社課規劃預告 -->
-    <div class="sec-header">
-      <span class="sec-code">[02]</span>
-      <h2>115-2 學期社課規劃預告 // UPCOMING WORKSHOPS</h2>
-    </div>
-    <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 18px;">
-      下學期預計規劃 9 場實作課程，以下為前四週主題預告（確切上課時段與教室確認後將同步更新於課表）：
-    </p>
-
-    <div class="grid">
-      <div class="mech-card">
-        <div>
-          <span class="module-id">03/04 // 115-2 WEEK 01</span>
-          <h3>電路基礎與實戰焊接</h3>
-          <p>認識電阻、LED 與基礎電路原理，親手拿起烙鐵焊出你的第一塊發光電路板。</p>
-          <div class="tags">
-            <span class="tag">零基礎友善</span>
-            <span class="tag">時間／教室：待公告</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="mech-card">
-        <div>
-          <span class="module-id">03/11 // 115-2 WEEK 02</span>
-          <h3>AI 視覺辨識相機</h3>
-          <p>結合嵌入式開發板與鏡頭模組，讓機器人學會辨識人臉、顏色與指定物件。</p>
-          <div class="tags">
-            <span class="tag">AI 視覺</span>
-            <span class="tag">時間／教室：待公告</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="mech-card">
-        <div>
-          <span class="module-id">03/18 // 115-2 WEEK 03</span>
-          <h3>多軸機械手臂控制</h3>
-          <p>了解伺服馬達角度控制與連桿運動原理，實作可精準夾取物體的桌面機械手臂。</p>
-          <div class="tags">
-            <span class="tag">機構與馬達</span>
-            <span class="tag">時間／教室：待公告</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="mech-card">
-        <div>
-          <span class="module-id">03/25 // 115-2 WEEK 04</span>
-          <h3>物聯網手機小氣象站</h3>
-          <p>串接溫濕度感測器與 Wi-Fi 連網功能，把社辦環境數據即時傳送到手機網頁查看。</p>
-          <div class="tags">
-            <span class="tag">IoT 連網專題</span>
-            <span class="tag">時間／教室：待公告</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div style="text-align: center; margin-top: 28px;">
-      <a href="schedule.html" class="btn-outline">查看 115-1 剩餘場次與 115-2 完整 9 場課表 →</a>
-    </div>
+    <div class="sec-header"><span class="sec-code">[02]</span><h2>社課規劃預告 // UPCOMING WORKSHOPS</h2></div>
+    <p style="color:var(--muted);margin-bottom:18px">最新課程主題、日期與教室會在這裡更新。尚未確定的時段以待公告顯示。</p>
+    <div class="grid" id="cms-home-courses" aria-live="polite">正在載入最新社課…</div>
+    <p style="text-align:center;margin-top:28px"><a href="schedule.html" class="btn-outline">查看完整社課與歷屆紀錄 →</a></p>
 
     <!-- 全球開源機器人專案參考 -->
     <div class="sec-header" style="margin-top: 64px;">
@@ -255,11 +197,12 @@
     </div>
   </main>
 
-  <footer>WORKBENCH STATUS: ONLINE // © 2026 淡江大學機器人研究社 (@tku_fnt)</footer>
+  <footer>WORKBENCH STATUS: ONLINE // © 2026 淡江大學機器人研究社 (@tku_fnt) · <a href="admin.html">內容管理</a></footer>
 
   <!-- 洞洞板 LED 獨立運行腳本 -->
   <script src="home-led.js?v=security-20261207"></script>
 
-  <script src="script.js?v=security-20261207"></script>
+  <script src="script.js?v=cms-1"></script>
+  <script src="content.js?v=cms-1"></script>
 </body>
 </html>
