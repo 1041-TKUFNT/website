@@ -1,135 +1,269 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://api.rss2json.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
-  <meta name="referrer" content="no-referrer">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>專題與競賽資訊 | 淡江大學機器人研究社</title>
-  <link rel="stylesheet" href="style.css?v=27">
-</head>
-<body>
-  <canvas id="circuit-canvas"></canvas>
-
-  <header>
-    <a href="index.html" class="brand">
-      <span class="status-dot"></span>
-      <span class="scramble" data-text="TKU FNT ROBOTICS">TKU FNT ROBOTICS</span>
-    </a>
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://api.rss2json.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+
+  <meta name="referrer" content="no-referrer">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>專題與競賽資訊 | 淡江大學機器人研究社</title>
+
+  <link rel="stylesheet" href="style.css?v=27">
+
+</head>
+
+<body>
+
+  <canvas id="circuit-canvas"></canvas>
+
+
+
+  <header>
+
+    <a href="index.html" class="brand">
+
+      <span class="status-dot"></span>
+
+      <span class="scramble" data-text="TKU FNT ROBOTICS">TKU FNT ROBOTICS</span>
+
+    </a>
+
     <a href="login.html" class="account-link">登入</a>
-    <nav>
-      <a href="index.html">首頁總覽</a>
-      <a href="schedule.html">社課行事曆</a>
-      <a href="resources.html">公開資源與社務</a>
-      
-      <a href="competitions.html" class="active">專題與競賽</a>
-      <a href="camp.html">活動與營隊</a>
-      <a href="news.html">創客靈感庫</a>
-      <a href="faq.html">入社與常見問題</a>
-      <button class="mode-btn" id="blueprint-toggle">切換製圖紙模式</button>
+    <nav>
+
+      <a href="index.html">首頁總覽</a>
+
+      <a href="schedule.html">社課行事曆</a>
+
+      <a href="resources.html">公開資源與社務</a>
+
+      
+
+      <a href="competitions.html" class="active">專題與競賽</a>
+
+      <a href="camp.html">活動與營隊</a>
+
+      <a href="news.html">創客靈感庫</a>
+
+      <a href="faq.html">入社與常見問題</a>
+
+      <button class="mode-btn" id="blueprint-toggle">切換製圖紙模式</button>
+
     <a href="login.html" class="mobile-account-link">登入／社員專區 →</a>
-    </nav>
-  </header>
-
-  <main>
-    <div class="sec-header">
-      <span class="sec-code">[COMP-01]</span>
-      <h2>大專機器人與專題競賽資訊 // COMPETITION DIRECTORY</h2>
-    </div>
-    <p style="color: var(--muted); margin-bottom: 24px;">
-      系統依據今日日期自動計算各賽事報名倒數狀態。歡迎社員組隊挑戰，社辦提供研發空間與器材支援！
-    </p>
-
-    <div class="grid" id="curated-comp-grid">
-      <div class="mech-card comp-card" data-deadline="2026-12-30">
-        <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <span class="module-id" style="margin:0;">INTERNATIONAL // AI & ROBOT</span>
-            <span class="countdown-badge">計算中...</span>
-          </div>
-          <h3>2026-2027 Robofest 國際機器人大賽台灣選拔賽</h3>
-          <p>設有「科展創意賽（大專組）」與主題賽，鼓勵大專生打造具互動功能的智慧科技機器人。</p>
-          <div class="tags">
-            <span class="tag">大專組</span>
-            <span class="tag">1～5人組隊</span>
-            <span class="tag">截止：2026/12/30</span>
-          </div>
-        </div>
-        <a href="https://robofest.me/" target="_blank" rel="noopener noreferrer" class="resource-link-text">前往官方簡章與報名 →</a>
-      </div>
-
-      <div class="mech-card comp-card" data-deadline="2027-07-10">
-        <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <span class="module-id" style="margin:0;">MOE // INNOVATION</span>
-            <span class="countdown-badge">計算中...</span>
-          </div>
-          <h3>全國大專校院智慧創新暨跨域整合創作競賽</h3>
-          <p>教育部指標性大型專題賽，涵蓋「智慧機器與自動化」、「物聯網與資通安全」等組別。</p>
-          <div class="tags">
-            <span class="tag">教育部競賽</span>
-            <span class="tag">軟硬體整合</span>
-            <span class="tag">每年 5～7 月報名</span>
-          </div>
-        </div>
-        <a href="https://niicc.cilab.csie.ncu.edu.tw/" target="_blank" rel="noopener noreferrer" class="resource-link-text">瀏覽競賽官網 →</a>
-      </div>
-
-      <div class="mech-card comp-card" data-deadline="2027-07-05">
-        <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <span class="module-id" style="margin:0;">BIOMIMICRY // DESIGN</span>
-            <span class="countdown-badge">計算中...</span>
-          </div>
-          <h3>台灣仿生設計競賽（仿生機器人組）</h3>
-          <p>結合機構設計與自然生物運動原理（如六足、仿生手臂），須製作可實際操作之原型機。</p>
-          <div class="tags">
-            <span class="tag">機構原型實作</span>
-            <span class="tag">大專研究所</span>
-          </div>
-        </div>
-        <a href="https://www.biomimicrytaiwan.org/" target="_blank" rel="noopener noreferrer" class="resource-link-text">查看仿生協會公告 →</a>
-      </div>
-
-      <div class="mech-card comp-card" data-deadline="2027-03-02">
-        <div>
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-            <span class="module-id" style="margin:0;">TIRA // AUTONOMOUS</span>
-            <span class="countdown-badge">計算中...</span>
-          </div>
-          <h3>台灣工業機器人協會（TIRA）機器人競賽</h3>
-          <p>包含自主移動機器人（AMR）、機械手臂應用與感測控制項目，適合電控組與自走車專題隊伍練兵。</p>
-          <div class="tags">
-            <span class="tag">自主移動</span>
-            <span class="tag">感測控制</span>
-          </div>
-        </div>
-        <a href="https://tira.org.tw/" target="_blank" rel="noopener noreferrer" class="resource-link-text">前往 TIRA 協會網站 →</a>
-      </div>
-    </div>
-
-    <div class="sec-header" style="margin-top: 64px;">
-      <span class="sec-code">[COMP-02]</span>
-      <h2>全台近期競賽公告彙整 // LIVE ANNOUNCEMENTS</h2>
-    </div>
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
-      <p style="color: var(--muted); font-size: 0.92rem;">
-        自動檢索全台最新「機器人競賽 / 專題大賽」公告（每次開啟自動更新）。
-      </p>
-      <div class="feed-filters">
-        <button class="mode-btn active-filter" data-query="台灣 機器人 競賽 報名">機器人競賽</button>
-        <button class="mode-btn" data-query="大專 專題競賽 機器人 智慧製造">大專專題賽</button>
-        <button class="mode-btn" data-query="AI 創客 黑客松 競賽 報名">AI / 創客黑客松</button>
-      </div>
-    </div>
-
-    <div id="live-feed-status" style="color: var(--primary); font-size: 0.9rem; margin-bottom: 16px;">
-      正在同步最新競賽公告...
-    </div>
-    <div class="grid" id="live-comp-feed"></div>
-  </main>
-
-  <footer>WORKBENCH STATUS: ONLINE // © 2026 淡江大學機器人研究社 (@tku_fnt) · <a href="login.html">登入與管理</a></footer>
-  <script src="script.js?v=layout-2"></script>
-</body>
-</html>
+    </nav>
+
+  </header>
+
+
+
+  <main>
+
+    <div class="sec-header">
+
+      <span class="sec-code">[COMP-01]</span>
+
+      <h2>大專機器人與專題競賽資訊 // COMPETITION DIRECTORY</h2>
+
+    </div>
+
+    <p style="color: var(--muted); margin-bottom: 24px;">
+
+      系統依據今日日期自動計算各賽事報名倒數狀態。歡迎社員組隊挑戰，社辦提供研發空間與器材支援！
+
+    </p>
+
+
+
+    <div class="grid" id="curated-comp-grid">
+
+      <div class="mech-card comp-card" data-deadline="2026-12-30">
+
+        <div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+
+            <span class="module-id" style="margin:0;">INTERNATIONAL // AI & ROBOT</span>
+
+            <span class="countdown-badge">計算中...</span>
+
+          </div>
+
+          <h3>2026-2027 Robofest 國際機器人大賽台灣選拔賽</h3>
+
+          <p>設有「科展創意賽（大專組）」與主題賽，鼓勵大專生打造具互動功能的智慧科技機器人。</p>
+
+          <div class="tags">
+
+            <span class="tag">大專組</span>
+
+            <span class="tag">1～5人組隊</span>
+
+            <span class="tag">截止：2026/12/30</span>
+
+          </div>
+
+        </div>
+
+        <a href="https://robofest.me/" target="_blank" rel="noopener noreferrer" class="resource-link-text">前往官方簡章與報名 →</a>
+
+      </div>
+
+
+
+      <div class="mech-card comp-card" data-deadline="2027-07-10">
+
+        <div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+
+            <span class="module-id" style="margin:0;">MOE // INNOVATION</span>
+
+            <span class="countdown-badge">計算中...</span>
+
+          </div>
+
+          <h3>全國大專校院智慧創新暨跨域整合創作競賽</h3>
+
+          <p>教育部指標性大型專題賽，涵蓋「智慧機器與自動化」、「物聯網與資通安全」等組別。</p>
+
+          <div class="tags">
+
+            <span class="tag">教育部競賽</span>
+
+            <span class="tag">軟硬體整合</span>
+
+            <span class="tag">每年 5～7 月報名</span>
+
+          </div>
+
+        </div>
+
+        <a href="https://niicc.cilab.csie.ncu.edu.tw/" target="_blank" rel="noopener noreferrer" class="resource-link-text">瀏覽競賽官網 →</a>
+
+      </div>
+
+
+
+      <div class="mech-card comp-card" data-deadline="2027-07-05">
+
+        <div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+
+            <span class="module-id" style="margin:0;">BIOMIMICRY // DESIGN</span>
+
+            <span class="countdown-badge">計算中...</span>
+
+          </div>
+
+          <h3>台灣仿生設計競賽（仿生機器人組）</h3>
+
+          <p>結合機構設計與自然生物運動原理（如六足、仿生手臂），須製作可實際操作之原型機。</p>
+
+          <div class="tags">
+
+            <span class="tag">機構原型實作</span>
+
+            <span class="tag">大專研究所</span>
+
+          </div>
+
+        </div>
+
+        <a href="https://www.biomimicrytaiwan.org/" target="_blank" rel="noopener noreferrer" class="resource-link-text">查看仿生協會公告 →</a>
+
+      </div>
+
+
+
+      <div class="mech-card comp-card" data-deadline="2027-03-02">
+
+        <div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+
+            <span class="module-id" style="margin:0;">TIRA // AUTONOMOUS</span>
+
+            <span class="countdown-badge">計算中...</span>
+
+          </div>
+
+          <h3>台灣工業機器人協會（TIRA）機器人競賽</h3>
+
+          <p>包含自主移動機器人（AMR）、機械手臂應用與感測控制項目，適合電控組與自走車專題隊伍練兵。</p>
+
+          <div class="tags">
+
+            <span class="tag">自主移動</span>
+
+            <span class="tag">感測控制</span>
+
+          </div>
+
+        </div>
+
+        <a href="https://tira.org.tw/" target="_blank" rel="noopener noreferrer" class="resource-link-text">前往 TIRA 協會網站 →</a>
+
+      </div>
+
+    </div>
+
+
+
+    <div class="sec-header" style="margin-top: 64px;">
+
+      <span class="sec-code">[COMP-02]</span>
+
+      <h2>全台近期競賽公告彙整 // LIVE ANNOUNCEMENTS</h2>
+
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+
+      <p style="color: var(--muted); font-size: 0.92rem;">
+
+        自動檢索全台最新「機器人競賽 / 專題大賽」公告（每次開啟自動更新）。
+
+      </p>
+
+      <div class="feed-filters">
+
+        <button class="mode-btn active-filter" data-query="台灣 機器人 競賽 報名">機器人競賽</button>
+
+        <button class="mode-btn" data-query="大專 專題競賽 機器人 智慧製造">大專專題賽</button>
+
+        <button class="mode-btn" data-query="AI 創客 黑客松 競賽 報名">AI / 創客黑客松</button>
+
+      </div>
+
+    </div>
+
+
+
+    <div id="live-feed-status" style="color: var(--primary); font-size: 0.9rem; margin-bottom: 16px;">
+
+      正在同步最新競賽公告...
+
+    </div>
+
+    <div class="grid" id="live-comp-feed"></div>
+
+  </main>
+
+
+
+  <footer>WORKBENCH STATUS: ONLINE // © 2026 淡江大學機器人研究社 (@tku_fnt) · <a href="login.html">登入與管理</a></footer>
+
+  <script src="announcement-tools.js?v=attachments-1"></script>
+<script src="script.js?v=attachments-1"></script>
+
+</body>
+
+</html>
+

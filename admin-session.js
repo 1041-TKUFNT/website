@@ -31,6 +31,12 @@
     if(name==='cmsBootstrap')return (await request('bootstrap')).data;
     if(name==='membersList')return (await request('membersList')).members;
     if(name==='memberCreate'||name==='memberReset')return await request(name,args[0]);
+    if(name==='announcementRemove')return (await request('attachmentRemove',args[0])).record;
+    if(name==='announcementUpload'){
+      const payload={...args[0]},file=payload.file;delete payload.file;
+      if(!file||file.size<1||file.size>8*1024*1024)throw new Error('請選擇 8 MB 以內的附件。');
+      return (await request('attachmentUpload',{...payload,filename:file.name,base64:await fileBase64(file)})).record;
+    }
     if(name==='cmsSaveRecord')return (await request('save',{type:args[0],input:args[1],id:args[2],revision:args[3]})).record;
     if(name==='cmsUploadMaterial'){
       const form=args[0],file=form.elements.file.files[0];

@@ -22,7 +22,22 @@
     }
     return today < date ? '尚未開始' : today > date ? '已結束' : '今日課程（時間待確認）';
   }
-  function updateCourseStatuses() { statusCells.forEach(({ node, course }) => { node.textContent = courseStatus(course); }); }
+  function eventStatus(event, now = new Date()) {
+    const valid = d => /^\d{4}-\d{2}-\d{2}$/.test(d) && Number.isFinite(Date.parse(d + 'T00:00:00Z')) && new Date(d + 'T00:00:00Z').toISOString().slice(0, 10) === d;
+    const startDate = String(event.date || ''), endDate = String(event.endDate || startDate);
+    if (!valid(startDate)) return '規劃中';
+    if (!valid(endDate) || endDate < startDate) return '日期待確認';
+    const range = String(event.time || '').trim().match(/^(\d{1,2}):([0-5]\d)\s*[-–—~～至]\s*(\d{1,2}):([0-5]\d)$/);
+    if (range && +range[1] < 24 && +range[3] < 24) {
+      const start = Date.parse(startDate + 'T' + range[1].padStart(2, '0') + ':' + range[2] + ':00+08:00');
+      let end = Date.parse(endDate + 'T' + range[3].padStart(2, '0') + ':' + range[4] + ':00+08:00');
+      if (end < start && startDate === endDate) end += 86400000;
+      if (end > start) return now.getTime() < start ? '尚未開始' : now.getTime() < end ? '進行中' : '已結束';
+    }
+    const start = Date.parse(startDate + 'T00:00:00+08:00'), end = Date.parse(endDate + 'T00:00:00+08:00') + 86400000;
+    return now.getTime() < start ? '尚未開始' : now.getTime() >= end ? '已結束' : '進行中（時間待確認）';
+  }
+  function updateCourseStatuses() { statusCells.forEach(({ node, course, event }) => { node.textContent = event ? eventStatus(event) : courseStatus(course); }); }
   setInterval(updateCourseStatuses, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) updateCourseStatuses(); });
   function tableCourses(container, courses) {
@@ -58,6 +73,7 @@
       events.replaceChildren(); visible(data.events).forEach(d => {
         const card = el('article', undefined, 'mech-card'), detail = el('p', d.detail || ''); detail.style.whiteSpace = 'pre-wrap';
         card.append(el('h2', d.title), detail);
+        const state = el('p'), stateText = el('strong', eventStatus(d)); state.append(el('span', '活動狀態：'), stateText); card.append(state); statusCells.push({ node: stateText, event: d });
         [['活動對象', d.target], ['日期', d.date ? d.date + (d.endDate ? ' 至 ' + d.endDate : '') : '待公告'], ['時間', d.time || '待公告'], ['地點', d.place || '待公告'], ['費用', d.fee || '待公告']].forEach(([label, text]) => card.append(el('p', label + '：' + text)));
         try { const u = new URL(d.url); if (u.protocol === 'https:' && !u.username && !u.password) { const link = el('a', d.linkLabel || '活動詳情／報名 →', 'resource-link-text'); link.href = u.href; link.target = '_blank'; link.rel = 'noopener noreferrer'; card.append(link); } } catch (_) {}
         events.append(card);

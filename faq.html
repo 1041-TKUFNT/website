@@ -1,113 +1,225 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://api.rss2json.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
-  <meta name="referrer" content="no-referrer">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>入社資訊與常見問題 | 淡江大學機器人研究社</title>
-  <link rel="stylesheet" href="style.css?v=5">
-</head>
-<body>
-  <canvas id="circuit-canvas"></canvas>
-
-  <header>
-    <a href="index.html" class="brand">
-      <span class="status-dot"></span>
-      <span class="scramble" data-text="TKU FNT ROBOTICS">TKU FNT ROBOTICS</span>
-    </a>
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://api.rss2json.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+
+  <meta name="referrer" content="no-referrer">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>入社資訊與常見問題 | 淡江大學機器人研究社</title>
+
+  <link rel="stylesheet" href="style.css?v=5">
+
+</head>
+
+<body>
+
+  <canvas id="circuit-canvas"></canvas>
+
+
+
+  <header>
+
+    <a href="index.html" class="brand">
+
+      <span class="status-dot"></span>
+
+      <span class="scramble" data-text="TKU FNT ROBOTICS">TKU FNT ROBOTICS</span>
+
+    </a>
+
     <a href="login.html" class="account-link">登入</a>
-    <nav>
-      <a href="index.html">首頁總覽</a>
-      <a href="schedule.html">社課行事曆</a>
-      <a href="resources.html">公開資源與社務</a>
-      
-      <a href="competitions.html">專題與競賽</a>
-      <a href="camp.html">活動與營隊</a>
-      <a href="news.html">創客靈感庫</a>
-      <a href="faq.html" class="active">入社與常見問題</a>
-      <button class="mode-btn" id="blueprint-toggle">切換製圖紙模式</button>
+    <nav>
+
+      <a href="index.html">首頁總覽</a>
+
+      <a href="schedule.html">社課行事曆</a>
+
+      <a href="resources.html">公開資源與社務</a>
+
+      
+
+      <a href="competitions.html">專題與競賽</a>
+
+      <a href="camp.html">活動與營隊</a>
+
+      <a href="news.html">創客靈感庫</a>
+
+      <a href="faq.html" class="active">入社與常見問題</a>
+
+      <button class="mode-btn" id="blueprint-toggle">切換製圖紙模式</button>
+
     <a href="login.html" class="mobile-account-link">登入／社員專區 →</a>
-    </nav>
-  </header>
-
-  <main>
-    <div class="sec-header">
-      <span class="sec-code">[FAQ]</span>
-      <h2>入社資訊與常見問題 // MEMBERSHIP & FAQ</h2>
-    </div>
-
-    <div class="grid" style="margin-bottom: 32px;">
-      <div class="mech-card">
-        <div>
-          <span class="module-id">INFO-01 // SCHEDULE</span>
-          <h3>固定社課時間與地點</h3>
-          <p><strong>115-1 學期：</strong>每週四 19:00 – 21:30<br>
-             <strong>115-2 學期：</strong>確切時段與教室待公告<br>
-             <strong>社團辦公室：</strong>淡江大學體育館 SG121</p>
-        </div>
-      </div>
-
-      <div class="mech-card">
-        <div>
-          <span class="module-id">INFO-02 // MEMBERSHIP FEE</span>
-          <h3>社費與器材使用說明</h3>
-          <p><strong>學期社費：</strong>待公告（開學社大與 IG 同步公布）<br>
-             社費主要用於採購電子零件耗材、3D 列印線材與雷射切割板材，社課開發板與工具皆可於課堂借用。</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="faq-list">
-      <div class="faq-item active">
-        <button class="faq-question">
-          <span>Q1. 完全沒寫過程式、也沒碰過電路或工具，真的可以加入嗎？</span>
-          <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-answer">
-          完全沒問題！我們大部分社員剛入社時都是零基礎。課程從最基礎的焊接、認識零件與範例程式帶起，學長姐都會在旁邊手把手協助，只要帶著想動手做看看的心就可以。
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-question">
-          <span>Q2. 社課需要自己買開發板或工具嗎？</span>
-          <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-answer">
-          不需要先買！社辦備有烙鐵、三用電表、Arduino／ESP32 開發板與各式感測器供社員課堂實作借用。建議自備筆電（Windows 或 Mac 皆可）方便撰寫與燒錄程式。
-        </div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-question">
-          <span>Q3. 學期中還可以中途入社或先來旁聽體驗嗎？</span>
-          <span class="faq-icon">+</span>
-        </button>
-        <div class="faq-answer">
-          歡迎隨時來體驗！如果還在觀望，可以直接私訊官方 Instagram 預約一堂社課來現場看看，喜歡再辦理入社即可。
-        </div>
-      </div>
-    </div>
-
-    <div class="lock-box" style="margin-top: 40px;">
-      <div class="hud-tag">CONTACT & JOIN // @tku_fnt</div>
-      <h3 style="margin-bottom: 10px;">準備好一起動手做機器人了嗎？</h3>
-      <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 22px;">
-        目前線上入社表單尚未開放，歡迎直接私訊官方 IG 詢問社課旁聽或入社方式，幹部會盡快回覆你！
-      </p>
-      <div class="cta-group">
-        <a href="https://www.instagram.com/tku_fnt" target="_blank" rel="noopener noreferrer" class="btn-primary">
-          私訊官方 IG (@tku_fnt) 詢問入社 ↗
-        </a>
-        <a href="mailto:1041@tkueca.org" class="btn-outline">
-          寄信至社團信箱 (1041@tkueca.org)
-        </a>
-      </div>
-    </div>
-  </main>
-
-  <footer>WORKBENCH STATUS: ONLINE // © 2026 淡江大學機器人研究社 (@tku_fnt) · <a href="login.html">登入與管理</a></footer>
-  <script src="script.js?v=layout-2"></script>
-</body>
-</html>
+    </nav>
+
+  </header>
+
+
+
+  <main>
+
+    <div class="sec-header">
+
+      <span class="sec-code">[FAQ]</span>
+
+      <h2>入社資訊與常見問題 // MEMBERSHIP & FAQ</h2>
+
+    </div>
+
+
+
+    <div class="grid" style="margin-bottom: 32px;">
+
+      <div class="mech-card">
+
+        <div>
+
+          <span class="module-id">INFO-01 // SCHEDULE</span>
+
+          <h3>固定社課時間與地點</h3>
+
+          <p><strong>115-1 學期：</strong>每週四 19:00 – 21:30<br>
+
+             <strong>115-2 學期：</strong>確切時段與教室待公告<br>
+
+             <strong>社團辦公室：</strong>淡江大學體育館 SG121</p>
+
+        </div>
+
+      </div>
+
+
+
+      <div class="mech-card">
+
+        <div>
+
+          <span class="module-id">INFO-02 // MEMBERSHIP FEE</span>
+
+          <h3>社費與器材使用說明</h3>
+
+          <p><strong>學期社費：</strong>待公告（開學社大與 IG 同步公布）<br>
+
+             社費主要用於採購電子零件耗材、3D 列印線材與雷射切割板材，社課開發板與工具皆可於課堂借用。</p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+
+    <div class="faq-list">
+
+      <div class="faq-item active">
+
+        <button class="faq-question">
+
+          <span>Q1. 完全沒寫過程式、也沒碰過電路或工具，真的可以加入嗎？</span>
+
+          <span class="faq-icon">+</span>
+
+        </button>
+
+        <div class="faq-answer">
+
+          完全沒問題！我們大部分社員剛入社時都是零基礎。課程從最基礎的焊接、認識零件與範例程式帶起，學長姐都會在旁邊手把手協助，只要帶著想動手做看看的心就可以。
+
+        </div>
+
+      </div>
+
+
+
+      <div class="faq-item">
+
+        <button class="faq-question">
+
+          <span>Q2. 社課需要自己買開發板或工具嗎？</span>
+
+          <span class="faq-icon">+</span>
+
+        </button>
+
+        <div class="faq-answer">
+
+          不需要先買！社辦備有烙鐵、三用電表、Arduino／ESP32 開發板與各式感測器供社員課堂實作借用。建議自備筆電（Windows 或 Mac 皆可）方便撰寫與燒錄程式。
+
+        </div>
+
+      </div>
+
+
+
+      <div class="faq-item">
+
+        <button class="faq-question">
+
+          <span>Q3. 學期中還可以中途入社或先來旁聽體驗嗎？</span>
+
+          <span class="faq-icon">+</span>
+
+        </button>
+
+        <div class="faq-answer">
+
+          歡迎隨時來體驗！如果還在觀望，可以直接私訊官方 Instagram 預約一堂社課來現場看看，喜歡再辦理入社即可。
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+
+    <div class="lock-box" style="margin-top: 40px;">
+
+      <div class="hud-tag">CONTACT & JOIN // @tku_fnt</div>
+
+      <h3 style="margin-bottom: 10px;">準備好一起動手做機器人了嗎？</h3>
+
+      <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 22px;">
+
+        目前線上入社表單尚未開放，歡迎直接私訊官方 IG 詢問社課旁聽或入社方式，幹部會盡快回覆你！
+
+      </p>
+
+      <div class="cta-group">
+
+        <a href="https://www.instagram.com/tku_fnt" target="_blank" rel="noopener noreferrer" class="btn-primary">
+
+          私訊官方 IG (@tku_fnt) 詢問入社 ↗
+
+        </a>
+
+        <a href="mailto:1041@tkueca.org" class="btn-outline">
+
+          寄信至社團信箱 (1041@tkueca.org)
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </main>
+
+
+
+  <footer>WORKBENCH STATUS: ONLINE // © 2026 淡江大學機器人研究社 (@tku_fnt) · <a href="login.html">登入與管理</a></footer>
+
+  <script src="announcement-tools.js?v=attachments-1"></script>
+<script src="script.js?v=attachments-1"></script>
+
+</body>
+
+</html>
+

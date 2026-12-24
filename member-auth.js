@@ -60,7 +60,7 @@
     if (!announcementList) return;
     announcementList.textContent = '正在讀取社員公告…';
     try {
-      const data = await request({ action: 'memberAnnouncements', token: current.token });
+      const data = await window.FntAnnouncements.list('memberAnnouncements', current.token);
       if (version !== generation || session !== current) return;
       if (!Array.isArray(data.announcements)) throw new Error('Invalid announcements');
       announcementList.replaceChildren();
@@ -72,6 +72,7 @@
         const heading = document.createElement('h3'); heading.textContent = item.title;
         const detail = document.createElement('p'); detail.style.whiteSpace = 'pre-wrap'; detail.textContent = typeof item.detail === 'string' ? item.detail : '';
         card.append(tag, heading, detail); announcementList.appendChild(card);
+        window.FntAnnouncements.mount(card,item,'memberAnnouncements',current.token,()=>version===generation&&session===current);
       });
     } catch (_) { if (version === generation && session === current) announcementList.textContent = '社員公告暫時無法載入，請按重新整理公告再試。'; }
   }

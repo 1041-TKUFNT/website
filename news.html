@@ -1,60 +1,119 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://api.rss2json.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
-  <meta name="referrer" content="no-referrer">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>創客靈感與動態 | 淡江大學機器人研究社</title>
-  <link rel="stylesheet" href="style.css?v=27">
-</head>
-<body>
-  <canvas id="circuit-canvas"></canvas>
-
-  <header>
-    <a href="index.html" class="brand">
-      <span class="status-dot"></span>
-      <span class="scramble" data-text="TKU FNT ROBOTICS">TKU FNT ROBOTICS</span>
-    </a>
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://api.rss2json.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+
+  <meta name="referrer" content="no-referrer">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>創客靈感與動態 | 淡江大學機器人研究社</title>
+
+  <link rel="stylesheet" href="style.css?v=27">
+
+</head>
+
+<body>
+
+  <canvas id="circuit-canvas"></canvas>
+
+
+
+  <header>
+
+    <a href="index.html" class="brand">
+
+      <span class="status-dot"></span>
+
+      <span class="scramble" data-text="TKU FNT ROBOTICS">TKU FNT ROBOTICS</span>
+
+    </a>
+
     <a href="login.html" class="account-link">登入</a>
-    <nav>
-      <a href="index.html">首頁總覽</a>
-      <a href="schedule.html">社課行事曆</a>
-      <a href="resources.html">公開資源與社務</a>
-      
-      <a href="competitions.html">專題與競賽</a>
-      <a href="camp.html">活動與營隊</a>
-      <a href="news.html" class="active">創客靈感庫</a>
-      <a href="faq.html">入社與常見問題</a>
-      <button class="mode-btn" id="blueprint-toggle">切換製圖紙模式</button>
+    <nav>
+
+      <a href="index.html">首頁總覽</a>
+
+      <a href="schedule.html">社課行事曆</a>
+
+      <a href="resources.html">公開資源與社務</a>
+
+      
+
+      <a href="competitions.html">專題與競賽</a>
+
+      <a href="camp.html">活動與營隊</a>
+
+      <a href="news.html" class="active">創客靈感庫</a>
+
+      <a href="faq.html">入社與常見問題</a>
+
+      <button class="mode-btn" id="blueprint-toggle">切換製圖紙模式</button>
+
     <a href="login.html" class="mobile-account-link">登入／社員專區 →</a>
-    </nav>
-  </header>
-
-  <main>
-    <div class="sec-header">
-      <span class="sec-code">[INSPIRATION]</span>
-      <h2>創客實作專題與開源專案彙整 // MAKER & TECH FEED</h2>
-    </div>
-    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
-      <p style="color: var(--muted); font-size: 0.92rem;">
-        自動彙整全球創客實作專題、GitHub 機器人開源程式碼與科技動態，點擊下方分類可即時切換。
-      </p>
-      <div class="feed-filters news-filters">
-        <button class="mode-btn active-filter" data-source="hackaday">Hackaday 創客實作</button>
-        <button class="mode-btn" data-source="github">GitHub 機器人開源庫</button>
-        <button class="mode-btn" data-source="arduino">Arduino 官方專題</button>
-        <button class="mode-btn" data-source="twnews">台灣科技與競賽動態</button>
-      </div>
-    </div>
-
-    <div id="full-news-status" style="color: var(--primary); font-size: 0.9rem; margin-bottom: 16px;">
-      正在載入最新專案與動態...
-    </div>
-    <div class="grid" id="full-news-feed"></div>
-  </main>
-
-  <footer>WORKBENCH STATUS: ONLINE // © 2026 淡江大學機器人研究社 (@tku_fnt) · <a href="login.html">登入與管理</a></footer>
-  <script src="script.js?v=layout-2"></script>
-</body>
-</html>
+    </nav>
+
+  </header>
+
+
+
+  <main>
+
+    <div class="sec-header">
+
+      <span class="sec-code">[INSPIRATION]</span>
+
+      <h2>創客實作專題與開源專案彙整 // MAKER & TECH FEED</h2>
+
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px;">
+
+      <p style="color: var(--muted); font-size: 0.92rem;">
+
+        自動彙整全球創客實作專題、GitHub 機器人開源程式碼與科技動態，點擊下方分類可即時切換。
+
+      </p>
+
+      <div class="feed-filters news-filters">
+
+        <button class="mode-btn active-filter" data-source="hackaday">Hackaday 創客實作</button>
+
+        <button class="mode-btn" data-source="github">GitHub 機器人開源庫</button>
+
+        <button class="mode-btn" data-source="arduino">Arduino 官方專題</button>
+
+        <button class="mode-btn" data-source="twnews">台灣科技與競賽動態</button>
+
+      </div>
+
+    </div>
+
+
+
+    <div id="full-news-status" style="color: var(--primary); font-size: 0.9rem; margin-bottom: 16px;">
+
+      正在載入最新專案與動態...
+
+    </div>
+
+    <div class="grid" id="full-news-feed"></div>
+
+  </main>
+
+
+
+  <footer>WORKBENCH STATUS: ONLINE // © 2026 淡江大學機器人研究社 (@tku_fnt) · <a href="login.html">登入與管理</a></footer>
+
+  <script src="announcement-tools.js?v=attachments-1"></script>
+<script src="script.js?v=attachments-1"></script>
+
+</body>
+
+</html>
+

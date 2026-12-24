@@ -1,115 +1,229 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://api.rss2json.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
-  <meta name="referrer" content="no-referrer">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>公開資源與社務 | 淡江大學機器人研究社</title>
-  <link rel="stylesheet" href="style.css?v=27">
-</head>
-<body>
-  <canvas id="circuit-canvas"></canvas>
-
-  <header>
-    <a href="index.html" class="brand">
-      <span class="status-dot"></span>
-      <span class="scramble" data-text="TKU FNT ROBOTICS">TKU FNT ROBOTICS</span>
-    </a>
+<!DOCTYPE html>
+
+<html lang="zh-Hant">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://api.github.com https://api.rss2json.com https://script.google.com https://script.googleusercontent.com; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+
+  <meta name="referrer" content="no-referrer">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>公開資源與社務 | 淡江大學機器人研究社</title>
+
+  <link rel="stylesheet" href="style.css?v=27">
+
+</head>
+
+<body>
+
+  <canvas id="circuit-canvas"></canvas>
+
+
+
+  <header>
+
+    <a href="index.html" class="brand">
+
+      <span class="status-dot"></span>
+
+      <span class="scramble" data-text="TKU FNT ROBOTICS">TKU FNT ROBOTICS</span>
+
+    </a>
+
     <a href="login.html" class="account-link">登入</a>
-    <nav>
-      <a href="index.html">首頁總覽</a>
-      <a href="schedule.html">社課行事曆</a>
-      <a href="resources.html" class="active">公開資源與社務</a>
-      
-      <a href="competitions.html">專題與競賽</a>
-      <a href="camp.html">活動與營隊</a>
-      <a href="news.html">創客靈感庫</a>
-      <a href="faq.html">入社與常見問題</a>
-      <button class="mode-btn" id="blueprint-toggle">切換製圖紙模式</button>
+    <nav>
+
+      <a href="index.html">首頁總覽</a>
+
+      <a href="schedule.html">社課行事曆</a>
+
+      <a href="resources.html" class="active">公開資源與社務</a>
+
+      
+
+      <a href="competitions.html">專題與競賽</a>
+
+      <a href="camp.html">活動與營隊</a>
+
+      <a href="news.html">創客靈感庫</a>
+
+      <a href="faq.html">入社與常見問題</a>
+
+      <button class="mode-btn" id="blueprint-toggle">切換製圖紙模式</button>
+
     <a href="login.html" class="mobile-account-link">登入／社員專區 →</a>
-    </nav>
-  </header>
-
-  <main>
-<div class="sec-header"><span class="sec-code">[PUBLIC]</span><h2>公開資源與社務</h2></div><p style="color:var(--muted);margin-bottom:24px;">社團公開資訊、通用開發工具與課前準備，不需登入即可使用。<a href="member.html">社員公告與教材請前往社員專區 →</a></p>
-    <div id="public-zone" class="zone-panel active">
-      <div class="sec-header" style="margin-top: 8px;">
-        <span class="sec-code">[TOOLS-01]</span>
-        <h2>通用開發軟體與課前環境準備 // PUBLIC SETUP</h2>
-      </div>
-      <div class="grid" style="margin-bottom: 40px;">
-        <div class="mech-card">
-          <div>
-            <span class="module-id">SETUP // 01</span>
-            <h3>Arduino IDE 官方下載</h3>
-            <p>開發 Arduino 與 ESP32 必備的程式編輯與燒錄環境（支援 Windows / macOS）。</p>
-          </div>
-          <a href="https://www.arduino.cc/en/software" target="_blank" rel="noopener noreferrer" class="resource-link-text">前往 Arduino 官網下載 ↗</a>
-        </div>
-
-        <div class="mech-card">
-          <div>
-            <span class="module-id">SETUP // 02</span>
-            <h3>課前開發環境詳細安裝教學</h3>
-            <p>零基礎圖文一步步教學：Arduino IDE 安裝、ESP32 套件設定、CH340 驅動與紅字排錯。</p>
-          </div>
-          <a href="setup.html" class="resource-link-text">進入完整圖文安裝教學 →</a>
-        </div>
-
-        <div class="mech-card">
-          <div>
-            <span class="module-id">SETUP // 03</span>
-            <h3>Visual Studio Code 與 Google Colab</h3>
-            <p>進階專題寫 Python / 網頁介面推薦使用 VS Code；雲端 AI 視覺模型訓練可使用 Google Colab。</p>
-          </div>
-          <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:16px;">
-            <a href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer" class="resource-link-text" style="margin-top:0;">VS Code ↗</a>
-            <a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer" class="resource-link-text" style="margin-top:0;">Google Colab ↗</a>
-          </div>
-        </div>
-      </div>
-
-      <div class="sec-header">
-        <span class="sec-code">[AFFAIRS-02]</span>
-        <h2>社團公開窗口與資訊 // CLUB AFFAIRS</h2>
-      </div>
-      <div class="grid">
-        <div class="mech-card">
-          <div>
-            <span class="module-id">AFFAIRS // 01</span>
-            <h3>社辦位置與開放時間</h3>
-            <p>社團辦公室位於<strong>淡江大學體育館 SG121</strong>，社課與器材借用資訊請洽幹部群。</p>
-          </div>
-          <a href="faq.html" class="resource-link-text">查看社辦與常見問題 →</a>
-        </div>
-
-        <div class="mech-card">
-          <div>
-            <span class="module-id">AFFAIRS // 02</span>
-            <h3>官方 Instagram 與聯絡信箱</h3>
-            <p>社課異動、營隊與招新最新消息皆同步發布於官方 IG（@tku_fnt），合作洽詢歡迎來信。</p>
-          </div>
-          <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:16px;">
-            <a href="https://www.instagram.com/tku_fnt" target="_blank" rel="noopener noreferrer" class="resource-link-text" style="margin-top:0;">官方 IG ↗</a>
-            <a href="mailto:1041@tkueca.org" class="resource-link-text" style="margin-top:0;">1041@tkueca.org</a>
-          </div>
-        </div>
-
-        <div class="mech-card">
-          <div>
-            <span class="module-id">MEMBER // LOCKED</span>
-            <h3>想看本學期社課講義與程式碼？</h3>
-            <p>社員專屬公告、社課講義與實作程式，請到社員專區登入查看。</p>
-          </div>
-          <a href="member.html" class="resource-link-text">前往社員專區 →</a>
-        </div>
-      </div>
-    </div>
-
-  </main>
-
-  <footer>WORKBENCH STATUS: ONLINE // © 2026 淡江大學機器人研究社 (@tku_fnt) · <a href="login.html">登入與管理</a></footer>
-  <script src="script.js?v=layout-2"></script>
-</body>
-</html>
+    </nav>
+
+  </header>
+
+
+
+  <main>
+
+<div class="sec-header"><span class="sec-code">[PUBLIC]</span><h2>公開資源與社務</h2></div><p style="color:var(--muted);margin-bottom:24px;">社團公開資訊、通用開發工具與課前準備，不需登入即可使用。<a href="member.html">社員公告與教材請前往社員專區 →</a></p>
+
+    <div id="public-zone" class="zone-panel active">
+
+      <div class="sec-header" style="margin-top: 8px;">
+
+        <span class="sec-code">[TOOLS-01]</span>
+
+        <h2>通用開發軟體與課前環境準備 // PUBLIC SETUP</h2>
+
+      </div>
+
+      <div class="grid" style="margin-bottom: 40px;">
+
+        <div class="mech-card">
+
+          <div>
+
+            <span class="module-id">SETUP // 01</span>
+
+            <h3>Arduino IDE 官方下載</h3>
+
+            <p>開發 Arduino 與 ESP32 必備的程式編輯與燒錄環境（支援 Windows / macOS）。</p>
+
+          </div>
+
+          <a href="https://www.arduino.cc/en/software" target="_blank" rel="noopener noreferrer" class="resource-link-text">前往 Arduino 官網下載 ↗</a>
+
+        </div>
+
+
+
+        <div class="mech-card">
+
+          <div>
+
+            <span class="module-id">SETUP // 02</span>
+
+            <h3>課前開發環境詳細安裝教學</h3>
+
+            <p>零基礎圖文一步步教學：Arduino IDE 安裝、ESP32 套件設定、CH340 驅動與紅字排錯。</p>
+
+          </div>
+
+          <a href="setup.html" class="resource-link-text">進入完整圖文安裝教學 →</a>
+
+        </div>
+
+
+
+        <div class="mech-card">
+
+          <div>
+
+            <span class="module-id">SETUP // 03</span>
+
+            <h3>Visual Studio Code 與 Google Colab</h3>
+
+            <p>進階專題寫 Python / 網頁介面推薦使用 VS Code；雲端 AI 視覺模型訓練可使用 Google Colab。</p>
+
+          </div>
+
+          <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:16px;">
+
+            <a href="https://code.visualstudio.com/" target="_blank" rel="noopener noreferrer" class="resource-link-text" style="margin-top:0;">VS Code ↗</a>
+
+            <a href="https://colab.research.google.com/" target="_blank" rel="noopener noreferrer" class="resource-link-text" style="margin-top:0;">Google Colab ↗</a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+
+      <div class="sec-header">
+
+        <span class="sec-code">[AFFAIRS-02]</span>
+
+        <h2>社團公開窗口與資訊 // CLUB AFFAIRS</h2>
+
+      </div>
+
+      <div class="grid">
+
+        <div class="mech-card">
+
+          <div>
+
+            <span class="module-id">AFFAIRS // 01</span>
+
+            <h3>社辦位置與開放時間</h3>
+
+            <p>社團辦公室位於<strong>淡江大學體育館 SG121</strong>，社課與器材借用資訊請洽幹部群。</p>
+
+          </div>
+
+          <a href="faq.html" class="resource-link-text">查看社辦與常見問題 →</a>
+
+        </div>
+
+
+
+        <div class="mech-card">
+
+          <div>
+
+            <span class="module-id">AFFAIRS // 02</span>
+
+            <h3>官方 Instagram 與聯絡信箱</h3>
+
+            <p>社課異動、營隊與招新最新消息皆同步發布於官方 IG（@tku_fnt），合作洽詢歡迎來信。</p>
+
+          </div>
+
+          <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:16px;">
+
+            <a href="https://www.instagram.com/tku_fnt" target="_blank" rel="noopener noreferrer" class="resource-link-text" style="margin-top:0;">官方 IG ↗</a>
+
+            <a href="mailto:1041@tkueca.org" class="resource-link-text" style="margin-top:0;">1041@tkueca.org</a>
+
+          </div>
+
+        </div>
+
+
+
+        <div class="mech-card">
+
+          <div>
+
+            <span class="module-id">MEMBER // LOCKED</span>
+
+            <h3>想看本學期社課講義與程式碼？</h3>
+
+            <p>社員專屬公告、社課講義與實作程式，請到社員專區登入查看。</p>
+
+          </div>
+
+          <a href="member.html" class="resource-link-text">前往社員專區 →</a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+
+
+  </main>
+
+
+
+  <footer>WORKBENCH STATUS: ONLINE // © 2026 淡江大學機器人研究社 (@tku_fnt) · <a href="login.html">登入與管理</a></footer>
+
+  <script src="announcement-tools.js?v=attachments-1"></script>
+<script src="script.js?v=attachments-1"></script>
+
+</body>
+
+</html>
+

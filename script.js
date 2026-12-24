@@ -390,8 +390,7 @@
     if (!announcementBoard) return;
 
     try {
-      const response = await fetch(GAS_API_URL);
-      const data = await response.json();
+      const data = await window.FntAnnouncements.list('announcements');
 
       if (data.success && Array.isArray(data.announcements) && data.announcements.length > 0) {
         announcementBoard.innerHTML = '';
@@ -426,6 +425,7 @@
             ${rightText ? `<span class="notice-sub" style="${isLink ? 'color:var(--primary);font-weight:bold;' : ''}">${escapeHtml(rightText)}</span>` : ''}
           `;
           announcementBoard.appendChild(el);
+          const extras=document.createElement('div');announcementBoard.appendChild(extras);window.FntAnnouncements.mount(extras,item,'announcements');
         });
       } else {
         announcementBoard.innerHTML = '<div style="color: var(--muted); font-size: 0.9rem;">目前暫無最新公告事項。</div>';
