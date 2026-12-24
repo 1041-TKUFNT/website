@@ -21,19 +21,19 @@ function draw(){
   $('empty').hidden=!!selected;$('editor').hidden=!selected;$('upload').hidden=true;if(!selected)return;
   $('heading').textContent=(selected.id?'編輯':'新增')+types[type];fields.forEach(key=>{$(key).value=selected[key]??'';});$('statusField').value=selected.status||'隱藏';
   const ann=type==='announcements'||type==='memberAnnouncements',course=type==='courses',event=type==='events',material=type==='materials';
-  courseTimeEdited=false;const timeParts=courseTimeParts(selected.time);$('courseStartTime').value=timeParts[0];$('courseEndTime').value=timeParts[1];$('courseStartTime').disabled=!course;$('courseEndTime').disabled=!course;$('courseTimeWrap').hidden=!course;$('timeTextWrap').hidden=course;
-  $('courseTimeHint').textContent=course&&selected.time&&!timeParts[0]?'原時間：'+selected.time+'。未重新選擇時會保留原內容；選開始及結束時間即可更新。':'尚未確定可留空；結束早於開始視為隔日。';
+  courseTimeEdited=false;const timed=course||event,timeParts=courseTimeParts(selected.time);$('courseStartTime').value=timeParts[0];$('courseEndTime').value=timeParts[1];$('courseStartTime').disabled=!timed;$('courseEndTime').disabled=!timed;$('courseTimeWrap').hidden=!timed;$('timeTextWrap').hidden=timed;
+  $('courseTimeHint').textContent=timed&&selected.time&&!timeParts[0]?'原時間：'+selected.time+'。未重新選擇時會保留原內容；選開始及結束時間即可更新。':'尚未確定可留空；結束早於開始視為隔日。';
   Object.entries({orderWrap:!ann,dateWrap:!material,endWrap:event,courseWrap:course,timePlace:course||event,tagWrap:ann,labelWrap:course,eventWrap:event,materialNote:material}).forEach(([key,show])=>{$(key).hidden=!show;});
   $('order').required=!ann;$('group').required=course;
   if(material&&selected.id){$('upload').hidden=false;$('upload').elements.id.value=selected.id;$('upload').elements.revision.value=selected.revision;$('fileInfo').textContent=selected.filename?'目前檔案：'+selected.filename:'尚未上傳檔案。';$('zip').value='';}
   preview();
 }
-function values(){const v={};fields.forEach(key=>{v[key]=$(key).value;});if(type==='courses')v.time=selectedCourseTime();v.status=$('statusField').value;return v;}
+function values(){const v={};fields.forEach(key=>{v[key]=$(key).value;});if(type==='courses'||type==='events')v.time=selectedCourseTime();v.status=$('statusField').value;return v;}
 function preview(){const v=values();$('preview').textContent='內容預覽\n\n'+v.title+'\n'+[v.group,v.week?'第 '+v.week+' 週':'',v.date||'日期待公告',v.time,v.place,v.status].filter(Boolean).join(' · ')+'\n\n'+v.detail;}
 function saved(record){const index=data[type].findIndex(r=>r.id===record.id);if(index<0)data[type].push(record);else data[type][index]=record;selected=record;dirty=false;draw();status(record.status==='隱藏'?'已儲存，內容目前隱藏。':'儲存成功，正式網站已可讀取更新。');}
 $('editor').addEventListener('input',()=>{dirty=true;preview();});$('editor').addEventListener('change',()=>{dirty=true;preview();});
 ['courseStartTime','courseEndTime'].forEach(id=>{$(id).addEventListener('input',()=>{courseTimeEdited=true;dirty=true;preview();});$(id).addEventListener('change',()=>{courseTimeEdited=true;dirty=true;preview();});});
-$('editor').onsubmit=e=>{e.preventDefault();if(busy)return;if(type==='courses'){const start=$('courseStartTime').value,end=$('courseEndTime').value;if(Boolean(start)!==Boolean(end)){status('請同時選擇開始與結束時間，或兩者都留空。',true);return;}if(start&&start===end){status('開始與結束時間不可相同。',true);return;}}rpc('cmsSaveRecord',[type,values(),selected.id||'',selected.revision||''],saved);};
+$('editor').onsubmit=e=>{e.preventDefault();if(busy)return;if(type==='courses'||type==='events'){const start=$('courseStartTime').value,end=$('courseEndTime').value;if(Boolean(start)!==Boolean(end)){status('請同時選擇開始與結束時間，或兩者都留空。',true);return;}if(start&&start===end){status('開始與結束時間不可相同。',true);return;}}rpc('cmsSaveRecord',[type,values(),selected.id||'',selected.revision||''],saved);};
 $('hide').onclick=()=>{$('statusField').value='隱藏';$('editor').requestSubmit();};
 $('add').onclick=()=>{if(busy||!data||!leave())return;selected={status:'隱藏',order:Math.max(0,...data[type].map(r=>Number(r.order)||0))+1,group:'115-2 規劃',date:'',title:'',detail:''};dirty=false;draw();$('title').focus();};
 $('reload').onclick=()=>{if(!busy&&leave())load();};
