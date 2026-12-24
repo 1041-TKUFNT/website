@@ -401,13 +401,14 @@
           const href = safeLink(item.detail, true);
           const isLink = Boolean(href);
 
-          const el = document.createElement(isLink ? 'a' : 'div');
+          const el = document.createElement('div');
           el.className = `notice-item ${isPinned ? 'pinned' : ''}`;
+          const main = document.createElement(isLink ? 'a' : 'div');main.className='notice-main';
           if (isLink) {
-            el.href = href;
+            main.href = href;
             if (new URL(href).origin !== window.location.origin) {
-              el.target = '_blank';
-              el.rel = 'noopener noreferrer';
+              main.target = '_blank';
+              main.rel = 'noopener noreferrer';
             }
           }
 
@@ -416,7 +417,7 @@
             ? '點擊查看詳情 →'
             : (item.detail && item.detail !== '—' ? item.detail : '');
 
-          el.innerHTML = `
+          main.innerHTML = `
             <div class="notice-left">
               <span class="notice-badge">${escapeHtml(badgeText)}</span>
               <span class="notice-date">${escapeHtml(item.date)}</span>
@@ -424,8 +425,7 @@
             </div>
             ${rightText ? `<span class="notice-sub" style="${isLink ? 'color:var(--primary);font-weight:bold;' : ''}">${escapeHtml(rightText)}</span>` : ''}
           `;
-          announcementBoard.appendChild(el);
-          const extras=document.createElement('div');announcementBoard.appendChild(extras);window.FntAnnouncements.mount(extras,item,'announcements');
+          el.appendChild(main);announcementBoard.appendChild(el);window.FntAnnouncements.mount(el,item,'announcements');
         });
       } else {
         announcementBoard.innerHTML = '<div style="color: var(--muted); font-size: 0.9rem;">目前暫無最新公告事項。</div>';
