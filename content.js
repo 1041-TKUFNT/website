@@ -5,16 +5,38 @@
   if (!home && !current && !archive && !events) return;
   function el(tag, text, className) { const node = document.createElement(tag); if (text !== undefined) node.textContent = text; if (className) node.className = className; return node; }
   function visible(rows) { return rows.filter(d => d && typeof d.title === 'string' && ['顯示', '置頂'].includes(d.status)).slice(0, 500); }
+  const statusCells = [];
+  function courseStatus(course, now = new Date()) {
+    const date = String(course.date || '');
+    const day = new Date(date + 'T00:00:00Z');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(day.getTime()) || day.toISOString().slice(0, 10) !== date) return '規劃中';
+    const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(now);
+    const value = key => parts.find(p => p.type === key).value;
+    const today = value('year') + '-' + value('month') + '-' + value('day');
+    const range = String(course.time || '').trim().match(/^(\d{1,2}):([0-5]\d)\s*[-–—~～至]\s*(\d{1,2}):([0-5]\d)$/);
+    if (range && Number(range[1]) < 24 && Number(range[3]) < 24) {
+      const start = Date.parse(date + 'T' + range[1].padStart(2, '0') + ':' + range[2] + ':00+08:00');
+      let end = Date.parse(date + 'T' + range[3].padStart(2, '0') + ':' + range[4] + ':00+08:00');
+      if (end < start) end += 86400000;
+      if (end > start) return now.getTime() < start ? '尚未開始' : now.getTime() < end ? '進行中' : '已結束';
+    }
+    return today < date ? '尚未開始' : today > date ? '已結束' : '今日課程（時間待確認）';
+  }
+  function updateCourseStatuses() { statusCells.forEach(({ node, course }) => { node.textContent = courseStatus(course); }); }
+  setInterval(updateCourseStatuses, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) updateCourseStatuses(); });
   function tableCourses(container, courses) {
     if (!container) return;
     container.replaceChildren();
     const groups = [...new Set(courses.map(d => d.group))];
     groups.forEach(group => {
       const heading = el('h3', group), wrap = el('div', undefined, 'table-wrapper'), table = el('table', undefined, 'schedule-table'), head = el('thead'), row = el('tr'), body = el('tbody');
-      ['週次／日期', '課程與說明', '時間', '地點', '狀態'].forEach(t => row.append(el('th', t))); head.append(row);
+      ['週次／日期', '課程與說明', '時間', '地點', '狀態／備註'].forEach(t => row.append(el('th', t))); head.append(row);
       courses.filter(d => d.group === group).forEach(d => {
         const tr = el('tr'), title = el('td'); title.append(el('strong', d.title)); if (d.detail) title.append(el('p', d.detail));
-        tr.append(el('td', [d.week ? 'W' + d.week : '', d.date || '日期待公告'].filter(Boolean).join(' · ')), title, el('td', d.time || '待公告'), el('td', d.place || '待公告'), el('td', d.label || '')); body.append(tr);
+        const state = el('td'), stateText = el('strong', courseStatus(d)); state.append(stateText); statusCells.push({ node: stateText, course: d });
+        if (d.label && !['規劃中', '即將進行', '尚未開始', '進行中', '已結束', '已完成'].includes(d.label.trim())) state.append(el('p', d.label));
+        tr.append(el('td', [d.week ? 'W' + d.week : '', d.date || '日期待公告'].filter(Boolean).join(' · ')), title, el('td', d.time || '待公告'), el('td', d.place || '待公告'), state); body.append(tr);
       });
       table.append(head, body); wrap.append(table); container.append(heading, wrap);
     });
@@ -23,6 +45,7 @@
   function render(data) {
     if (!data || data.success !== true || !Array.isArray(data.courses) || !Array.isArray(data.events)) throw new Error('Invalid content');
     const courses = visible(data.courses);
+    statusCells.length = 0;
     if (home) {
       home.replaceChildren(); courses.filter(d => !String(d.group).includes('歷屆') && !String(d.group).includes('當期')).forEach(d => {
         const card = el('article', undefined, 'mech-card'); card.append(el('span', [d.group, d.week ? '第 ' + d.week + ' 週' : '', d.date || '日期待公告'].filter(Boolean).join(' · '), 'module-id'), el('h3', d.title), el('p', d.detail || ''), el('p', [d.time || '時間待公告', d.place || '教室待公告'].join(' · '))); home.append(card);
