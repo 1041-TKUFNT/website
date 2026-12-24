@@ -29,6 +29,8 @@
   async function fileBase64(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>{const value=String(reader.result),comma=value.indexOf(',');if(comma<0)reject(new Error('讀取檔案失敗。'));else resolve(value.slice(comma+1));};reader.onerror=()=>reject(new Error('讀取檔案失敗。'));reader.readAsDataURL(file);});}
   async function call(name,args){
     if(name==='cmsBootstrap')return (await request('bootstrap')).data;
+    if(name==='membersList')return (await request('membersList')).members;
+    if(name==='memberCreate'||name==='memberReset')return await request(name,args[0]);
     if(name==='cmsSaveRecord')return (await request('save',{type:args[0],input:args[1],id:args[2],revision:args[3]})).record;
     if(name==='cmsUploadMaterial'){
       const form=args[0],file=form.elements.file.files[0];
