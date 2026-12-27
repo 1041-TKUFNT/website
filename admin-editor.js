@@ -76,7 +76,7 @@ function draw(){
   preview();
 }
 function values(){const v={};fields.forEach(key=>{v[key]=$(key).value;});if(type==='courses'||type==='events')v.time=selectedCourseTime();v.status=$('statusField').value;return v;}
-function preview(){const v=values();$('preview').textContent='內容預覽\n\n'+v.title+'\n'+[v.group,v.week?'第 '+v.week+' 週':'',v.date||'日期待公告',v.time,v.place,v.status].filter(Boolean).join(' · ')+'\n\n'+v.detail;}
+function preview(){const v=values();window.FntSchoolCalendar?.renderCourseHint({...v,type});$('preview').textContent='內容預覽\n\n'+v.title+'\n'+[v.group,v.week?'第 '+v.week+' 週':'',v.date||'日期待公告',v.time,v.place,v.status].filter(Boolean).join(' · ')+'\n\n'+v.detail;}
 function saved(record){const index=data[type].findIndex(r=>r.id===record.id);if(index<0)data[type].push(record);else data[type][index]=record;if(type==='courses'&&courseGroupFilter)courseGroupFilter=String(record.group||'');selected=record;dirty=false;draw();status(record.status==='隱藏'?'已儲存，內容目前隱藏。':'儲存成功，正式網站已可讀取更新。');}
 $('editor').addEventListener('input',()=>{dirty=true;preview();});$('editor').addEventListener('change',()=>{dirty=true;preview();});
 ['courseStartTime','courseEndTime'].forEach(id=>{$(id).addEventListener('input',()=>{courseTimeEdited=true;dirty=true;preview();});$(id).addEventListener('change',()=>{courseTimeEdited=true;dirty=true;preview();});});
