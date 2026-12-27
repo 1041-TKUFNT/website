@@ -1522,3 +1522,11 @@ header nav .mobile-account-link { display: none; }
 .attachment-popup button { display:block; width:100%; margin:0; padding:8px; white-space:normal; overflow-wrap:anywhere; text-align:left; }
 .attachment-popup button + button { margin-top:6px; }
 @media(max-width:640px){.notice-main{flex-basis:100%;}.notice-item > .announcement-attachments{margin-left:0;}}
+
+/* Historical curriculum browsing */
+.archive-controls { display:flex; flex-wrap:wrap; gap:16px; margin:12px 0; }
+.archive-controls label { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.archive-controls input,.archive-controls select { max-width:100%; min-height:44px; padding:8px 12px; color:var(--text); background:var(--surface); border:1px solid var(--border); }
+.archive-semester { margin:16px 0; border:1px solid var(--border); padding:16px; }
+.archive-semester summary { cursor:pointer; font-weight:700; min-height:32px; }
+.archive-semester .table-wrapper { margin-top:16px; }

@@ -8,7 +8,7 @@
   const loginButton = get('member-login-btn'), errorBox = get('auth-error-msg');
   const lockScreen = get('member-lock-screen'), content = get('member-unlocked-content'), list = get('member-resource-list');
   const announcementList = get('member-announcement-list');
-  let session = null, expirationTimer = null, generation = 0;
+  let session = null, expirationTimer = null, generation = 0, officerLinked = false;
   try { sessionStorage.removeItem('tku_fnt_member_session_v1'); } catch (_) {}
   function message(text, error = false) {
     errorBox.style.display = text ? 'block' : 'none';
@@ -17,6 +17,8 @@
     errorBox.textContent = text;
   }
   function reset(text = '') {
+    const linked = officerLinked; officerLinked = false;
+    if (linked) window.FntAdmin?.endMemberSession();
     generation++; session = null; clearTimeout(expirationTimer); expirationTimer = null;
     passwordInput.value = ''; list.replaceChildren(); announcementList?.replaceChildren(); content.style.display = 'none'; lockScreen.style.display = 'block'; loginButton.disabled = false;
     message(text, Boolean(text));
@@ -108,14 +110,26 @@
       const data = await request({ action: 'resources', token: current.token });
       if (version !== generation || session !== current) return;
       if (!Array.isArray(data.resources)) throw new Error('Invalid resources');
+      const identity = window.FntAdmin?.identifyMember ? await window.FntAdmin.identifyMember(current) : {role:'member'};
+      if (version !== generation || session !== current) return;
       renderResources(data.resources); get('member-welcome-tag').textContent = '歡迎，' + (typeof data.name === 'string' ? data.name : '社員');
       lockScreen.style.display = 'none'; content.style.display = 'block';
       loadMemberAnnouncements(current, version); idInput.value = ''; message('');
       expirationTimer = setTimeout(() => reset('登入已逾時，請重新登入。'), Math.min(result.expiresAt - Date.now(), 1800000));
+      if (identity.role === 'officer') {
+        officerLinked = true;
+        await window.FntAdmin.useMemberSession(current);
+        if (version !== generation || session !== current) {window.FntAdmin.endMemberSession();return;}
+      }
     } catch (_) { if (version === generation) reset('驗證未通過或暫時無法登入，請稍後再試或聯絡幹部。'); }
     finally { passwordInput.value = ''; if (version === generation) loginButton.disabled = false; }
   });
   get('member-logout-btn').addEventListener('click', () => { const previous = session; reset(); if (previous) request({ action: 'logout', token: previous.token }).catch(() => {}); });
   get('open-member-zone')?.addEventListener('click', () => document.querySelector('[data-target="member-zone"]')?.click());
+  window.addEventListener?.('admin-session-ended', () => {
+    if (!officerLinked) return;
+    const previous = session; officerLinked = false; reset('管理登入已結束，請重新登入。');
+    if (previous) request({action:'logout',token:previous.token}).catch(()=>{});
+  });
   reset();
 })();

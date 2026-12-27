@@ -5,17 +5,18 @@
   function note(text,error=false){get('members-status').textContent=text;get('members-status').className=error?'error':'';}
   function clearPasswords(){get('member-new-password').value='';get('member-confirm-password').value='';get('member-confirm-operation').checked=false;}
   function setBusy(value){busy=value;form.inert=value;get('member-search').disabled=value;document.querySelectorAll('#members-panel button,#tabs button,#admin-logout').forEach(b=>b.disabled=value);}
-  function mayLeave(){return !busy&&(!dirty||confirm('社員表單尚未送出，要放棄變更嗎？'));}
+  function mayLeave(){return !busy&&!window.FntRoles?.isBusy()&&(!(dirty||window.FntRoles?.isDirty())||confirm('社員表單尚未送出，要放棄變更嗎？'));}
   function drawList(){
     const query=get('member-search').value.trim().toLowerCase();get('member-admin-list').replaceChildren();
     rows.filter(r=>(r.studentId+' '+r.name).toLowerCase().includes(query)).forEach(row=>{
-      const button=document.createElement('button'),info=document.createElement('small');button.type='button';button.textContent=row.name+' · '+row.studentId;button.className=selected?.studentId===row.studentId?'active':'';info.textContent=row.status;button.append(info);
+      const button=document.createElement('button'),info=document.createElement('small');button.type='button';button.textContent=row.name+' · '+row.studentId;button.className=selected?.studentId===row.studentId?'active':'';info.textContent=row.status+' · '+(row.role==='officer'?'幹部':'社員');button.append(info);
       button.addEventListener('click',()=>{if(!mayLeave())return;selected={...row};drawForm();drawList();});get('member-admin-list').append(button);
     });
     if(!get('member-admin-list').childElementCount)get('member-admin-list').textContent=rows.length?'沒有符合的社員。':'目前沒有社員，請按「新增社員」。';
     get('member-count').textContent='共 '+rows.length+' 位社員';
   }
   function drawForm(){
+    window.FntRoles?.show(selected);
     form.reset();clearPasswords();dirty=false;form.hidden=false;const reset=!!selected;
     get('member-admin-heading').textContent=reset?'重設社員密碼':'新增社員';
     get('member-admin-id').value=selected?.studentId||'';get('member-admin-id').readOnly=reset;
@@ -39,6 +40,7 @@
   form.addEventListener('input',()=>{dirty=true;});form.addEventListener('change',()=>{dirty=true;});
   form.addEventListener('submit',async event=>{
     event.preventDefault();if(busy||!loaded||!window.FntAdmin.isActive())return;
+    if(window.FntRoles?.isBusy()||window.FntRoles?.isDirty()){note('請先完成或重新載入身分設定，再更新密碼。',true);return;}
     const password=get('member-new-password').value;
     if(password!==get('member-confirm-password').value){note('兩次輸入的新密碼不一致。',true);clearPasswords();return;}
     if(password.length<12||password.length>128||password.trim()!==password||/[\u0000-\u001f\u007f]/.test(password)){note('新密碼須為 12–128 個字元，前後不可有空白。',true);clearPasswords();return;}
@@ -53,7 +55,7 @@
     }catch(error){if(version===generation&&window.FntAdmin.isActive()){dirty=false;note((error.message||'更新結果尚未確認。')+' 若等待逾時，請先重新載入名單核對。',true);}}
     finally{payload.password='';if(version===generation){clearPasswords();setBusy(false);}}
   });
-  function hide(){clearPasswords();form.reset();form.hidden=true;dirty=false;selected=null;}
+  function hide(){window.FntRoles?.hide();clearPasswords();form.reset();form.hidden=true;dirty=false;selected=null;}
   window.addEventListener('admin-session-ended',()=>{generation++;rows=[];loaded=false;selected=null;dirty=false;setBusy(false);hide();get('member-search').value='';get('member-admin-list').replaceChildren();get('member-count').textContent='';get('members-status').textContent='';get('member-current-state').textContent='';get('members-panel').hidden=true;});
-  window.FntMembers=Object.freeze({show(){if(!loaded)load();else{hide();drawList();}},hide,isBusy:()=>busy,isDirty:()=>dirty});
+  window.FntMembers=Object.freeze({show(){if(!loaded)load();else{hide();drawList();}},hide,isBusy:()=>busy||!!window.FntRoles?.isBusy(),isDirty:()=>dirty||!!window.FntRoles?.isDirty(),isPasswordBusy:()=>busy,isPasswordDirty:()=>dirty,updateRole(record){const index=rows.findIndex(r=>r.studentId===record.studentId);if(index>=0)rows[index]=record;selected=record;drawList();}});
 })();

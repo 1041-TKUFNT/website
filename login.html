@@ -12,13 +12,361 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>登入入口 | 淡江大學機器人研究社</title>
+  <title>登入 | 淡江大學機器人研究社</title>
 
-  <link rel="stylesheet" href="style.css?v=notice-compact-1">
+  <link rel="stylesheet" href="style.css?v=archive-1">
 
-</head>
+  <style>
 
-<body><canvas id="circuit-canvas"></canvas><header>
+    @media (max-width: 600px) {
+
+      body #fnt-pet-widget {
+
+        position: relative;
+
+        right: auto;
+
+        bottom: auto;
+
+        align-self: flex-end;
+
+        margin: 16px 24px;
+
+      }
+
+    }
+
+    /* =================================================================
+
+       社員門禁驗證終端機樣式 (SECURITY GATE TERMINAL)
+
+       ================================================================= */
+
+    .terminal-auth-card {
+
+      max-width: 440px;
+
+      margin: 28px auto 48px;
+
+      background: var(--surface);
+
+      border: 1.5px solid var(--border);
+
+      border-top: 4px solid var(--primary);
+
+      border-radius: 3px;
+
+      padding: 28px 26px 26px;
+
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+
+      position: relative;
+
+    }
+
+    body.blueprint-mode .terminal-auth-card {
+
+      box-shadow: 4px 4px 0 rgba(24, 24, 27, 0.12);
+
+    }
+
+
+
+    .terminal-header {
+
+      text-align: center;
+
+      margin-bottom: 22px;
+
+      padding-bottom: 16px;
+
+      border-bottom: 1px dashed var(--border);
+
+    }
+
+
+
+    .terminal-shield {
+
+      width: 46px;
+
+      height: 46px;
+
+      margin: 0 auto 12px;
+
+      border: 1.5px solid var(--primary);
+
+      background: var(--bg);
+
+      border-radius: 3px;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      font-size: 1.3rem;
+
+      box-shadow: 0 0 16px rgba(229, 169, 60, 0.2);
+
+    }
+
+
+
+    .terminal-title {
+
+      font-size: 1.25rem;
+
+      font-weight: 900;
+
+      margin-bottom: 6px;
+
+      letter-spacing: 0.5px;
+
+    }
+
+
+
+    .terminal-sub {
+
+      color: var(--muted);
+
+      font-size: 0.86rem;
+
+      line-height: 1.6;
+
+    }
+
+
+
+    .auth-field-group {
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 16px;
+
+      margin-bottom: 20px;
+
+      text-align: left;
+
+    }
+
+
+
+    .auth-field {
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 6px;
+
+    }
+
+
+
+    .auth-label {
+
+      font-size: 0.76rem;
+
+      font-weight: 900;
+
+      letter-spacing: 0.8px;
+
+      color: var(--primary);
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+    }
+
+
+
+    .auth-label span.hint {
+
+      color: var(--muted);
+
+      font-weight: 600;
+
+      font-size: 0.72rem;
+
+    }
+
+
+
+    .terminal-input {
+
+      width: 100%;
+
+      box-sizing: border-box;
+
+      background: var(--bg);
+
+      border: 1.5px solid var(--border);
+
+      border-radius: 2px;
+
+      color: var(--text);
+
+      padding: 12px 14px;
+
+      font-size: 0.96rem;
+
+      font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace, sans-serif;
+
+      letter-spacing: 0.5px;
+
+      outline: none;
+
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+    }
+
+
+
+    .terminal-input::placeholder {
+
+      color: var(--muted);
+
+      opacity: 0.55;
+
+      font-family: inherit;
+
+      font-size: 0.86rem;
+
+    }
+
+
+
+    .terminal-input:focus {
+
+      border-color: var(--primary);
+
+      box-shadow: 0 0 0 3px rgba(229, 169, 60, 0.18);
+
+    }
+
+    body.blueprint-mode .terminal-input:focus {
+
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+
+    }
+
+
+
+    .terminal-submit-btn {
+
+      width: 100%;
+
+      padding: 13px 18px;
+
+      background: var(--primary);
+
+      color: #111215;
+
+      border: none;
+
+      border-radius: 2px;
+
+      font-family: inherit;
+
+      font-size: 0.95rem;
+
+      font-weight: 900;
+
+      letter-spacing: 1px;
+
+      cursor: pointer;
+
+      transition: transform 0.15s ease, filter 0.15s ease;
+
+    }
+
+    body.blueprint-mode .terminal-submit-btn {
+
+      color: #ffffff;
+
+    }
+
+    .terminal-submit-btn:hover:not(:disabled) {
+
+      filter: brightness(1.08);
+
+      transform: translateY(-1px);
+
+    }
+
+    .terminal-submit-btn:disabled {
+
+      opacity: 0.65;
+
+      cursor: wait;
+
+    }
+
+
+
+    .terminal-status-msg {
+
+      margin-top: 14px;
+
+      padding: 10px 12px;
+
+      border-radius: 2px;
+
+      font-size: 0.84rem;
+
+      font-weight: 700;
+
+      text-align: center;
+
+      display: none;
+
+      background: var(--bg);
+
+      border: 1px solid var(--border);
+
+    }
+
+
+
+    .terminal-footer-note {
+
+      margin-top: 18px;
+
+      padding-top: 12px;
+
+      border-top: 1px solid var(--border);
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: center;
+
+      font-size: 0.74rem;
+
+      color: var(--muted);
+
+    }
+
+  </style>
+
+<link rel="stylesheet" href="officer-admin.css?v=roles-1"><script src="admin-session.js?v=roles-1" defer></script><script src="admin-editor.js?v=roles-1" defer></script><script src="admin-members.js?v=roles-1" defer></script><script src="admin-roles.js?v=roles-1" defer></script><script src="login-workspace.js?v=roles-1" defer></script></head>
+
+<body>
+
+  <canvas id="circuit-canvas"></canvas>
+
+
+
+  <header>
 
     <a href="index.html" class="brand">
 
@@ -49,8 +397,218 @@
 
       <button class="mode-btn" id="blueprint-toggle">切換製圖紙模式</button>
 
-    <a href="login.html" class="mobile-account-link active">登入／社員專區 →</a>
+    <a href="login.html" class="mobile-account-link active">登入</a>
     </nav>
 
-  </header><main><div class="sec-header"><span class="sec-code">[LOGIN]</span><h1>登入與社員專區</h1></div><p style="margin-bottom:24px;color:var(--muted)">請選擇你要使用的登入方式。</p><div class="grid"><section class="mech-card"><h2>社員登入</h2><p>使用社團提供的學號與密碼，查看社員專屬公告及下載教材。</p><a class="btn-primary" href="member.html">使用學號密碼登入 →</a></section><section class="mech-card"><h2>管理員登入</h2><p>使用社團 Google 帳號 1041@tkueca.org，管理社課、公告、活動及教材。</p><a class="btn-outline" href="admin.html">使用社團 Google 帳號登入 →</a></section></div><p style="margin-top:28px">尚未開通社員帳號或忘記密碼，請<a href="https://www.instagram.com/tku_fnt" target="_blank" rel="noopener noreferrer">聯絡社團幹部</a>。</p></main><footer>淡江大學機器人研究社 · <a href="index.html">回官網首頁</a></footer><script src="announcement-tools.js?v=attachments-2"></script>
-<script src="script.js?v=attachments-2"></script></body></html>
+  </header>
+
+
+
+  <main id="login-main">
+
+<div class="sec-header"><span class="sec-code">[ACCOUNT]</span><h2>登入</h2></div><p style="color:var(--muted);margin-bottom:20px;">歡迎所有對機器人、實作與科技有興趣的朋友。公開公告、社課紀錄與資源都能直接瀏覽；登入後依帳號權限提供功能。<a href="resources.html">瀏覽公開資源 →</a></p>
+
+    <div id="member-zone" class="zone-panel active">
+
+      <div id="member-lock-screen" class="terminal-auth-card">
+
+        <div class="terminal-header">
+
+          <div class="terminal-shield">🔐</div>
+
+          <div class="hud-tag" style="margin-bottom: 8px;">SECURITY GATE // MEMBER ONLY</div>
+
+          <h3 class="terminal-title">登入</h3>
+
+          <p class="terminal-sub">
+
+            使用學號密碼或 Google 驗證；系統會確認帳號可使用的功能。<br>
+
+            請輸入你的<strong>淡江學號</strong>與<strong>社員專屬密碼</strong>登入，請勿使用學校入口網站密碼。
+
+          </p>
+
+        </div>
+
+
+
+        <form id="member-auth-form">
+
+          <div class="auth-field-group">
+
+            <div class="auth-field">
+
+              <label for="member-id-input" class="auth-label">
+
+                <span>STUDENT ID // 社員學號</span>
+
+                <span class="hint">9 碼學號</span>
+
+              </label>
+
+              <input
+
+                type="text"
+
+                id="member-id-input"
+
+                class="terminal-input"
+
+                placeholder="例如：411000001" inputmode="numeric" pattern="[0-9]{9}" maxlength="9"
+
+                required
+
+                autocomplete="username"
+
+              >
+
+            </div>
+
+
+
+            <div class="auth-field">
+
+              <label for="member-pass-input" class="auth-label">
+
+                <span>ACCESS KEY // 專屬密碼</span>
+
+                <span class="hint">區分大小寫</span>
+
+              </label>
+
+              <input
+
+                type="password"
+
+                id="member-pass-input"
+
+                class="terminal-input"
+
+                placeholder="請輸入社員密碼..." maxlength="256"
+
+                required
+
+                autocomplete="current-password"
+
+              >
+
+            </div>
+
+          </div>
+
+
+
+          <button type="submit" id="member-login-btn" class="terminal-submit-btn">
+
+            登入
+
+          </button>
+
+        </form>
+
+
+
+        <p style="text-align:center;margin-top:20px"><a class="btn-outline" href="admin.html?signin=google">使用 Google 繼續 →</a></p><p class="terminal-sub">社員與幹部都使用自己的學號登入，系統會確認身分。Google 入口供社團最高管理與帳號救援。</p><div id="auth-error-msg" class="terminal-status-msg"></div>
+
+
+
+        <div class="terminal-footer-note">
+
+          <span>忘記密碼或尚未開通權限？</span>
+
+          <a href="https://www.instagram.com/tku_fnt" target="_blank" rel="noopener noreferrer" style="color: var(--primary); font-weight: 800; text-decoration: none;">
+
+            私訊幹部 IG ↗
+
+          </a>
+
+        </div>
+
+      </div>
+
+
+
+      <!-- Private resources are delivered only by the authenticated API. -->
+
+      <div id="member-unlocked-content" style="display: none;"><button id="officer-open-admin" type="button" class="mode-btn" hidden>開啟幹部管理</button>
+
+        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:20px;">
+
+          <span id="member-welcome-tag" class="hud-tag">社員已登入</span>
+
+          <button class="mode-btn" id="member-logout-btn">登出</button>
+
+        </div>
+
+        <section aria-labelledby="member-announcements-heading" style="margin-bottom:36px;">
+
+          <div class="sec-header"><span class="sec-code">[MEMBER NEWS]</span><h2 id="member-announcements-heading">社員專屬公告</h2></div>
+
+          <div id="member-announcement-list" class="grid" aria-live="polite"></div>
+
+          <button type="button" id="member-announcements-refresh" class="mode-btn" style="margin-top:14px;">重新整理公告</button>
+
+        </section>
+
+        <div class="sec-header"><span class="sec-code">[COURSEWARE]</span><h2>社員教材下載</h2></div>
+
+        <p style="color:var(--muted);margin-bottom:20px;">登入有效時間為 30 分鐘。下載會記錄學號、時間、教材版本與處理結果，供社團教材管理使用。</p>
+
+        <div id="member-resource-list" class="grid"></div>
+
+      </div>
+
+    </div>
+
+  </main><section id="officer-admin" hidden aria-label="幹部內容管理"><div class="admin-header"><h1>社團內容管理</h1><p>社課、公告、活動、教材與社員帳號，在官網裡管理。</p><small id="identity">管理員尚未登入</small><nav class="admin-links"><button id="officer-member-view" type="button">查看社員公告與教材</button><a href="index.html">官網首頁</a><a href="member.html">社員專區</a><a href="login.html">登入入口</a><button id="admin-logout" type="button" hidden>登出管理員</button></nav></div><div class="admin-main"><div id="admin-auth-status" role="status" aria-live="polite"></div><section class="panel" id="admin-login"><h2>內容管理</h2><p>請使用社團 Google 帳號 <strong>1041@tkueca.org</strong> 驗證身分，完成後返回此頁進行編輯。</p><button class="primary" id="google-login" type="button">使用社團 Google 帳號登入</button><p>社員與幹部請使用 <a href="login.html">統一登入</a>，系統會依帳號顯示功能。</p><p>管理員登入有效三十分鐘；登出或重新整理後需要重新驗證。</p></section><section id="admin-workspace" hidden><div id="status" role="status" aria-live="polite">正在載入資料…</div><nav id="tabs" aria-label="內容類別"></nav>
+<section id="members-panel" hidden>
+  <h2>社員管理</h2><p>新增社員帳號，或選擇既有社員重設密碼。請先核對社員身分。</p>
+  <p id="members-status" role="status" aria-live="polite"></p>
+  <div class="layout"><aside class="panel">
+    <div class="actions"><button id="member-admin-new" type="button">＋ 新增社員</button><button id="member-admin-reload" type="button">重新載入名單</button></div>
+    <label for="member-search">搜尋學號或姓名</label><input id="member-search" type="search" maxlength="80" autocomplete="off"><p id="member-count"></p><div id="member-admin-list"></div>
+  </aside><section class="panel">
+    <p>名單不會顯示原密碼。重設後，該社員原有的登入會失效。</p>
+    <form id="member-admin-form" autocomplete="off" hidden>
+      <h3 id="member-admin-heading">新增社員</h3>
+      <label for="member-admin-id">社員學號（9 碼）*</label><input id="member-admin-id" type="text" inputmode="numeric" pattern="[0-9]{9}" minlength="9" maxlength="9" required autocomplete="off">
+      <label for="member-admin-name">姓名 *</label><input id="member-admin-name" maxlength="80" required autocomplete="off">
+      <p id="member-current-state" class="note"></p>
+      <label for="member-new-password">新密碼 *</label><input id="member-new-password" type="password" minlength="12" maxlength="128" required autocomplete="new-password" aria-describedby="member-password-help">
+      <p id="member-password-help"><small>12–128 個字元，前後不可有空白。請設定社員專用密碼，勿使用學校入口網站密碼。</small></p>
+      <label for="member-confirm-password">再次輸入新密碼 *</label><input id="member-confirm-password" type="password" minlength="12" maxlength="128" required autocomplete="new-password">
+      <label class="member-confirm"><input id="member-confirm-operation" type="checkbox" required><span id="member-confirm-text">確認已核對社員身分。</span></label>
+      <div class="actions"><button id="member-admin-submit" type="submit" class="primary">新增並開通社員</button></div>
+      <p><small>送出後會清空密碼欄。管理操作會記錄於私人試算表 MemberAdminLogs，紀錄不含密碼。</small></p>
+    </form>
+<form id="member-role-form" hidden><h3>社員身分與權限</h3><p id="role-account"></p><label for="member-role">身分</label><select id="member-role"><option value="member">社員</option><option value="officer">幹部</option></select><p><small>幹部可管理公告、社課、活動與教材；只有社團 Google 最高管理員能管理帳號及身分。</small></p><label class="member-confirm"><input id="role-confirm" type="checkbox" required><span>確認變更此社員身分；撤權會使原有管理登入失效。</span></label><button class="primary" type="submit">儲存身分設定</button><p id="role-status" role="status" aria-live="polite"></p></form>
+  </section></div>
+</section>
+
+<div class="layout" id="content-layout"><aside class="panel"><button id="add" type="button">＋ 新增內容</button> <button id="reload" type="button">重新載入</button><div id="list"></div></aside>
+<section class="panel"><div id="empty">選擇左側內容，或新增一筆。</div>
+<form id="editor" hidden><h2 id="heading">編輯內容</h2><label for="title">標題 *</label><input id="title" maxlength="300" required>
+<div class="row"><div><label for="statusField">顯示狀態</label><select id="statusField"><option>顯示</option><option>置頂</option><option>隱藏</option></select></div><div id="orderWrap"><label for="order">排序（數字越小越前面）</label><input id="order" type="number" min="1" max="9999" required></div></div>
+<div class="row"><div id="dateWrap"><label for="date">日期（未確定可留白）</label><input id="date" type="date"></div><div id="endWrap"><label for="endDate">結束日期</label><input id="endDate" type="date"></div></div>
+<div class="row" id="courseWrap"><div><label for="group">學期與課表分類 *</label><input id="group" maxlength="80" list="groups" placeholder="例如：114-2 歷屆"><small>沿用「學年度-學期 分類」格式。補登舊課請選／輸入例如 114-2 歷屆；當期與規劃資料維持原分類。</small><datalist id="groups"><option value="115-2 規劃"><option value="115-1 當期"><option value="115-1 歷屆"></datalist></div><div><label for="week">週次／場次</label><input id="week" maxlength="30"></div></div>
+<div class="row" id="timePlace"><div><div id="timeTextWrap"><label for="time">時間</label><input id="time" maxlength="100" placeholder="例如 19:00–21:30"></div><div id="courseTimeWrap" hidden><div class="row"><div><label for="courseStartTime">開始時間（台灣時間）</label><input id="courseStartTime" type="time" step="60"></div><div><label for="courseEndTime">結束時間（台灣時間）</label><input id="courseEndTime" type="time" step="60"></div></div><p id="courseTimeHint">尚未確定可留空；結束早於開始視為隔日。</p></div></div><div><label for="place">地點</label><input id="place" maxlength="200"></div></div>
+<div id="tagWrap"><label for="tag">公告分類</label><input id="tag" maxlength="80"></div><div id="labelWrap"><label for="label">課程備註（狀態依日期與時間自動更新）</label><input id="label" maxlength="80" placeholder="例如：社員實作課／全體社員大會"></div>
+<div id="eventWrap"><label for="target">活動對象</label><input id="target" maxlength="300"><label for="fee">費用說明</label><input id="fee" maxlength="200"><label for="url">報名／詳情連結（HTTPS）</label><input id="url" type="url" maxlength="2000"><label for="linkLabel">連結顯示文字</label><input id="linkLabel" maxlength="100"></div>
+<label for="detail">詳細內容</label><textarea id="detail" maxlength="10000"></textarea><div id="materialNote" class="note" hidden>教材先儲存為「隱藏」，再上傳 ZIP 檔，最後改為「顯示」並儲存發布。更換檔案會保留舊版本於私人 Drive。單份上限 8 MB；1 GB 傳送尚未提供。</div>
+<div class="actions"><button class="primary" id="save" type="submit">儲存並發布更新</button><button id="hide" type="button">設為隱藏並儲存</button></div><div class="preview" id="preview" aria-label="內容預覽"></div></form>
+<form id="announcement-upload" hidden><h3>公告附件</h3><p id="announcement-attachment-note"></p><p>先儲存公告，再上傳附件。每則最多 5 份，單份最多 8 MB；撤下附件會保留 Drive 原檔。</p><div id="announcement-file-list"></div><label for="announcement-file">選擇附件</label><input id="announcement-file" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.png,.jpg,.jpeg,.gif,.webp,.zip" required><button type="submit">上傳公告附件</button></form><form id="upload" hidden><h3>教材 ZIP 檔案</h3><p id="fileInfo"></p><input type="hidden" name="id"><input type="hidden" name="revision"><label for="zip">選擇新檔案（ZIP，最多 8 MB）</label><input id="zip" name="file" type="file" accept=".zip,application/zip" required><div class="actions"><button id="uploadBtn" type="submit">上傳／更換教材檔案</button></div></form>
+</section></div><p><small>儲存成功後，網站訪客重新整理即可看到更新。社員專屬公告與教材仍須學號、密碼登入。選「隱藏」即可下架，不會永久刪除檔案。</small></p></section></div></section>
+
+
+
+  <footer>WORKBENCH STATUS: ONLINE // © 2026 淡江大學機器人研究社 (@tku_fnt) · <a href="login.html">登入</a></footer>
+
+  <script src="announcement-tools.js?v=attachments-2"></script>
+<script src="script.js?v=attachments-2"></script>
+
+  <script src="member-auth.js?v=roles-1"></script>
+
+</body>
+
+</html>
+

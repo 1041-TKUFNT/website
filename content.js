@@ -5,7 +5,7 @@
   if (!home && !current && !archive && !events) return;
   function el(tag, text, className) { const node = document.createElement(tag); if (text !== undefined) node.textContent = text; if (className) node.className = className; return node; }
   function visible(rows) { return rows.filter(d => d && typeof d.title === 'string' && ['顯示', '置頂'].includes(d.status)).slice(0, 500); }
-  const statusCells = [];
+  const statusCells = [], archiveStatusCells = [];
   function courseStatus(course, now = new Date()) {
     const date = String(course.date || '');
     const day = new Date(date + 'T00:00:00Z');
@@ -37,10 +37,10 @@
     const start = Date.parse(startDate + 'T00:00:00+08:00'), end = Date.parse(endDate + 'T00:00:00+08:00') + 86400000;
     return now.getTime() < start ? '尚未開始' : now.getTime() >= end ? '已結束' : '進行中（時間待確認）';
   }
-  function updateCourseStatuses() { statusCells.forEach(({ node, course, event }) => { node.textContent = event ? eventStatus(event) : courseStatus(course); }); }
+  function updateCourseStatuses() { [...statusCells, ...archiveStatusCells].forEach(({ node, course, event }) => { node.textContent = event ? eventStatus(event) : courseStatus(course); }); }
   setInterval(updateCourseStatuses, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) updateCourseStatuses(); });
-  function tableCourses(container, courses) {
+  function tableCourses(container, courses, cells = statusCells) {
     if (!container) return;
     container.replaceChildren();
     const groups = [...new Set(courses.map(d => d.group))];
@@ -49,13 +49,50 @@
       ['週次／日期', '課程與說明', '時間', '地點', '狀態／備註'].forEach(t => row.append(el('th', t))); head.append(row);
       courses.filter(d => d.group === group).forEach(d => {
         const tr = el('tr'), title = el('td'); title.append(el('strong', d.title)); if (d.detail) title.append(el('p', d.detail));
-        const state = el('td'), stateText = el('strong', courseStatus(d)); state.append(stateText); statusCells.push({ node: stateText, course: d });
+        const state = el('td'), stateText = el('strong', courseStatus(d)); state.append(stateText); cells.push({ node: stateText, course: d });
         if (d.label && !['規劃中', '即將進行', '尚未開始', '進行中', '已結束', '已完成'].includes(d.label.trim())) state.append(el('p', d.label));
         tr.append(el('td', [d.week ? 'W' + d.week : '', d.date || '日期待公告'].filter(Boolean).join(' · ')), title, el('td', d.time || '待公告'), el('td', d.place || '待公告'), state); body.append(tr);
       });
       table.append(head, body); wrap.append(table); container.append(heading, wrap);
     });
     if (!groups.length) container.textContent = '目前沒有公開的社課資料。';
+  }
+  function archivedCourses(container, courses) {
+    if (!container) return;
+    archiveStatusCells.length = 0;
+    container.replaceChildren();
+    if (!courses.length) { container.textContent = '歷屆課程整理中，之後會依學年度與學期陸續補上。'; return; }
+    const yearOf = d => (String(d.group || '').match(/^(\d{2,3})\s*[-－]\s*[12]/) || [])[1] || '其他';
+    const controls = el('div', undefined, 'archive-controls');
+    const yearLabel = el('label', '學年度 '), year = el('select'), searchLabel = el('label', '搜尋課程 '), search = el('input');
+    year.append(el('option', '全部學年度')); year.children[0].value = '';
+    [...new Set(courses.map(yearOf))].sort((a,b) => (Number(b) || 0) - (Number(a) || 0)).forEach(value => { const option = el('option', value === '其他' ? '其他紀錄' : value + ' 學年度'); option.value = value; year.append(option); });
+    search.type = 'search'; search.placeholder = '課名、主題或學期'; search.maxLength = 100;
+    yearLabel.append(year); searchLabel.append(search); controls.append(yearLabel, searchLabel);
+    const count = el('p'), results = el('div'); count.setAttribute('role', 'status');
+    container.append(controls, count, results);
+    const groups = [...new Set(courses.map(d => String(d.group || '其他歷屆紀錄'))) ].sort((a,b) => {
+      const key = g => { const m = g.match(/^(\d{2,3})\s*[-－]\s*([12])/); return m ? Number(m[1]) * 2 + Number(m[2]) : 0; };
+      return key(b) - key(a) || a.localeCompare(b, 'zh-Hant');
+    });
+    function drawArchive() {
+      results.replaceChildren();
+      archiveStatusCells.length = 0;
+      const query = String(search.value || '').trim().toLocaleLowerCase();
+      const matching = courses.filter(d => (!year.value || yearOf(d) === year.value) && [d.title, d.detail, d.group, d.date].join(' ').toLocaleLowerCase().includes(query));
+      count.textContent = '找到 ' + matching.length + ' 堂課程';
+      groups.forEach(group => {
+        const rows = matching.filter(d => String(d.group || '其他歷屆紀錄') === group);
+        if (!rows.length) return;
+        const section = el('details', undefined, 'archive-semester'), summary = el('summary', group + ' · ' + rows.length + ' 堂'), body = el('div');
+        section.open = Boolean(query || year.value);
+        rows.sort((a,b) => (Number(a.week) || 0) - (Number(b.week) || 0) || String(a.date || '').localeCompare(String(b.date || '')) || (Number(a.order) || 0) - (Number(b.order) || 0));
+        tableCourses(body, rows, archiveStatusCells);
+        section.append(summary, body); results.append(section);
+      });
+      if (!matching.length) results.append(el('p', '沒有符合條件的課程，請更換學年度或搜尋文字。'));
+    }
+    year.addEventListener('change', drawArchive); search.addEventListener('input', drawArchive); drawArchive();
   }
   function render(data) {
     if (!data || data.success !== true || !Array.isArray(data.courses) || !Array.isArray(data.events)) throw new Error('Invalid content');
@@ -68,7 +105,7 @@
       if (!home.childElementCount) home.textContent = '目前沒有公開的社課規劃。';
     }
     tableCourses(current, courses.filter(d => !String(d.group).includes('歷屆')));
-    tableCourses(archive, courses.filter(d => String(d.group).includes('歷屆')));
+    archivedCourses(archive, courses.filter(d => String(d.group).includes('歷屆')));
     if (events) {
       events.replaceChildren(); visible(data.events).forEach(d => {
         const card = el('article', undefined, 'mech-card'), detail = el('p', d.detail || ''); detail.style.whiteSpace = 'pre-wrap';

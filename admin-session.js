@@ -11,6 +11,7 @@
   function end(text='已登出管理介面。'){
     epoch++;session=null;clearTimeout(timer);$('admin-workspace').hidden=true;$('admin-login').hidden=false;$('admin-logout').hidden=true;$('identity').textContent='管理員尚未登入';
     window.dispatchEvent(new Event('admin-session-ended'));note(text);
+    if($('officer-admin')){$('officer-admin').hidden=true;$('login-main').hidden=false;}
   }
   async function send(payload,signal){
     const response=await fetch(API,{method:'POST',body:JSON.stringify(payload),cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal});
@@ -30,7 +31,7 @@
   async function call(name,args){
     if(name==='cmsBootstrap')return (await request('bootstrap')).data;
     if(name==='membersList')return (await request('membersList')).members;
-    if(name==='memberCreate'||name==='memberReset')return await request(name,args[0]);
+    if(name==='memberCreate'||name==='memberReset'||name==='memberRole')return await request(name,args[0]);
     if(name==='announcementRemove')return (await request('attachmentRemove',args[0])).record;
     if(name==='announcementUpload'){
       const payload={...args[0]},file=payload.file;delete payload.file;
@@ -73,7 +74,7 @@
       // Server enforces its absolute expiry. Use elapsed time for the local UI timer,
       // so a different device clock cannot reject an otherwise valid Google login.
       const localExpiresAt=Date.now()+Math.max(0,1800000-(performance.now()-started));
-      session={token:result.token,expiresAt:localExpiresAt};
+      session={token:result.token,expiresAt:localExpiresAt,role:'owner'};
       $('identity').textContent='管理員：'+OWNER;$('admin-login').hidden=true;$('admin-workspace').hidden=false;$('admin-logout').hidden=false;
       timer=setTimeout(()=>end('管理員登入已過期，請重新登入。'),localExpiresAt-Date.now());
       note('社團 Google 帳號已驗證。');readyResolve({owner:OWNER});
@@ -82,6 +83,28 @@
   }
   $('google-login').addEventListener('click',begin);
   $('admin-logout').addEventListener('click',async()=>{const current=session;end();if(current){try{await send({op:'logout',site,token:current.token});}catch(_){note('此頁已登出；伺服器端登入最遲於三十分鐘後失效。');}}});
-  window.FntAdmin=Object.freeze({ready,call,isActive:()=>!!session&&session.expiresAt>Date.now()});
-  if(!site){$('google-login').disabled=true;note('請從正式官網開啟管理介面。',true);}else finish();
+  async function identifyMember(current){
+    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),45000);
+    let result;try{result=await send({op:'memberIdentity',memberToken:current.token},controller.signal);}finally{clearTimeout(timeout);}
+    if(!['member','officer'].includes(result.role))throw new Error('身分資料不正確。');
+    return result;
+  }
+  async function useMemberSession(current){
+    if(!site)throw new Error('請從正式官網登入。');
+    const version=++epoch,controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),45000);
+    let result;try{result=await send({op:'officerExchange',site,memberToken:current.token},controller.signal);}finally{clearTimeout(timeout);}
+    if(version!==epoch)throw new Error('登入狀態已變更。');
+    if(result.role!=='officer'||!/^\d{9}$/.test(result.studentId||'')||!/^[a-f0-9]{64}$/.test(result.token||'')||!Number.isFinite(result.expiresAt)||result.expiresAt<=Date.now())throw new Error('幹部驗證未通過。');
+    session={token:result.token,expiresAt:Math.min(current.expiresAt,result.expiresAt),role:'officer',name:result.name,studentId:result.studentId};
+    $('identity').textContent='幹部：'+result.name+' · '+result.studentId;$('admin-login').hidden=true;$('admin-workspace').hidden=false;$('admin-logout').hidden=false;
+    if($('officer-admin')){$('officer-admin').hidden=false;$('login-main').hidden=true;}
+    clearTimeout(timer);timer=setTimeout(()=>end('登入已逾時，請重新登入。'),Math.max(0,session.expiresAt-Date.now()));
+    readyResolve({role:'officer'});window.dispatchEvent(new Event('admin-session-started'));
+  }
+  window.FntAdmin=Object.freeze({ready,call,identifyMember,useMemberSession,endMemberSession(){if(session?.role==='officer')end();else epoch++;},canManageMembers:()=>session?.role==='owner',isActive:()=>!!session&&session.expiresAt>Date.now()});
+  if(!site){$('google-login').disabled=true;note('請從正式官網開啟管理介面。',true);}
+  else if(new URLSearchParams(location.search).get('signin')==='google'&&!new URLSearchParams(location.hash.slice(1)).has('code')&&!new URLSearchParams(location.hash.slice(1)).has('state')) {
+    history.replaceState(null,'',location.pathname+location.hash);
+    begin();
+  } else finish();
 })();
