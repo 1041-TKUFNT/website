@@ -65,6 +65,7 @@
     const yearOf = d => (String(d.group || '').match(/^(\d{2,3})\s*[-－]\s*[12]/) || [])[1] || '其他';
     const controls = el('div', undefined, 'archive-controls');
     const yearLabel = el('label', '學年度 '), year = el('select'), searchLabel = el('label', '搜尋課程 '), search = el('input');
+    year.setAttribute('aria-label', '學年度'); search.setAttribute('aria-label', '搜尋課程');
     year.append(el('option', '全部學年度')); year.children[0].value = '';
     [...new Set(courses.map(yearOf))].sort((a,b) => (Number(b) || 0) - (Number(a) || 0)).forEach(value => { const option = el('option', value === '其他' ? '其他紀錄' : value + ' 學年度'); option.value = value; year.append(option); });
     search.type = 'search'; search.placeholder = '課名、主題或學期'; search.maxLength = 100;
