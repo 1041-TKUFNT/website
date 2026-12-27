@@ -4,6 +4,19 @@ const $=id=>document.getElementById(id),types={courses:'社課',announcements:'�
 let data=null,type='courses',selected=null,dirty=false,busy=false;
 let courseTimeEdited=false;
 let courseGroupFilter=null;
+const draftCourseGroups=new Set();
+function courseGroupOptions(value){
+  const names=[...new Set([...(data?.courses||[]).map(row=>String(row.group||'')),...draftCourseGroups,value||''].filter(Boolean))];
+  $('group').replaceChildren();const empty=document.createElement('option');empty.value='';empty.textContent='請選擇學期';$('group').append(empty);
+  names.forEach(name=>{const option=document.createElement('option');option.value=name;option.textContent=name;$('group').append(option);});$('group').value=value||'';
+}
+function closeCourseGroupBuilder(){
+  $('course-new-group').hidden=true;['course-new-year','course-new-term','course-new-phase'].forEach(id=>{$(id).disabled=true;});$('course-new-group-status').textContent='';
+}
+function newCourseGroupName(year,term,phase){
+  if(!/^\d{2,3}$/.test(String(year))||Number(year)<10||Number(year)>999||!['1','2'].includes(term)||!['規劃','當期','歷屆'].includes(phase))return null;
+  return Number(year)+'-'+term+' '+phase;
+}
 function courseRows(rows,group){return group?rows.filter(row=>String(row.group||'')===group):rows;}
 function defaultCourseGroup(rows){return String(rows.find(row=>!String(row.group||'').includes('歷屆'))?.group||rows[0]?.group||'');}
 function courseTimeParts(value){const m=String(value||'').trim().match(/^(\d{1,2}):([0-5]\d)\s*[-–—~～至]\s*(\d{1,2}):([0-5]\d)$/);return m&&+m[1]<24&&+m[3]<24?[m[1].padStart(2,'0')+':'+m[2],m[3].padStart(2,'0')+':'+m[4]]:['',''];}
@@ -26,6 +39,7 @@ function renderRecordAudit(record){
   if(!entries.length){const line=document.createElement('li');line.textContent='目前沒有已確認的修改紀錄。';$('record-audit-list').append(line);}
 }
 function draw(){
+  closeCourseGroupBuilder();
   renderRecordAudit(null);
   $('editor').classList.toggle('course-compact',type==='courses');$('editor').classList.toggle('is-new',!selected?.id);
   $('detailWrap').open=type!=='courses';$('previewWrap').open=type!=='courses';$('courseNoteWrap').open=false;
@@ -49,7 +63,8 @@ function draw(){
   }
   rows.forEach(row=>{const b=document.createElement('button'),s=document.createElement('small');b.type='button';b.textContent=row.title;b.className=selected&&selected.id===row.id?'active':'';s.textContent=[row.group,row.status,row.date||'日期未定'].filter(Boolean).join(' · ');b.append(s);if(row.lastEdit){const who=document.createElement('small');who.className='audit-byline';who.textContent='更新：'+(row.lastEdit.name||row.lastEdit.actor)+' · '+row.lastEdit.at;b.append(who);}b.onclick=()=>{if(busy||!leave())return;selected={...row};dirty=false;draw();};$('list').append(b);});
   $('empty').hidden=!!selected;$('editor').hidden=!selected;$('upload').hidden=true;if(!selected)return;
-  $('heading').textContent=(selected.id?'編輯':'新增')+types[type];fields.forEach(key=>{$(key).value=selected[key]??'';});$('statusField').value=selected.status||'隱藏';
+  $('heading').textContent=(selected.id?'編輯':'新增')+types[type];courseGroupOptions(selected.group);fields.forEach(key=>{$(key).value=selected[key]??'';});$('statusField').value=selected.status||'隱藏';
+  $('course-group-note').textContent='選擇既有學期，或按「新增學期」。';
   renderRecordAudit(selected);
   const ann=type==='announcements'||type==='memberAnnouncements',course=type==='courses',event=type==='events',material=type==='materials';
   courseTimeEdited=false;const timed=course||event,timeParts=courseTimeParts(selected.time);$('courseStartTime').value=timeParts[0];$('courseEndTime').value=timeParts[1];$('courseStartTime').disabled=!timed;$('courseEndTime').disabled=!timed;$('courseTimeWrap').hidden=!timed;$('timeTextWrap').hidden=timed;
@@ -65,7 +80,18 @@ function preview(){const v=values();$('preview').textContent='內容預覽\n\n'+
 function saved(record){const index=data[type].findIndex(r=>r.id===record.id);if(index<0)data[type].push(record);else data[type][index]=record;if(type==='courses'&&courseGroupFilter)courseGroupFilter=String(record.group||'');selected=record;dirty=false;draw();status(record.status==='隱藏'?'已儲存，內容目前隱藏。':'儲存成功，正式網站已可讀取更新。');}
 $('editor').addEventListener('input',()=>{dirty=true;preview();});$('editor').addEventListener('change',()=>{dirty=true;preview();});
 ['courseStartTime','courseEndTime'].forEach(id=>{$(id).addEventListener('input',()=>{courseTimeEdited=true;dirty=true;preview();});$(id).addEventListener('change',()=>{courseTimeEdited=true;dirty=true;preview();});});
-$('editor').onsubmit=e=>{e.preventDefault();if(busy)return;if(type==='courses'||type==='events'){const start=$('courseStartTime').value,end=$('courseEndTime').value;if(Boolean(start)!==Boolean(end)){status('請同時選擇開始與結束時間，或兩者都留空。',true);return;}if(start&&start===end){status('開始與結束時間不可相同。',true);return;}}rpc('cmsSaveRecord',[type,values(),selected.id||'',selected.revision||''],saved);};
+$('editor').onsubmit=e=>{e.preventDefault();if(busy)return;if(type==='courses'&&$('course-new-group').hidden===false){status('請先按「建立並套用」或取消新增學期，再儲存社課。',true);return;}if(type==='courses'||type==='events'){const start=$('courseStartTime').value,end=$('courseEndTime').value;if(Boolean(start)!==Boolean(end)){status('請同時選擇開始與結束時間，或兩者都留空。',true);return;}if(start&&start===end){status('開始與結束時間不可相同。',true);return;}}rpc('cmsSaveRecord',[type,values(),selected.id||'',selected.revision||''],saved);};
+$('course-new-group-open').addEventListener('click',()=>{
+  if(busy||type!=='courses')return;const current=String($('group').value||'').match(/^(\d{2,3})-([12]) (規劃|當期|歷屆)$/);
+  $('course-new-year').value=current?current[1]:'';$('course-new-term').value=current?current[2]:'1';$('course-new-phase').value=current?current[3]:'規劃';
+  ['course-new-year','course-new-term','course-new-phase'].forEach(id=>{$(id).disabled=false;});$('course-new-group').hidden=false;$('course-new-year').focus();
+});
+$('course-new-group-cancel').addEventListener('click',closeCourseGroupBuilder);
+$('course-new-group-apply').addEventListener('click',()=>{
+  if(busy||type!=='courses')return;const name=newCourseGroupName($('course-new-year').value,$('course-new-term').value,$('course-new-phase').value);
+  if(!name){$('course-new-group-status').textContent='請輸入 10–999 的學年度，並選擇學期與分類。';return;}
+  draftCourseGroups.add(name);courseGroupOptions(name);dirty=true;closeCourseGroupBuilder();$('course-group-note').textContent='已套用 '+name+'；儲存這堂社課後，學期才會保留。';$('group').focus();preview();
+});
 $('hide').onclick=()=>{$('statusField').value='隱藏';$('editor').requestSubmit();};
 $('add').onclick=()=>{if(busy||!data||!leave())return;const group=type==='courses'?(courseGroupFilter||defaultCourseGroup(data.courses)):'';selected={status:'隱藏',order:Math.max(0,...(type==='courses'?courseRows(data.courses,group):data[type]).map(r=>Number(r.order)||0))+1,group,date:'',title:'',detail:''};dirty=false;draw();$('title').focus();};
 $('course-group-filter').addEventListener('change',()=>{const next=$('course-group-filter').value;if(busy||!leave()){$('course-group-filter').value=courseGroupFilter;return;}courseGroupFilter=next;selected=null;dirty=false;draw();});
@@ -76,3 +102,5 @@ window.addEventListener('beforeunload',e=>{if(dirty||busy||window.FntMembers?.is
 window.addEventListener('admin-session-started',()=>{if(!data)load();});
 window.addEventListener('admin-session-ended',()=>renderRecordAudit(null));
 window.addEventListener('admin-session-ended',()=>{data=null;selected=null;dirty=false;courseTimeEdited=false;$('courseTimeHint').textContent='';setBusy(false);$('list').replaceChildren();$('tabs').replaceChildren();$('editor').reset();$('editor').hidden=true;$('upload').reset();$('upload').hidden=true;$('announcement-upload').reset();$('announcement-upload').hidden=true;$('announcement-file-list').replaceChildren();$('announcement-attachment-note').textContent='';$('status').textContent='';$('preview').textContent='';$('fileInfo').textContent='';$('heading').textContent='編輯內容';$('empty').hidden=false;});
+
+window.addEventListener('admin-session-ended',()=>{draftCourseGroups.clear();closeCourseGroupBuilder();$('group').replaceChildren();});
