@@ -34,6 +34,6 @@
    [['approved','核准報名'],['rejected',r.status==='approved'?'撤回核准':'不通過']].filter(([d])=>r.status!==d).forEach(([decision,text])=>{const b=el('button',text);b.type='button';b.onclick=()=>{if(busy)return;if(dirty){message('請先儲存報名設定，再審核申請。');return;}if(confirm('確認對 '+r.name+'（'+r.studentId+'）執行「'+text+'」？此操作不會自動寄信。'))call('registrationReview',{id:r.id,revision:r.revision,decision});};actions.append(b);});article.append(actions);list.append(article);
   });if(!rows.length)list.append(el('p','目前沒有這堂課的申請。'));
  }
- window.FntRegistrations={show(){panel.hidden=false;if(!data)draw();load();},hide(){panel.hidden=true;},isDirty:()=>dirty,isBusy:()=>busy};
+ window.FntRegistrations={show(){panel.hidden=false;if(!data)draw();load();},hide(){panel.hidden=true;dirty=false;},isDirty:()=>dirty,isBusy:()=>busy};
  window.addEventListener('admin-session-ended',()=>{generation++;data=null;selected='';dirty=false;busy=false;panel.replaceChildren();panel.hidden=true;});
 })();
