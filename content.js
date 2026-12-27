@@ -1,5 +1,8 @@
 (function () {
   'use strict';
+  const semester=window.FntSemester;
+  let latestContent=null,renderedSemester=null;
+  function bucket(course){const phase=semester.phase(course.group);return phase==='unknown'&&String(course.group).includes('歷屆')?'past':phase;}
   const API = 'https://script.google.com/macros/s/AKfycbw3YuxxVYaIeTxjsRYNDSAsITzyfnBwJCwmk4i01exnys6NRI1nHYvcLWMvqApRPUS1hg/exec?action=siteContent';
   const home = document.getElementById('cms-home-courses'), current = document.getElementById('cms-current-courses'), archive = document.getElementById('cms-archive-courses'), events = document.getElementById('cms-events');
   if (!home && !current && !archive && !events) return;
@@ -37,17 +40,17 @@
     const start = Date.parse(startDate + 'T00:00:00+08:00'), end = Date.parse(endDate + 'T00:00:00+08:00') + 86400000;
     return now.getTime() < start ? '尚未開始' : now.getTime() >= end ? '已結束' : '進行中（時間待確認）';
   }
-  function updateCourseStatuses() { [...statusCells, ...archiveStatusCells].forEach(({ node, course, event }) => { node.textContent = event ? eventStatus(event) : courseStatus(course); }); }
+  function updateCourseStatuses() { if(latestContent&&renderedSemester!==semester.key(semester.current())){render(latestContent);return;} [...statusCells, ...archiveStatusCells].forEach(({ node, course, event }) => { node.textContent = event ? eventStatus(event) : courseStatus(course); }); }
   setInterval(updateCourseStatuses, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) updateCourseStatuses(); });
   function tableCourses(container, courses, cells = statusCells) {
     if (!container) return;
     container.replaceChildren();
-    const groups = [...new Set(courses.map(d => d.group))];
+    const groups = [...new Set(courses.map(d => d.group))].sort((a,b)=>{const rank={current:0,future:1,unknown:2,past:3};return rank[semester.phase(a)]-rank[semester.phase(b)]||(semester.phase(a)==='future'?semester.key(a)-semester.key(b):semester.key(b)-semester.key(a));});
     groups.forEach(group => {
-      const heading = el('h3', group), wrap = el('div', undefined, 'table-wrapper'), table = el('table', undefined, 'schedule-table'), head = el('thead'), row = el('tr'), body = el('tbody');
+      const heading = el('h3', semester.label(group)+' · '+semester.badge(group)), wrap = el('div', undefined, 'table-wrapper'), table = el('table', undefined, 'schedule-table'), head = el('thead'), row = el('tr'), body = el('tbody');
       ['週次／日期', '課程與說明', '時間', '地點', '狀態／備註'].forEach(t => row.append(el('th', t))); head.append(row);
-      courses.filter(d => d.group === group).forEach(d => {
+      courses.filter(d => d.group === group).sort((a,b)=>(Number(a.week)||0)-(Number(b.week)||0)||String(a.date||'').localeCompare(String(b.date||''))||(Number(a.order)||0)-(Number(b.order)||0)).forEach(d => {
         const tr = el('tr'), title = el('td'); title.append(el('strong', d.title)); if (d.detail) title.append(el('p', d.detail));
         const state = el('td'), stateText = el('strong', courseStatus(d)); state.append(stateText); cells.push({ node: stateText, course: d });
         if (d.label && !['規劃中', '即將進行', '尚未開始', '進行中', '已結束', '已完成'].includes(d.label.trim())) state.append(el('p', d.label));
@@ -80,12 +83,12 @@
       results.replaceChildren();
       archiveStatusCells.length = 0;
       const query = String(search.value || '').trim().toLocaleLowerCase();
-      const matching = courses.filter(d => (!year.value || yearOf(d) === year.value) && [d.title, d.detail, d.group, d.date].join(' ').toLocaleLowerCase().includes(query));
+      const matching = courses.filter(d => (!year.value || yearOf(d) === year.value) && [d.title, d.detail, d.group, semester.label(d.group), d.date].join(' ').toLocaleLowerCase().includes(query));
       count.textContent = '找到 ' + matching.length + ' 堂課程';
       groups.forEach(group => {
         const rows = matching.filter(d => String(d.group || '其他歷屆紀錄') === group);
         if (!rows.length) return;
-        const section = el('details', undefined, 'archive-semester'), summary = el('summary', group + ' · ' + rows.length + ' 堂'), body = el('div');
+        const section = el('details', undefined, 'archive-semester'), summary = el('summary', semester.label(group) + ' · ' + rows.length + ' 堂'), body = el('div');
         section.open = Boolean(query || year.value);
         rows.sort((a,b) => (Number(a.week) || 0) - (Number(b.week) || 0) || String(a.date || '').localeCompare(String(b.date || '')) || (Number(a.order) || 0) - (Number(b.order) || 0));
         tableCourses(body, rows, archiveStatusCells);
@@ -97,16 +100,20 @@
   }
   function render(data) {
     if (!data || data.success !== true || !Array.isArray(data.courses) || !Array.isArray(data.events)) throw new Error('Invalid content');
-    const courses = visible(data.courses);
+    latestContent=data;renderedSemester=semester.key(semester.current());
+    const courses = semester.publicCourses(visible(data.courses));
     statusCells.length = 0;
     if (home) {
-      home.replaceChildren(); courses.filter(d => !String(d.group).includes('歷屆') && !String(d.group).includes('當期')).forEach(d => {
-        const card = el('article', undefined, 'mech-card'); card.append(el('span', [d.group, d.week ? '第 ' + d.week + ' 週' : '', d.date || '日期待公告'].filter(Boolean).join(' · '), 'module-id'), el('h3', d.title), el('p', d.detail || ''), el('p', [d.time || '時間待公告', d.place || '教室待公告'].join(' · '))); home.append(card);
+      home.replaceChildren();
+      let featured=courses.filter(d=>bucket(d)==='current'&&courseStatus(d)!=='已結束');
+      if(!featured.length){const future=courses.filter(d=>bucket(d)==='future').sort((a,b)=>semester.key(a.group)-semester.key(b.group));featured=future.filter(d=>d.group===future[0]?.group);}
+      featured.forEach(d => {
+        const card = el('article', undefined, 'mech-card'); card.append(el('span', [semester.label(d.group), d.week ? '第 ' + d.week + ' 週' : '', d.date || '日期待公告'].filter(Boolean).join(' · '), 'module-id'), el('h3', d.title), el('p', d.detail || ''), el('p', [d.time || '時間待公告', d.place || '教室待公告'].join(' · '))); home.append(card);
       });
       if (!home.childElementCount) home.textContent = '目前沒有公開的社課規劃。';
     }
-    tableCourses(current, courses.filter(d => !String(d.group).includes('歷屆')));
-    archivedCourses(archive, courses.filter(d => String(d.group).includes('歷屆')));
+    tableCourses(current, courses.filter(d => bucket(d)!=='past'));
+    archivedCourses(archive, courses.filter(d => bucket(d)==='past'));
     if (events) {
       events.replaceChildren(); visible(data.events).forEach(d => {
         const card = el('article', undefined, 'mech-card'), detail = el('p', d.detail || ''); detail.style.whiteSpace = 'pre-wrap';
