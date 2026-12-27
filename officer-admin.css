@@ -5,3 +5,5 @@
 @media(prefers-reduced-motion:reduce){#officer-admin *{transition:none!important}}
 
 #officer-admin{margin:24px auto;max-width:1480px;border-radius:12px;overflow:clip} [hidden]{display:none!important}
+
+#officer-admin .record-audit{background:#f7f8f3;border:1px solid #e3e7db;border-radius:8px;padding:14px 16px;margin:0 0 24px;font-size:12px;color:#64715a}#officer-admin .record-audit p{margin:0 0 8px;overflow-wrap:anywhere}#officer-admin .record-audit summary{cursor:pointer;font-size:11px;color:#7c886f}#officer-admin .record-audit ol{padding-left:20px;line-height:1.9;margin-bottom:0}#officer-admin .record-audit li{padding:4px 0;overflow-wrap:anywhere}#officer-admin #list .audit-byline{color:#8a784f;font-size:10px}

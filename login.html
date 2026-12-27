@@ -358,7 +358,7 @@
 
   </style>
 
-<link rel="stylesheet" href="officer-admin.css?v=studio-1"><script src="admin-session.js?v=roles-1" defer></script><script src="admin-editor.js?v=roles-1" defer></script><script src="admin-members.js?v=roles-1" defer></script><script src="admin-roles.js?v=roles-1" defer></script><script src="login-workspace.js?v=roles-1" defer></script></head>
+<link rel="stylesheet" href="officer-admin.css?v=studio-2"><script src="admin-session.js?v=roles-1" defer></script><script src="admin-editor.js?v=audit-1" defer></script><script src="admin-members.js?v=roles-1" defer></script><script src="admin-roles.js?v=roles-1" defer></script><script src="login-workspace.js?v=roles-1" defer></script></head>
 
 <body>
 
@@ -587,7 +587,7 @@
 
 <div class="layout" id="content-layout"><aside class="panel"><button id="add" type="button">＋ 新增內容</button> <button id="reload" type="button">重新載入</button><div id="list"></div></aside>
 <section class="panel"><div id="empty">選擇左側內容，或新增一筆。</div>
-<form id="editor" hidden><h2 id="heading">編輯內容</h2><label for="title">標題 *</label><input id="title" maxlength="300" required>
+<form id="editor" hidden><h2 id="heading">編輯內容</h2><section id="record-audit" class="record-audit" hidden aria-label="更新者與修改紀錄"><p id="record-last-edit"></p><details><summary>最近十次修改</summary><ol id="record-audit-list"></ol></details></section><label for="title">標題 *</label><input id="title" maxlength="300" required>
 <div class="row"><div><label for="statusField">顯示狀態</label><select id="statusField"><option>顯示</option><option>置頂</option><option>隱藏</option></select></div><div id="orderWrap"><label for="order">排序（數字越小越前面）</label><input id="order" type="number" min="1" max="9999" required></div></div>
 <div class="row"><div id="dateWrap"><label for="date">日期（未確定可留白）</label><input id="date" type="date"></div><div id="endWrap"><label for="endDate">結束日期</label><input id="endDate" type="date"></div></div>
 <div class="row" id="courseWrap"><div><label for="group">學期與課表分類 *</label><input id="group" maxlength="80" list="groups" placeholder="例如：114-2 歷屆"><small>沿用「學年度-學期 分類」格式。補登舊課請選／輸入例如 114-2 歷屆；當期與規劃資料維持原分類。</small><datalist id="groups"><option value="115-2 規劃"><option value="115-1 當期"><option value="115-1 歷屆"></datalist></div><div><label for="week">週次／場次</label><input id="week" maxlength="30"></div></div>

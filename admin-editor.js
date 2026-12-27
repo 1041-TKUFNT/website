@@ -11,7 +11,19 @@ function setBusy(value){busy=value;document.querySelectorAll('#admin-workspace b
 function rpc(name,args,success){setBusy(true);window.FntAdmin.call(name,args).then(result=>{setBusy(false);if(window.FntAdmin.isActive())success(result);}).catch(error=>{setBusy(false);status(error.message||'更新失敗，請重試。',true);});}
 function load(){if(busy)return;rpc('cmsBootstrap',[],result=>{data=result;dirty=false;selected=null;$('identity').textContent=data.actor?.role==='officer'?'幹部：'+data.actor.name+' · '+data.actor.studentId:'最高管理員：'+data.owner;draw();status('資料已載入。');});}
 function leave(){if(window.FntMembers?.isBusy())return false;return !(dirty||window.FntMembers?.isDirty())||confirm('目前有尚未儲存的變更，要放棄這些變更嗎？');}
+function auditPerson(entry){return String(entry.name||entry.actor||'未提供姓名')+(entry.name&&entry.actor&&entry.name!==entry.actor?'（'+entry.actor+'）':'');}
+function renderRecordAudit(record){
+  $('record-audit-list').replaceChildren();$('record-audit').hidden=!record;
+  if(!record){$('record-last-edit').textContent='';return;}
+  const last=record.lastEdit;
+  $('record-last-edit').textContent=!record.id?'儲存後，系統會自動記錄你的登入身分與時間。':last?'最後更新：'+auditPerson(last)+' · '+last.at+'（台灣時間）':'尚無可核對的更新者紀錄；之後從後台儲存會自動記錄。';
+  const operations={save:'儲存內容',upload:'更換教材檔案',attachmentUpload:'上傳公告附件',attachmentRemove:'撤下公告附件'};
+  const entries=Array.isArray(record.auditHistory)?record.auditHistory:[];
+  entries.slice(0,10).forEach(entry=>{const line=document.createElement('li');line.textContent=entry.at+' · '+auditPerson(entry)+' · '+(operations[entry.operation]||'更新內容');$('record-audit-list').append(line);});
+  if(!entries.length){const line=document.createElement('li');line.textContent='目前沒有已確認的修改紀錄。';$('record-audit-list').append(line);}
+}
 function draw(){
+  renderRecordAudit(null);
   $('announcement-upload').hidden=true;$('announcement-file').value='';$('announcement-file-list').replaceChildren();
   if(type==='members'&&!window.FntAdmin.canManageMembers())type='courses';
   $('tabs').replaceChildren();Object.keys(types).filter(key=>key!=='members'||window.FntAdmin.canManageMembers()).forEach(key=>{const b=document.createElement('button');b.type='button';b.textContent=types[key];b.className=key===type?'active':'';b.onclick=()=>{if(busy||!leave())return;type=key;selected=null;dirty=false;draw();};$('tabs').append(b);});
@@ -19,9 +31,10 @@ function draw(){
   if(type==='members'){window.FntMembers.show();return;}
   window.FntMembers?.hide();
   $('list').replaceChildren();const rows=[...data[type]].sort((a,b)=>(a.order||0)-(b.order||0));
-  rows.forEach(row=>{const b=document.createElement('button'),s=document.createElement('small');b.type='button';b.textContent=row.title;b.className=selected&&selected.id===row.id?'active':'';s.textContent=[row.group,row.status,row.date||'日期未定'].filter(Boolean).join(' · ');b.append(s);b.onclick=()=>{if(busy||!leave())return;selected={...row};dirty=false;draw();};$('list').append(b);});
+  rows.forEach(row=>{const b=document.createElement('button'),s=document.createElement('small');b.type='button';b.textContent=row.title;b.className=selected&&selected.id===row.id?'active':'';s.textContent=[row.group,row.status,row.date||'日期未定'].filter(Boolean).join(' · ');b.append(s);if(row.lastEdit){const who=document.createElement('small');who.className='audit-byline';who.textContent='更新：'+(row.lastEdit.name||row.lastEdit.actor)+' · '+row.lastEdit.at;b.append(who);}b.onclick=()=>{if(busy||!leave())return;selected={...row};dirty=false;draw();};$('list').append(b);});
   $('empty').hidden=!!selected;$('editor').hidden=!selected;$('upload').hidden=true;if(!selected)return;
   $('heading').textContent=(selected.id?'編輯':'新增')+types[type];fields.forEach(key=>{$(key).value=selected[key]??'';});$('statusField').value=selected.status||'隱藏';
+  renderRecordAudit(selected);
   const ann=type==='announcements'||type==='memberAnnouncements',course=type==='courses',event=type==='events',material=type==='materials';
   courseTimeEdited=false;const timed=course||event,timeParts=courseTimeParts(selected.time);$('courseStartTime').value=timeParts[0];$('courseEndTime').value=timeParts[1];$('courseStartTime').disabled=!timed;$('courseEndTime').disabled=!timed;$('courseTimeWrap').hidden=!timed;$('timeTextWrap').hidden=timed;
   $('courseTimeHint').textContent=timed&&selected.time&&!timeParts[0]?'原時間：'+selected.time+'。未重新選擇時會保留原內容；選開始及結束時間即可更新。':'尚未確定可留空；結束早於開始視為隔日。';
@@ -44,4 +57,5 @@ $('upload').onsubmit=e=>{e.preventDefault();if(busy)return;if(dirty){status('請
 $('announcement-upload').onsubmit=e=>{e.preventDefault();if(busy||!selected?.id)return;if(dirty){status('請先儲存公告文字，再上傳附件。',true);return;}const file=$('announcement-file').files[0];if(!file||file.size<1||file.size>8*1024*1024||! /\.(pdf|docx?|xlsx?|pptx?|png|jpe?g|gif|webp|zip)$/i.test(file.name)){status('請選擇 8 MB 以內的 PDF、Office 文件、圖片或 ZIP。',true);return;}rpc('announcementUpload',[{type,id:selected.id,revision:selected.revision,attachmentRevision:selected.attachmentRevision,file}],saved);};
 window.addEventListener('beforeunload',e=>{if(dirty||busy||window.FntMembers?.isDirty()||window.FntMembers?.isBusy()){e.preventDefault();e.returnValue='';}});window.FntAdmin.ready.then(load);
 window.addEventListener('admin-session-started',()=>{if(!data)load();});
+window.addEventListener('admin-session-ended',()=>renderRecordAudit(null));
 window.addEventListener('admin-session-ended',()=>{data=null;selected=null;dirty=false;courseTimeEdited=false;$('courseTimeHint').textContent='';setBusy(false);$('list').replaceChildren();$('tabs').replaceChildren();$('editor').reset();$('editor').hidden=true;$('upload').reset();$('upload').hidden=true;$('announcement-upload').reset();$('announcement-upload').hidden=true;$('announcement-file-list').replaceChildren();$('announcement-attachment-note').textContent='';$('status').textContent='';$('preview').textContent='';$('fileInfo').textContent='';$('heading').textContent='編輯內容';$('empty').hidden=false;});
