@@ -661,7 +661,7 @@
         #fnt-pet-widget { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
         .fnt-pet-btn { width: 58px; height: 58px; }
         .fnt-pet-btn svg { width: 56px; height: 56px; }
-        .fnt-chat-box { bottom: 68px; width: calc(100vw - 24px); max-width: calc(100vw - 24px); max-height: calc(100dvh - 100px); }
+        .fnt-chat-box { bottom: 68px; width: calc(100vw - 40px); max-width: calc(100vw - 40px); max-height: calc(100dvh - 100px); }
         .fnt-chat-header { font-size: 13px; padding: 8px 10px; }
         .fnt-chat-messages { flex-basis: 230px; }
         .fnt-quick-pills { gap: 5px; padding: 6px 10px; }
@@ -700,7 +700,7 @@
           <input type="text" class="fnt-chat-input" id="fnt-chat-input" placeholder="直接輸入問題，可以接著追問…" autocomplete="off">
           <button type="submit" class="fnt-chat-send">送出</button>
         </form>
-        <nav class="fnt-chat-links" aria-label="官網參考資訊"><a href="schedule.html">社課與報名</a><a href="faq.html">入社資訊</a><a href="camp.html">活動</a><a href="https://www.instagram.com/tku_fnt" target="_blank" rel="noopener noreferrer">聯絡幹部 ↗</a></nav>
+        <div class="fnt-chat-links" role="navigation" aria-label="官網參考資訊"><a href="schedule.html">社課與報名</a><a href="faq.html">入社資訊</a><a href="camp.html">活動</a><a href="https://www.instagram.com/tku_fnt" target="_blank" rel="noopener noreferrer">聯絡幹部 ↗</a></div>
       </div>
 
       <button type="button" class="fnt-pet-btn" id="fnt-pet-toggle" aria-label="開啟社團 AI 助手">
