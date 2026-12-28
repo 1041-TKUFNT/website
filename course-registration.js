@@ -12,13 +12,16 @@
    if(!rows.length){status.textContent='目前沒有開放非社員報名的社課。';return;}
    const label=el('label','報名社課'),select=el('select');select.required=true;select.append(new Option('請選擇社課',''));rows.forEach(c=>{const o=new Option(c.title+' · '+c.date+(c.unavailable?'（'+c.unavailable+'）':''),c.id);o.disabled=!!c.unavailable;select.append(o);});label.append(select);host.append(label);
    const form=el('form');form.hidden=true;form.className='registration-form';host.append(form);
-   const detail=el('p');form.append(detail);
-   const inputs={};[['name','姓名','text',80],['studentId','學號（9 碼）','text',9],['email','Email（接收審核結果通知）','email',254]].forEach(([key,text,type,max])=>{const l=el('label',text),i=el('input');i.name=key;i.type=type;i.required=true;i.maxLength=max;i.autocomplete=key==='name'?'name':key==='email'?'email':'off';if(key==='studentId'){i.pattern='[0-9]{9}';i.inputMode='numeric';}l.append(i);form.append(l);inputs[key]=i;});
+   const detail=el('p');detail.className='registration-course-detail';form.append(detail);
+   const fieldGrid=el('div');fieldGrid.className='registration-fields';form.append(fieldGrid);
+   const inputs={};[['name','姓名','text',80],['studentId','學號（9 碼）','text',9],['email','Email（接收審核結果通知）','email',254]].forEach(([key,text,type,max])=>{const l=el('label',text),i=el('input');i.name=key;i.type=type;i.required=true;i.maxLength=max;i.autocomplete=key==='name'?'name':key==='email'?'email':'off';if(key==='studentId'){i.pattern='[0-9]{9}';i.inputMode='numeric';}if(key==='email')l.className='registration-field-wide';l.append(i);fieldGrid.append(l);inputs[key]=i;});
    const honey=el('input');honey.name='website';honey.type='text';honey.tabIndex=-1;honey.autocomplete='off';honey.className='registration-trap';honey.setAttribute('aria-hidden','true');form.append(honey);
-   const privacy=el('p','資料用途：社課報名審核、聯繫及寄送審核結果通知，僅供社團授權幹部查閱。不提供則無法受理申請。需更正、取消申請或詢問資料處理，請私訊官方 IG @tku_fnt。Email 與學號為自行填寫，並未驗證身分；不會自動建立社員帳號或開放私人教材。');privacy.className='registration-privacy';form.append(privacy);
-   const consentLabel=el('label'),consent=el('input');consent.type='checkbox';consent.required=true;consentLabel.className='registration-consent';consentLabel.append(consent,document.createTextNode('我已閱讀上述告知，並同意社團為報名審核及聯繫處理本次資料。'));form.append(consentLabel);
-   const q=el('label','驗證題'),answer=el('input');answer.type='text';answer.inputMode='numeric';answer.pattern='[0-9]{1,2}';answer.required=true;answer.maxLength=2;q.append(answer);form.append(q);
-   const refresh=el('button','取得／更新驗證題');refresh.type='button';form.append(refresh);
+   const privacyWrap=el('details'),privacySummary=el('summary','資料使用說明（請先閱讀）');privacyWrap.className='registration-privacy-wrap';
+   const privacy=el('p','資料用途：社課報名審核、聯繫及寄送審核結果通知，僅供社團授權幹部查閱。不提供則無法受理申請。需更正、取消申請或詢問資料處理，請私訊官方 IG @tku_fnt。Email 與學號為自行填寫，並未驗證身分；不會自動建立社員帳號或開放私人教材。');privacy.className='registration-privacy';privacyWrap.append(privacySummary,privacy);form.append(privacyWrap);
+   const consentLabel=el('label'),consent=el('input');consent.type='checkbox';consent.required=true;consentLabel.className='registration-consent';consentLabel.append(consent,document.createTextNode('我已閱讀資料使用說明，同意用於本次報名與通知。'));form.append(consentLabel);
+   const challengeRow=el('div');challengeRow.className='registration-challenge';form.append(challengeRow);
+   const q=el('label','驗證題'),answer=el('input');answer.type='text';answer.inputMode='numeric';answer.pattern='[0-9]{1,2}';answer.required=true;answer.maxLength=2;q.append(answer);challengeRow.append(q);
+   const refresh=el('button','換一題');refresh.type='button';challengeRow.append(refresh);
    const submit=el('button','送出申請（等待審核）');submit.type='submit';submit.disabled=true;form.append(submit);
    const note=el('p');note.setAttribute('role','status');form.append(note);let challengeId='',requestId='',working=false,epoch=0;
    async function challenge(){if(working)return;const version=++epoch,courseId=select.value;submit.disabled=true;refresh.disabled=true;challengeId='';try{const r=await send('registrationChallenge',{courseId});if(version!==epoch)return;challengeId=r.challengeId;q.firstChild.textContent='驗證題：'+r.question;answer.value='';note.textContent='請作答後送出。';submit.disabled=false;}catch(e){if(version===epoch)note.textContent=e.message;}finally{if(version===epoch)refresh.disabled=false;}}

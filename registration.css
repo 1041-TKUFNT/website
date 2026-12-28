@@ -11,3 +11,26 @@
 body.blueprint-mode #nonmember-registration{color-scheme:light}
 body.blueprint-mode #nonmember-registration button[type=submit]{color:#ffffff}
 @media(max-width:700px){#nonmember-registration{padding:14px}#nonmember-registration h2{font-size:18px}}
+
+#nonmember-registration .registration-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
+#nonmember-registration .registration-fields label{min-width:0;margin:8px 0}
+#nonmember-registration .registration-field-wide{grid-column:1/-1}
+#nonmember-registration .registration-course-detail{font-size:12px;line-height:1.65;margin:10px 0 4px;overflow-wrap:anywhere}
+#nonmember-registration .registration-privacy-wrap{margin:6px 0;border-top:1px solid var(--border,#dce2d3);padding-top:6px}
+#nonmember-registration .registration-privacy-wrap summary{cursor:pointer;font-size:13px;line-height:1.7;padding:5px 0}
+#nonmember-registration .registration-privacy{margin:6px 0}
+#nonmember-registration .registration-challenge{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end;margin:8px 0 10px}
+#nonmember-registration .registration-challenge label{margin:0}
+#nonmember-registration .registration-challenge button{margin:0;min-height:44px}
+#nonmember-registration .registration-challenge input{min-height:44px}
+#nonmember-registration .registration-form>button[type=submit]{display:block;width:100%;min-height:46px;margin:10px 0 0}
+#nonmember-registration .registration-form>p[role=status]{font-size:12px;line-height:1.6;margin:8px 0 0;overflow-wrap:anywhere}
+#nonmember-registration .registration-form>p[role=status]:empty{display:none}
+@media(max-width:700px){
+ #nonmember-registration input:not([type=checkbox]),#nonmember-registration select{font-size:16px;min-height:44px}
+ #nonmember-registration .registration-fields{gap:0 10px}
+ #nonmember-registration .registration-consent{font-size:12px;line-height:1.65;margin:8px 0;min-height:44px;align-items:center}
+ #nonmember-registration .registration-consent input{width:18px;height:18px;margin:0}
+ #nonmember-registration .registration-challenge button{font-size:13px;padding:8px 12px}
+ body:has(#nonmember-registration form:not([hidden])) #fnt-pet-widget{display:none!important}
+}
