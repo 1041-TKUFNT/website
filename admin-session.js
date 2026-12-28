@@ -30,7 +30,7 @@
   async function fileBase64(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>{const value=String(reader.result),comma=value.indexOf(',');if(comma<0)reject(new Error('讀取檔案失敗。'));else resolve(value.slice(comma+1));};reader.onerror=()=>reject(new Error('讀取檔案失敗。'));reader.readAsDataURL(file);});}
   async function call(name,args){
     if(name==='cmsBootstrap')return (await request('bootstrap')).data;
-    if(['registrationsList','registrationConfig','registrationReview'].includes(name))return await request(name,args[0]||{});
+    if(['registrationsList','registrationConfig','registrationReview','registrationEmailRetry'].includes(name))return await request(name,args[0]||{});
     if(name==='membersList')return (await request('membersList')).members;
     if(name==='memberCreate'||name==='memberReset'||name==='memberRole')return await request(name,args[0]);
     if(name==='announcementRemove')return (await request('attachmentRemove',args[0])).record;
