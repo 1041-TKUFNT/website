@@ -4,8 +4,8 @@
   let latestContent=null,renderedSemester=null;
   function bucket(course){const phase=semester.phase(course.group);return phase==='unknown'&&String(course.group).includes('歷屆')?'past':phase;}
   const API = 'https://script.google.com/macros/s/AKfycbw3YuxxVYaIeTxjsRYNDSAsITzyfnBwJCwmk4i01exnys6NRI1nHYvcLWMvqApRPUS1hg/exec?action=siteContent';
-  const home = document.getElementById('cms-home-courses'), current = document.getElementById('cms-current-courses'), archive = document.getElementById('cms-archive-courses'), events = document.getElementById('cms-events');
-  if (!home && !current && !archive && !events) return;
+  const home = document.getElementById('cms-home-courses'), current = document.getElementById('cms-current-courses'), archive = document.getElementById('cms-archive-courses'), events = document.getElementById('cms-events'), camps = document.getElementById('cms-camps');
+  if (!home && !current && !archive && !events && !camps) return;
   function el(tag, text, className) { const node = document.createElement(tag); if (text !== undefined) node.textContent = text; if (className) node.className = className; return node; }
   function visible(rows) { return rows.filter(d => d && typeof d.title === 'string' && ['顯示', '置頂'].includes(d.status)).slice(0, 500); }
   const statusCells = [], archiveStatusCells = [];
@@ -114,23 +114,24 @@
     }
     tableCourses(current, courses.filter(d => bucket(d)!=='past'));
     archivedCourses(archive, courses.filter(d => bucket(d)==='past'));
-    if (events) {
-      events.replaceChildren(); visible(data.events).forEach(d => {
+    const combined=[...data.events,...(Array.isArray(data.camps)?data.camps:[])],kind=d=>['event','camp'].includes(d.kind)?d.kind:/營隊|夏令營|冬令營/.test(d.title||'')?'camp':'event';
+    [[events,'event','活動'],[camps,'camp','營隊']].forEach(([target,eventType,noun])=>{if(!target)return;
+      target.replaceChildren(); visible(combined).filter(d=>kind(d)===eventType).forEach(d => {
         const card = el('article', undefined, 'mech-card'), detail = el('p', d.detail || ''); detail.style.whiteSpace = 'pre-wrap';
         card.append(el('h2', d.title), detail);
         const state = el('p'), stateText = el('strong', eventStatus(d)); state.append(el('span', '活動狀態：'), stateText); card.append(state); statusCells.push({ node: stateText, event: d });
         [['活動對象', d.target], ['日期', d.date ? d.date + (d.endDate ? ' 至 ' + d.endDate : '') : '待公告'], ['時間', d.time || '待公告'], ['地點', d.place || '待公告'], ['費用', d.fee || '待公告']].forEach(([label, text]) => card.append(el('p', label + '：' + text)));
         try { const u = new URL(d.url); if (u.protocol === 'https:' && !u.username && !u.password) { const link = el('a', d.linkLabel || '活動詳情／報名 →', 'resource-link-text'); link.href = u.href; link.target = '_blank'; link.rel = 'noopener noreferrer'; card.append(link); } } catch (_) {}
-        events.append(card);
+        target.append(card);
       });
-      if (!events.childElementCount) events.textContent = '目前沒有公開的活動。';
-    }
+      if (!target.childElementCount) target.textContent = '目前沒有公開的'+noun+'，最新消息請留意官方 IG。';
+    });
   }
   let loading = false;
   async function load() {
     if (loading) return;
     loading = true;
-    const targets = [home, current, archive, events].filter(Boolean); targets.forEach(n => { n.textContent = '正在載入最新內容…'; n.setAttribute('aria-busy', 'true'); });
+    const targets = [home, current, archive, events, camps].filter(Boolean); targets.forEach(n => { n.textContent = '正在載入最新內容…'; n.setAttribute('aria-busy', 'true'); });
     try {
       for (let attempt = 0; attempt < 2; attempt++) {
         const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 15000);

@@ -39,6 +39,7 @@
       if(!file||file.size<1||file.size>8*1024*1024)throw new Error('請選擇 8 MB 以內的附件。');
       return (await request('attachmentUpload',{...payload,filename:file.name,base64:await fileBase64(file)})).record;
     }
+    if(name==='cmsTrashRecord')return (await request(args[0].op,args[0])).record;
     if(name==='cmsSaveRecord')return (await request('save',{type:args[0],input:args[1],id:args[2],revision:args[3]})).record;
     if(name==='cmsUploadMaterial'){
       const form=args[0],file=form.elements.file.files[0];

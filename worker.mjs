@@ -5,7 +5,7 @@ const MODEL = '@cf/google/gemma-4-26b-a4b-it';
 const SOURCE_LINKS = [
   { title: '入社與常見問題', url: SITE + '/faq' },
   { title: '社課與非社員報名', url: SITE + '/schedule' },
-  { title: '活動與營隊', url: SITE + '/camp' },
+  { title: '營隊專區', url: SITE + '/camp' },
   { title: '最新公開公告', url: SITE + '/' },
   { title: '官方 IG・聯絡幹部', url: 'https://www.instagram.com/tku_fnt' }
 ];
@@ -52,7 +52,7 @@ async function publicKnowledge(env) {
     const data = {
       faq: value(0) || '入社資訊暫時無法讀取；請私訊官方 IG 確認。',
       courses: visible(value(1)?.courses).map(r => pick(r, ['title', 'date', 'time', 'place', 'group', 'detail'])),
-      events: visible(value(1)?.events).map(r => pick(r, ['title', 'date', 'endDate', 'time', 'place', 'detail'])).slice(0, 15),
+      events: visible([...(value(1)?.events||[]),...(value(1)?.camps||[])]).map(r => pick(r, ['title', 'date', 'endDate', 'time', 'place', 'detail'])).slice(0, 15),
       registration: ok(2) ? (value(2).courses || []).slice(0, 25).map(r => pick(r, ['title', 'date', 'time', 'place', 'capacity', 'deadline'])) : null,
       announcements: ok(3) ? (value(3).announcements || []).slice(0, 8).map(r => pick(r, ['title', 'date', 'detail', 'content'])) : null,
       unavailable: ['入社常見問題', '社課與活動', '即時報名資訊', '公開公告'].filter((_, i) => !ok(i))

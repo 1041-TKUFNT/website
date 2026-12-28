@@ -700,7 +700,7 @@
           <input type="text" class="fnt-chat-input" id="fnt-chat-input" placeholder="直接輸入問題，可以接著追問…" autocomplete="off">
           <button type="submit" class="fnt-chat-send">送出</button>
         </form>
-        <div class="fnt-chat-links" role="navigation" aria-label="官網參考資訊"><a href="schedule.html">社課與報名</a><a href="faq.html">入社資訊</a><a href="camp.html">活動</a><a href="https://www.instagram.com/tku_fnt" target="_blank" rel="noopener noreferrer">聯絡幹部 ↗</a></div>
+        <div class="fnt-chat-links" role="navigation" aria-label="官網參考資訊"><a href="schedule.html">社課與活動</a><a href="faq.html">入社資訊</a><a href="camp.html">營隊</a><a href="https://www.instagram.com/tku_fnt" target="_blank" rel="noopener noreferrer">聯絡幹部 ↗</a></div>
       </div>
 
       <button type="button" class="fnt-pet-btn" id="fnt-pet-toggle" aria-label="開啟社團 AI 助手">
