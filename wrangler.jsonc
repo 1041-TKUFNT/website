@@ -1,0 +1,15 @@
+{
+  "name": "website",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-05",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/assistant"]
+  },
+  "ai": { "binding": "AI" },
+  "ratelimits": [
+    { "name": "CHAT_LIMIT", "namespace_id": "104101", "simple": { "limit": 6, "period": 60 } },
+    { "name": "CHAT_TOTAL", "namespace_id": "104102", "simple": { "limit": 30, "period": 60 } }
+  ]
+}

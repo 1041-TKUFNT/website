@@ -637,37 +637,74 @@
         font-size: 0.82rem;
       }
       body.blueprint-mode .fnt-chat-send { color: #ffffff; }
+      .fnt-chat-box { width: 390px; max-height: min(640px, calc(100dvh - 124px)); color: var(--text); }
+      .fnt-chat-header { gap: 8px; flex-shrink: 0; }
+      .fnt-chat-header > span { margin-right: auto; }
+      .fnt-chat-close { min-width: 36px; min-height: 36px; }
+      .fnt-chat-clear { color: var(--muted); background: transparent; border: 1px solid var(--border); padding: 7px; cursor: pointer; font: inherit; font-size: 12px; }
+      .fnt-chat-messages { flex: 1 1 270px; min-height: 90px; height: auto; overscroll-behavior: contain; }
+      .fnt-msg { white-space: pre-wrap; flex-shrink: 0; }
+      .fnt-quick-pills { flex-shrink: 0; }
+      .fnt-pill { min-height: 34px; }
+      .fnt-chat-note, .fnt-chat-status { padding: 7px 12px; font-size: 11px; line-height: 1.5; color: var(--muted); flex-shrink: 0; }
+      .fnt-chat-note { border-top: 1px solid var(--border); }
+      .fnt-chat-status { font-size: 12px; padding-top: 2px; }
+      .fnt-chat-status:empty { display: none; }
+      .fnt-chat-form { flex-shrink: 0; min-height: 48px; }
+      .fnt-chat-input { min-width: 0; font-size: 16px; }
+      .fnt-chat-input:focus-visible { outline: 2px solid var(--primary); outline-offset: -3px; }
+      .fnt-chat-send { min-width: 64px; min-height: 48px; }
+      .fnt-chat-send:disabled, .fnt-pill:disabled { opacity: .6; cursor: wait; }
+      .fnt-chat-links { display: flex; gap: 12px; flex-wrap: wrap; padding: 8px 12px; font-size: 11px; border-top: 1px solid var(--border); flex-shrink: 0; }
+      .fnt-chat-links a { color: var(--text); text-decoration: underline; }
+      @media (max-width: 700px) {
+        #fnt-pet-widget { right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); }
+        .fnt-pet-btn { width: 58px; height: 58px; }
+        .fnt-pet-btn svg { width: 56px; height: 56px; }
+        .fnt-chat-box { bottom: 68px; width: calc(100vw - 24px); max-width: calc(100vw - 24px); max-height: calc(100dvh - 100px); }
+        .fnt-chat-header { font-size: 13px; padding: 8px 10px; }
+        .fnt-chat-messages { flex-basis: 230px; }
+        .fnt-quick-pills { gap: 5px; padding: 6px 10px; }
+        .fnt-pill { min-height: 36px; font-size: 12px; }
+        .fnt-chat-clear, .fnt-chat-close { min-height: 44px; }
+        .fnt-chat-note { padding: 5px 10px; }
+      }
+      @media (max-height: 500px) { .fnt-quick-pills, .fnt-chat-note, .fnt-chat-links { display: none; } }
+      @media (prefers-reduced-motion: reduce) { .fnt-pet-btn, .fnt-svg-eye, .fnt-svg-beacon { animation: none; } }
     `;
     document.head.appendChild(petStyle);
 
     const widget = document.createElement('div');
     widget.id = 'fnt-pet-widget';
     widget.innerHTML = `
-      <div class="fnt-chat-box" id="fnt-chat-box" role="dialog" aria-label="FNT-BOT 社團小助手">
+      <div class="fnt-chat-box" id="fnt-chat-box" role="dialog" aria-label="FNT-BOT 社團 AI 助手">
         <div class="fnt-chat-header">
-          <span>⚡ FNT-BOT // 社團機甲助理</span>
+          <span>FNT-BOT 社團 AI 助手</span>
+          <button type="button" class="fnt-chat-clear" id="fnt-chat-clear">新對話</button>
           <button type="button" class="fnt-chat-close" id="fnt-chat-close" aria-label="關閉對話">✕</button>
         </div>
         <div class="fnt-chat-messages" id="fnt-chat-messages">
           <div class="fnt-msg bot">
-            系統啟動！我是淡江機器人研究社的機甲助理 <strong>FNT-BOT</strong> ⚡<br>
-            想詢問入社方式、社課時間，或安裝課前開發環境嗎？點下方快捷鍵或直接輸入關鍵字問我吧！
+            嗨！我是社團 AI 助手 FNT-BOT。可以問我入社、社課、活動或非社員報名，也可以接著追問。你想先了解什麼？
           </div>
         </div>
         <div class="fnt-quick-pills" id="fnt-quick-pills">
           <button type="button" class="fnt-pill" data-q="怎麼加入社團？">怎麼入社？</button>
           <button type="button" class="fnt-pill" data-q="零基礎可以參加嗎？">零基礎可以嗎？</button>
-          <button type="button" class="fnt-pill" data-q="社員社課教材在哪裡？">社員教材庫</button>
+          <button type="button" class="fnt-pill" data-q="非社員可以報名社課嗎？">非社員報名</button>
           <button type="button" class="fnt-pill" data-q="怎麼安裝課前開發環境？">環境安裝教學</button>
         </div>
+        <div class="fnt-chat-note">由 Cloudflare AI 回覆；訊息會送至 Cloudflare 處理，請勿輸入密碼或個人資料。</div>
+        <div id="fnt-chat-status" class="fnt-chat-status" role="status" aria-live="polite"></div>
         <form class="fnt-chat-form" id="fnt-chat-form">
-          <input type="text" class="fnt-chat-input" id="fnt-chat-input" placeholder="輸入關鍵字（例如：入社、課表、驅動）..." autocomplete="off">
+          <input type="text" class="fnt-chat-input" id="fnt-chat-input" placeholder="直接輸入問題，可以接著追問…" autocomplete="off">
           <button type="submit" class="fnt-chat-send">送出</button>
         </form>
+        <nav class="fnt-chat-links" aria-label="官網參考資訊"><a href="schedule.html">社課與報名</a><a href="faq.html">入社資訊</a><a href="camp.html">活動</a><a href="https://www.instagram.com/tku_fnt" target="_blank" rel="noopener noreferrer">聯絡幹部 ↗</a></nav>
       </div>
 
-      <button type="button" class="fnt-pet-btn" id="fnt-pet-toggle" aria-label="開啟機器人小助手">
-        <span class="fnt-pet-badge">問我問題</span>
+      <button type="button" class="fnt-pet-btn" id="fnt-pet-toggle" aria-label="開啟社團 AI 助手">
+        <span class="fnt-pet-badge">社團 AI</span>
         <svg width="68" height="68" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
           <line x1="40" y1="16" x2="40" y2="7" stroke="#e5a93c" stroke-width="3" stroke-linecap="round"/>
           <circle class="fnt-svg-beacon" cx="40" cy="6" r="4" fill="#10b981"/>
@@ -691,44 +728,6 @@
     `;
     document.body.appendChild(widget);
 
-    const KNOWLEDGE_BASE = [
-      {
-        keys: ['入社', '加入', '報名', '社費', '費用', '多少錢'],
-        reply: '歡迎加入我們！你可以直接私訊官方 IG <a href="https://www.instagram.com/tku_fnt" target="_blank" rel="noopener noreferrer">@tku_fnt</a> 詢問當學期入社與社費細節，或先到 <a href="faq.html">入社與常見問題</a> 查看完整說明！'
-      },
-      {
-        keys: ['零基礎', '沒寫過', '不會', '新手', '文組', '商管', '非本科'],
-        reply: '完全沒問題！社團超過一半的社員都是零基礎加入的。我們會從認識電阻、焊接 LED 開始帶起，詳情可看 <a href="faq.html">常見問題頁</a>。'
-      },
-      {
-        keys: ['時間', '幾點', '星期', '週三', '週四', '教室', '課表', '行事曆'],
-        reply: '最新課程主題、日期、時間與教室，請看 <a href="schedule.html">社課行事曆</a>。'
-      },
-      {
-        keys: ['安裝', '環境', 'arduino', 'esp32', '驅動', 'ch340', 'port', '連接埠', '燒錄'],
-        reply: '我們準備了超詳細的圖文步驟！請前往 <a href="setup.html">課前開發環境詳細安裝教學</a>，裡面有 Arduino IDE 2.x、ESP32 網址一鍵複製與 CH340 驅動排錯。'
-      },
-      {
-        keys: ['fusion', '雷切', '雷射', '3d', '列印', 'nfc', '晨間', '工作坊', '教材', 'github', '講義', '程式碼', '密碼', '通行碼', '社員', '資料包'],
-        reply: '請前往 <a href="member.html">社員專區</a> 登入查看社員公告與教材；通用工具請看 <a href="resources.html">公開資源與社務</a>。需要開通或忘記密碼時，請聯絡社團幹部，請勿使用學校入口網站密碼。'
-      },
-      {
-        keys: ['借用', '器材', '開發板', '烙鐵', '筆電'],
-        reply: '社員可免費登記借用社辦的 Arduino / ESP32 開發板、感測器與 3D 列印機；如果沒有自己的筆電，社課現場也可以向幹部借用公用筆電實作！'
-      },
-      {
-        keys: ['營隊', '暑期', '高中', '夏令營'],
-        reply: '我們每年都會舉辦機器人暑期營隊，帶大家從零打造專屬機器人專題，最新梯次資訊請參考 <a href="camp.html">暑期營隊專區</a>。'
-      },
-      {
-        keys: ['比賽', '競賽', '專題', '獎金'],
-        reply: '社團會組隊參加全國大專院校機器人與創客競賽，也會補助期末分組專題材料費，可到 <a href="competitions.html">專題與競賽</a> 看看近期賽事倒數！'
-      },
-      {
-        keys: ['ig', 'instagram', '聯絡', '粉專', '找人'],
-        reply: '你可以透過官方 Instagram <a href="https://www.instagram.com/tku_fnt" target="_blank" rel="noopener noreferrer">@tku_fnt</a> 聯絡幹部群，我們通常很快就會回覆！'
-      }
-    ];
 
     const chatBox = document.getElementById('fnt-chat-box');
     const toggleBtn = document.getElementById('fnt-pet-toggle');
@@ -736,57 +735,103 @@
     const form = document.getElementById('fnt-chat-form');
     const input = document.getElementById('fnt-chat-input');
     const messagesEl = document.getElementById('fnt-chat-messages');
-
-    toggleBtn.addEventListener('click', () => {
-      chatBox.classList.toggle('open');
+    const sendBtn = form.querySelector('button');
+    const pills = widget.querySelectorAll('.fnt-pill');
+    const status = document.getElementById('fnt-chat-status');
+    const clearBtn = document.getElementById('fnt-chat-clear');
+    const initial = messagesEl.firstElementChild.cloneNode(true);
+    let history = [], busy = false, controller, generation = 0;
+    const endpoint = location.origin === 'https://1041-tkufnt.github.io'
+      ? 'https://website.1041.workers.dev/api/assistant' : '/api/assistant';
+    toggleBtn.setAttribute('aria-expanded', 'false');
+    toggleBtn.setAttribute('aria-controls', 'fnt-chat-box');
+    messagesEl.setAttribute('role', 'log');
+    messagesEl.setAttribute('aria-live', 'polite');
+    messagesEl.setAttribute('aria-label', '與社團 AI 助手的對話');
+    input.setAttribute('aria-label', '輸入想問社團的問題');
+    input.maxLength = 700;
+    function openChat(open) {
+      chatBox.classList.toggle('open', open);
+      toggleBtn.setAttribute('aria-expanded', String(open));
       const badge = toggleBtn.querySelector('.fnt-pet-badge');
       if (badge) badge.style.display = 'none';
-      if (chatBox.classList.contains('open')) input.focus();
+      if (open) input.focus(); else toggleBtn.focus();
+    }
+    toggleBtn.addEventListener('click', () => openChat(!chatBox.classList.contains('open')));
+    closeBtn.addEventListener('click', () => openChat(false));
+    widget.addEventListener('keydown', event => {
+      if (event.key === 'Escape') openChat(false);
     });
-
-    closeBtn.addEventListener('click', () => {
-      chatBox.classList.remove('open');
-    });
-
-    function appendMessage(html, sender) {
+    function appendMessage(value, sender) {
       const div = document.createElement('div');
       div.className = `fnt-msg ${sender}`;
-      if (sender === 'user') div.textContent = html;
-      else div.innerHTML = html; // Only fixed, local knowledge-base replies.
+      div.textContent = value;
       messagesEl.appendChild(div);
+      while (messagesEl.children.length > 32) messagesEl.firstElementChild.remove();
       messagesEl.scrollTop = messagesEl.scrollHeight;
+      return div;
     }
-
-    function getBotReply(question) {
-      const q = question.toLowerCase();
-      for (const item of KNOWLEDGE_BASE) {
-        if (item.keys.some(k => q.includes(k))) {
-          return item.reply;
-        }
-      }
-      return '這個問題我還在學習中 ⚡！你可以先看看 <a href="faq.html">入社與常見問題</a>，或是直接私訊社團官方 IG <a href="https://www.instagram.com/tku_fnt" target="_blank" rel="noopener noreferrer">@tku_fnt</a>，由真人幹部親自為你解答！';
+    function setBusy(value) {
+      busy = value;
+      sendBtn.disabled = value;
+      pills.forEach(button => { button.disabled = value; });
+      form.setAttribute('aria-busy', String(value));
+      sendBtn.textContent = value ? '回覆中' : '送出';
     }
-
-    function handleAsk(text) {
-      const trimmed = text.trim();
-      if (!trimmed) return;
-      appendMessage(trimmed.slice(0, 1000), 'user');
-      setTimeout(() => {
-        appendMessage(getBotReply(trimmed), 'bot');
-      }, 280);
-    }
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      handleAsk(input.value);
+    clearBtn.addEventListener('click', () => {
+      generation++;
+      controller?.abort();
+      history = [];
+      messagesEl.replaceChildren(initial.cloneNode(true));
+      status.textContent = '';
       input.value = '';
+      setBusy(false);
+      input.focus();
     });
+    async function handleAsk(value) {
+      const question = value.trim();
+      if (!question || busy) return;
+      if (question.length > 700) { status.textContent = '每次請輸入 700 字以內。'; return; }
+      // History exists only in this page's memory, never localStorage or cookies.
+      while (history.length > 8 || history.reduce((n, m) => n + m.content.length, 0) + question.length > 6500) history.splice(0, 2);
+      const outgoing = [...history, { role: 'user', content: question }];
+      const current = generation;
+      appendMessage(question, 'user');
+      input.value = '';
+      status.textContent = '正在查閱公開資訊並回覆…';
+      setBusy(true);
+      controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 50000);
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ messages: outgoing }), credentials: 'omit',
+          cache: 'no-store', referrerPolicy: 'no-referrer', signal: controller.signal
+        });
+        const result = await response.json();
+        if (current !== generation) return;
+        if (!response.ok || typeof result.answer !== 'string' || !result.answer.trim()) throw Error(result.error || 'AI 助手暫時無法使用，請稍後再試。');
+        const answer = result.answer.slice(0, 2200);
+        appendMessage(answer, 'bot');
+        history = [...outgoing, { role: 'assistant', content: answer }];
+        status.textContent = Array.isArray(result.limitedSources) && result.limitedSources.length
+          ? '部分公開資訊暫時無法讀取，請以官網公告與幹部確認為準。' : 'AI 回覆供參考，日期與報名結果請以官網為準。';
+      } catch (error) {
+        if (current !== generation) return;
+        status.textContent = error.name === 'AbortError'
+          ? '回覆逾時，請稍後再試；急事可聯絡官方 IG。'
+          : (error.message && !/fetch|JSON|Unexpected|network/i.test(error.message) ? error.message.slice(0, 150) : '暫時無法連上 AI 助手，請稍後再試或聯絡官方 IG。');
+      } finally {
+        clearTimeout(timer);
+        if (current === generation) setBusy(false);
+      }
+    }
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (!event.isComposing) handleAsk(input.value);
+    });
+    pills.forEach(button => button.addEventListener('click', () => handleAsk(button.dataset.q)));
 
-    document.querySelectorAll('.fnt-pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        handleAsk(btn.dataset.q);
-      });
-    });
   }
 
   if (document.readyState === 'loading') {
