@@ -28,7 +28,7 @@
 
 
 
-- **統一登入入口（社員／管理員）：** https://website.1041.workers.dev/login
+- **統一登入入口（社員／管理員）：** https://website.1041.workers.dev
 
 - **內容管理後台入口：** https://website.1041.workers.dev/admin
 
