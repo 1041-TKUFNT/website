@@ -16,3 +16,8 @@
 #officer-admin[hidden],#login-main[hidden]{display:none!important}
 #officer-admin #tabs,#officer-admin .layout>aside.panel{top:var(--content-top,148px)}
 @media(max-width:760px){#officer-admin #tabs,#officer-admin .layout>aside.panel{position:static;top:auto}}
+
+#officer-admin{width:100%;max-width:100%}
+#officer-admin .admin-main,#officer-admin #admin-workspace,#officer-admin #tabs{min-width:0;width:100%;max-width:100%}
+#officer-admin .admin-header>*{min-width:0;overflow-wrap:anywhere}
+@media(max-width:1050px){#officer-admin .admin-header{grid-template-columns:minmax(0,1fr)}}
