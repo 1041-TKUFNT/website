@@ -248,9 +248,9 @@ header {
 
 
 
-nav { display: flex; align-items: center; gap: 6px; }
+header > nav { display: flex; align-items: center; gap: 6px; }
 
-nav a {
+header > nav a {
 
   color: var(--muted);
 
@@ -272,11 +272,11 @@ nav a {
 
 }
 
-nav a:hover { color: var(--text); border-color: var(--border); background: var(--surface); }
+header > nav a:hover { color: var(--text); border-color: var(--border); background: var(--surface); }
 
-nav a.active { color: #111215; background: var(--primary); border-color: var(--primary); font-weight: 800; }
+header > nav a.active { color: #111215; background: var(--primary); border-color: var(--primary); font-weight: 800; }
 
-body.blueprint-mode nav a.active { color: #ffffff; }
+body.blueprint-mode header > nav a.active { color: #ffffff; }
 
 
 
@@ -1410,7 +1410,7 @@ footer {
 
   .mobile-menu-btn { display: inline-block; }
 
-  nav {
+  header > nav {
 
     display: none;
 
@@ -1430,11 +1430,11 @@ footer {
 
   }
 
-  nav.nav-open { display: flex; }
+  header > nav.nav-open { display: flex; }
 
-  nav a { padding: 10px 14px; font-size: 0.94rem; border: 1px solid var(--border); background: var(--bg); }
+  header > nav a { padding: 10px 14px; font-size: 0.94rem; border: 1px solid var(--border); background: var(--bg); }
 
-  nav .mode-btn { margin-top: 4px; padding: 10px; text-align: center; font-size: 0.9rem; }
+  header > nav .mode-btn { margin-top: 4px; padding: 10px; text-align: center; font-size: 0.9rem; }
 
   main { padding-top: var(--content-top, 100px); }
 
@@ -1482,7 +1482,7 @@ footer {
 
 
 
-@media (min-width: 901px) { header { flex-wrap: wrap; gap: 14px; } nav { flex-wrap: wrap; } }
+@media (min-width: 901px) { header { flex-wrap: wrap; gap: 14px; } header > nav { flex-wrap: wrap; } }
 
 
 
@@ -1498,18 +1498,18 @@ footer {
   white-space: nowrap;
 }
 .account-link:hover, .account-link.active { background: var(--primary); color: var(--bg); }
-header nav .mobile-account-link { display: none; }
-@media (min-width: 921px) { header nav { flex-basis: 100%; } }
+header > nav .mobile-account-link { display: none; }
+@media (min-width: 921px) { header > nav { flex-basis: 100%; } }
 @media (max-width: 920px) {
   .account-link { display: none; }
-  header nav .mobile-account-link {
+  header > nav .mobile-account-link {
     display: block;
     margin-top: 8px;
     border-color: var(--primary);
     color: var(--primary);
     font-weight: 800;
   }
-  header nav .mobile-account-link.active { color: var(--bg); }
+  header > nav .mobile-account-link.active { color: var(--bg); }
 }
 
 /* Compact notice metadata: no extra row when counts or files are added. */
