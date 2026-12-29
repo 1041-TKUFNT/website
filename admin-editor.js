@@ -43,6 +43,11 @@ function renderRecordAudit(record){
   if(!entries.length){const line=document.createElement('li');line.textContent='目前沒有已確認的修改紀錄。';$('record-audit-list').append(line);}
 }
 function draw(){
+  const canDelete=window.FntAdmin.canDeleteContent?.()===true;
+  if(!canDelete){trashMode=false;if(selected?.status==='已刪除')selected=null;}
+  $('restore').hidden=!canDelete;
+  $('content-state').replaceChildren();
+  [['active','使用中'],...(canDelete?[['trash','已刪除（可還原）']]:[])].forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;$('content-state').append(option);});
   closeCourseGroupBuilder();
   renderRecordAudit(null);
   $('editor').classList.toggle('course-compact',type==='courses');$('editor').classList.toggle('is-new',!selected?.id);
@@ -66,7 +71,7 @@ function draw(){
     const total=rows.length;rows=courseRows(rows,courseGroupFilter);$('course-filter-count').textContent='顯示 '+rows.length+' / '+total+' 堂';
   }
   rows.forEach(row=>{const b=document.createElement('button'),s=document.createElement('small');b.type='button';b.textContent=row.title;b.className=selected&&selected.id===row.id?'active':'';s.textContent=[type==='courses'?window.FntSemester.label(row.group):row.group,row.status,row.date||'日期未定'].filter(Boolean).join(' · ');b.append(s);if(row.lastEdit){const who=document.createElement('small');who.className='audit-byline';who.textContent='更新：'+(row.lastEdit.name||row.lastEdit.actor)+' · '+row.lastEdit.at;b.append(who);}b.onclick=()=>{if(busy||!leave())return;selected={...row};dirty=false;draw();};$('list').append(b);});
-  $('empty').hidden=!!selected;$('editor').hidden=!selected;$('upload').hidden=true;$('delete').hidden=!selected?.id;if(!selected)return;
+  $('empty').hidden=!!selected;$('editor').hidden=!selected;$('upload').hidden=true;$('delete').hidden=!canDelete||!selected?.id;if(!selected)return;
   if(selected.status==='已刪除'){$('editor').hidden=true;$('trash-panel').hidden=false;$('trash-description').textContent='已刪除：'+selected.title+(selected.lastEdit?' · '+auditPerson(selected.lastEdit)+' · '+selected.lastEdit.at:'')+'。還原後先設為隱藏，確認內容後可重新發布。';return;}
   $('heading').textContent=(selected.id?'編輯':'新增')+types[type];courseGroupOptions(selected.group);fields.forEach(key=>{$(key).value=key==='group'?window.FntSemester.canonical(selected[key]):selected[key]??'';});$('statusField').value=selected.status||'隱藏';
   $('course-group-note').textContent='選擇既有學期，或按「新增學期」。';
@@ -117,6 +122,6 @@ function refreshSemesterLabels(){
 if(typeof setInterval==='function')setInterval(refreshSemesterLabels,60000);
 if(typeof document.addEventListener==='function')document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshSemesterLabels();});
 
-$('content-state').addEventListener('change',()=>{if(busy||!leave()){$('content-state').value=trashMode?'trash':'active';return;}trashMode=$('content-state').value==='trash';selected=null;dirty=false;draw();});
-$('delete').addEventListener('click',()=>{if(busy||!selected?.id)return;if(dirty){status('請先儲存或重新載入尚未儲存的變更，再刪除。',true);return;}if(!confirm('刪除「'+selected.title+'」？內容將從官網下架，可從「已刪除」還原。附件、教材原檔與既有報名紀錄會保留。'))return;rpc('cmsTrashRecord',[{op:'trash',type:storedType(type),id:selected.id,revision:selected.revision,confirm:true}],record=>{storeRecord(record);selected=null;dirty=false;draw();status('已刪除，可在「已刪除」清單還原。');});});
-$('restore').addEventListener('click',()=>{if(busy||!selected?.id||selected.status!=='已刪除')return;if(!confirm('還原「'+selected.title+'」？還原後先設為隱藏，確認後再發布。'))return;rpc('cmsTrashRecord',[{op:'restore',type:storedType(type),id:selected.id,revision:selected.revision,confirm:true}],record=>{storeRecord(record);trashMode=false;selected=record;dirty=false;draw();status('已還原為隱藏，確認內容後可重新發布。');});});
+$('content-state').addEventListener('change',()=>{if(window.FntAdmin.canDeleteContent?.()!==true){$('content-state').value='active';return;}if(busy||!leave()){$('content-state').value=trashMode?'trash':'active';return;}trashMode=$('content-state').value==='trash';selected=null;dirty=false;draw();});
+$('delete').addEventListener('click',()=>{if(window.FntAdmin.canDeleteContent?.()!==true){status('只有社團 Google 帳號可以刪除或還原內容。',true);return;}if(busy||!selected?.id)return;if(dirty){status('請先儲存或重新載入尚未儲存的變更，再刪除。',true);return;}if(!confirm('刪除「'+selected.title+'」？內容將從官網下架，可從「已刪除」還原。附件、教材原檔與既有報名紀錄會保留。'))return;rpc('cmsTrashRecord',[{op:'trash',type:storedType(type),id:selected.id,revision:selected.revision,confirm:true}],record=>{storeRecord(record);selected=null;dirty=false;draw();status('已刪除，可在「已刪除」清單還原。');});});
+$('restore').addEventListener('click',()=>{if(window.FntAdmin.canDeleteContent?.()!==true){status('只有社團 Google 帳號可以刪除或還原內容。',true);return;}if(busy||!selected?.id||selected.status!=='已刪除')return;if(!confirm('還原「'+selected.title+'」？還原後先設為隱藏，確認後再發布。'))return;rpc('cmsTrashRecord',[{op:'restore',type:storedType(type),id:selected.id,revision:selected.revision,confirm:true}],record=>{storeRecord(record);trashMode=false;selected=record;dirty=false;draw();status('已還原為隱藏，確認內容後可重新發布。');});});

@@ -103,7 +103,7 @@
     clearTimeout(timer);timer=setTimeout(()=>end('登入已逾時，請重新登入。'),Math.max(0,session.expiresAt-Date.now()));
     readyResolve({role:'officer'});window.dispatchEvent(new Event('admin-session-started'));
   }
-  window.FntAdmin=Object.freeze({ready,call,identifyMember,useMemberSession,endMemberSession(){if(session?.role==='officer')end();else epoch++;},canManageMembers:()=>session?.role==='owner',isActive:()=>!!session&&session.expiresAt>Date.now()});
+  window.FntAdmin=Object.freeze({ready,call,identifyMember,useMemberSession,endMemberSession(){if(session?.role==='officer')end();else epoch++;},canDeleteContent:()=>session?.role==='owner'&&session.expiresAt>Date.now(),canManageMembers:()=>session?.role==='owner',isActive:()=>!!session&&session.expiresAt>Date.now()});
   if(!site){$('google-login').disabled=true;note('請從正式官網開啟管理介面。',true);}
   else if(new URLSearchParams(location.search).get('signin')==='google'&&!new URLSearchParams(location.hash.slice(1)).has('code')&&!new URLSearchParams(location.hash.slice(1)).has('state')) {
     history.replaceState(null,'',location.pathname+location.hash);
