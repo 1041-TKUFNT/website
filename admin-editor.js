@@ -1,6 +1,6 @@
 
 'use strict';
-const $=id=>document.getElementById(id),types={courses:'社課',announcements:'首頁公告',memberAnnouncements:'社員公告',events:'活動',camps:'營隊',materials:'教材',members:'社員管理',registrations:'非社員報名'};
+const $=id=>document.getElementById(id),types={courses:'社課',announcements:'首頁公告',memberAnnouncements:'社員公告',events:'活動',camps:'營隊',materials:'教材',members:'社員管理',registrations:'非社員報名',settings:'網站設定'};
 let data=null,type='courses',selected=null,dirty=false,busy=false,trashMode=false;
 const storedType=t=>t==='camps'?'events':t;
 const eventKind=r=>['event','camp'].includes(r.kind)?r.kind:/營隊|夏令營|冬令營/.test(r.title||'')?'camp':'event';
@@ -30,7 +30,7 @@ function status(text,error=false){$('status').textContent=text;$('status').class
 function setBusy(value){busy=value;document.querySelectorAll('#admin-workspace button,#admin-logout').forEach(b=>b.disabled=value);$('editor').inert=value;$('upload').inert=value;$('announcement-upload').inert=value;}
 function rpc(name,args,success){setBusy(true);window.FntAdmin.call(name,args).then(result=>{setBusy(false);if(window.FntAdmin.isActive())success(result);}).catch(error=>{setBusy(false);status(error.message||'更新失敗，請重試。',true);});}
 function load(){if(busy)return;rpc('cmsBootstrap',[],result=>{data=splitEvents(result);dirty=false;selected=null;trashMode=false;$('identity').textContent=data.actor?.role==='officer'?'幹部：'+data.actor.name+' · '+data.actor.studentId:'最高管理員：'+data.owner;draw();status('資料已載入。');});}
-function leave(){if(window.FntMembers?.isBusy()||window.FntRegistrations?.isBusy())return false;return !(dirty||window.FntMembers?.isDirty()||window.FntRegistrations?.isDirty())||confirm('目前有尚未儲存的變更，要放棄這些變更嗎？');}
+function leave(){if(window.FntSettings?.isBusy())return false;if(window.FntMembers?.isBusy()||window.FntRegistrations?.isBusy())return false;return !(dirty||window.FntSettings?.isDirty()||window.FntMembers?.isDirty()||window.FntRegistrations?.isDirty())||confirm('目前有尚未儲存的變更，要放棄這些變更嗎？');}
 function auditPerson(entry){return String(entry.name||entry.actor||'未提供姓名')+(entry.name&&entry.actor&&entry.name!==entry.actor?'（'+entry.actor+'）':'');}
 function renderRecordAudit(record){
   $('record-audit-list').replaceChildren();$('record-audit').hidden=!record;
@@ -43,19 +43,20 @@ function renderRecordAudit(record){
   if(!entries.length){const line=document.createElement('li');line.textContent='目前沒有已確認的修改紀錄。';$('record-audit-list').append(line);}
 }
 function draw(){
-  const canDelete=window.FntAdmin.canDeleteContent?.()===true;
-  if(!canDelete){trashMode=false;if(selected?.status==='已刪除')selected=null;}
-  $('restore').hidden=!canDelete;
+  const canDelete=window.FntAdmin.canDeleteContent?.()===true,canRestore=window.FntAdmin.canRestoreContent?.()===true,canViewTrash=window.FntAdmin.canViewTrash?.()===true;
+  if(!canViewTrash){trashMode=false;if(selected?.status==='已刪除')selected=null;}
+  $('restore').hidden=!canRestore;
   $('content-state').replaceChildren();
-  [['active','使用中'],...(canDelete?[['trash','已刪除（可還原）']]:[])].forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;$('content-state').append(option);});
+  [['active','使用中'],...(canViewTrash?[['trash','已刪除（可還原）']]:[])].forEach(([value,label])=>{const option=document.createElement('option');option.value=value;option.textContent=label;$('content-state').append(option);});
   closeCourseGroupBuilder();
   renderRecordAudit(null);
   $('editor').classList.toggle('course-compact',type==='courses');$('editor').classList.toggle('is-new',!selected?.id);
   $('detailWrap').open=type!=='courses';$('previewWrap').open=type!=='courses';$('courseNoteWrap').open=false;
   $('detail-summary').textContent=selected?.detail?'課程說明（已填寫，點開編輯）':'課程說明（選填）';
   $('announcement-upload').hidden=true;$('announcement-file').value='';$('announcement-file-list').replaceChildren();
-  if(type==='members'&&!window.FntAdmin.canManageMembers())type='courses';
-  $('tabs').replaceChildren();Object.keys(types).filter(key=>key!=='members'||window.FntAdmin.canManageMembers()).forEach(key=>{const b=document.createElement('button');b.type='button';b.textContent=types[key];b.className=key===type?'active':'';b.onclick=()=>{if(busy||!leave())return;type=key;trashMode=false;selected=null;dirty=false;draw();};$('tabs').append(b);});
+  if((type==='members'||type==='settings')&&!window.FntAdmin.canManageMembers())type='courses';
+  $('tabs').replaceChildren();Object.keys(types).filter(key=>!['members','settings'].includes(key)||window.FntAdmin.canManageMembers()).forEach(key=>{const b=document.createElement('button');b.type='button';b.textContent=types[key];b.className=key===type?'active':'';b.onclick=()=>{if(busy||!leave())return;type=key;trashMode=false;selected=null;dirty=false;draw();};$('tabs').append(b);});
+  window.FntSettings?.hide();if(type==='settings'){$('content-layout').hidden=true;$('members-panel').hidden=true;window.FntMembers?.hide();window.FntRegistrations?.hide();window.FntSettings.show();return;}
   $('content-layout').hidden=type==='members'||type==='registrations';window.FntRegistrations?.hide();if(type==='registrations'){$('members-panel').hidden=true;window.FntMembers?.hide();window.FntRegistrations.show();return;}$('members-panel').hidden=type!=='members';
   if(type==='members'){window.FntMembers.show();return;}
   window.FntMembers?.hide();
@@ -109,7 +110,7 @@ $('course-group-filter').addEventListener('change',()=>{const next=$('course-gro
 $('reload').onclick=()=>{if(!busy&&leave())load();};
 $('upload').onsubmit=e=>{e.preventDefault();if(busy)return;if(dirty){status('請先儲存文字變更，再上傳檔案。',true);return;}const f=$('zip').files[0];if(!f||!f.name.toLowerCase().endsWith('.zip')||f.size>data.maxBytes){status('請選擇 8 MB 以內的 ZIP 檔案。',true);return;}status('正在上傳私人教材，請勿關閉頁面…');rpc('cmsUploadMaterial',[$('upload')],saved);};
 $('announcement-upload').onsubmit=e=>{e.preventDefault();if(busy||!selected?.id)return;if(dirty){status('請先儲存公告文字，再上傳附件。',true);return;}const file=$('announcement-file').files[0];if(!file||file.size<1||file.size>8*1024*1024||! /\.(pdf|docx?|xlsx?|pptx?|png|jpe?g|gif|webp|zip)$/i.test(file.name)){status('請選擇 8 MB 以內的 PDF、Office 文件、圖片或 ZIP。',true);return;}rpc('announcementUpload',[{type,id:selected.id,revision:selected.revision,attachmentRevision:selected.attachmentRevision,file}],saved);};
-window.addEventListener('beforeunload',e=>{if(dirty||busy||window.FntRegistrations?.isBusy()||window.FntMembers?.isDirty()||window.FntRegistrations?.isDirty()||window.FntMembers?.isBusy()){e.preventDefault();e.returnValue='';}});window.FntAdmin.ready.then(load);
+window.addEventListener('beforeunload',e=>{if(dirty||busy||window.FntSettings?.isBusy()||window.FntSettings?.isDirty()||window.FntRegistrations?.isBusy()||window.FntMembers?.isDirty()||window.FntRegistrations?.isDirty()||window.FntMembers?.isBusy()){e.preventDefault();e.returnValue='';}});window.FntAdmin.ready.then(load);
 window.addEventListener('admin-session-started',()=>{if(!data)load();});
 window.addEventListener('admin-session-ended',()=>renderRecordAudit(null));
 window.addEventListener('admin-session-ended',()=>{data=null;selected=null;dirty=false;courseTimeEdited=false;$('courseTimeHint').textContent='';setBusy(false);$('list').replaceChildren();$('tabs').replaceChildren();$('editor').reset();$('editor').hidden=true;$('upload').reset();$('upload').hidden=true;$('announcement-upload').reset();$('announcement-upload').hidden=true;$('announcement-file-list').replaceChildren();$('announcement-attachment-note').textContent='';$('status').textContent='';$('preview').textContent='';$('fileInfo').textContent='';$('heading').textContent='編輯內容';$('empty').hidden=false;});
@@ -122,6 +123,6 @@ function refreshSemesterLabels(){
 if(typeof setInterval==='function')setInterval(refreshSemesterLabels,60000);
 if(typeof document.addEventListener==='function')document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshSemesterLabels();});
 
-$('content-state').addEventListener('change',()=>{if(window.FntAdmin.canDeleteContent?.()!==true){$('content-state').value='active';return;}if(busy||!leave()){$('content-state').value=trashMode?'trash':'active';return;}trashMode=$('content-state').value==='trash';selected=null;dirty=false;draw();});
-$('delete').addEventListener('click',()=>{if(window.FntAdmin.canDeleteContent?.()!==true){status('只有社團 Google 帳號可以刪除或還原內容。',true);return;}if(busy||!selected?.id)return;if(dirty){status('請先儲存或重新載入尚未儲存的變更，再刪除。',true);return;}if(!confirm('刪除「'+selected.title+'」？內容將從官網下架，可從「已刪除」還原。附件、教材原檔與既有報名紀錄會保留。'))return;rpc('cmsTrashRecord',[{op:'trash',type:storedType(type),id:selected.id,revision:selected.revision,confirm:true}],record=>{storeRecord(record);selected=null;dirty=false;draw();status('已刪除，可在「已刪除」清單還原。');});});
-$('restore').addEventListener('click',()=>{if(window.FntAdmin.canDeleteContent?.()!==true){status('只有社團 Google 帳號可以刪除或還原內容。',true);return;}if(busy||!selected?.id||selected.status!=='已刪除')return;if(!confirm('還原「'+selected.title+'」？還原後先設為隱藏，確認後再發布。'))return;rpc('cmsTrashRecord',[{op:'restore',type:storedType(type),id:selected.id,revision:selected.revision,confirm:true}],record=>{storeRecord(record);trashMode=false;selected=record;dirty=false;draw();status('已還原為隱藏，確認內容後可重新發布。');});});
+$('content-state').addEventListener('change',()=>{if(window.FntAdmin.canViewTrash?.()!==true){$('content-state').value='active';return;}if(busy||!leave()){$('content-state').value=trashMode?'trash':'active';return;}trashMode=$('content-state').value==='trash';selected=null;dirty=false;draw();});
+$('delete').addEventListener('click',()=>{if(window.FntAdmin.canDeleteContent?.()!==true){status('尚未獲授權執行這項操作，請聯絡社團最高管理員。',true);return;}if(busy||!selected?.id)return;if(dirty){status('請先儲存或重新載入尚未儲存的變更，再刪除。',true);return;}if(!confirm('刪除「'+selected.title+'」？內容將從官網下架，可從「已刪除」還原。附件、教材原檔與既有報名紀錄會保留。'))return;rpc('cmsTrashRecord',[{op:'trash',type:storedType(type),id:selected.id,revision:selected.revision,confirm:true}],record=>{storeRecord(record);selected=null;dirty=false;draw();status('已刪除，可在「已刪除」清單還原。');});});
+$('restore').addEventListener('click',()=>{if(window.FntAdmin.canRestoreContent?.()!==true){status('尚未獲授權執行這項操作，請聯絡社團最高管理員。',true);return;}if(busy||!selected?.id||selected.status!=='已刪除')return;if(!confirm('還原「'+selected.title+'」？還原後先設為隱藏，確認後再發布。'))return;rpc('cmsTrashRecord',[{op:'restore',type:storedType(type),id:selected.id,revision:selected.revision,confirm:true}],record=>{storeRecord(record);trashMode=false;selected=record;dirty=false;draw();status('已還原為隱藏，確認內容後可重新發布。');});});

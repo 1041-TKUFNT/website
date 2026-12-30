@@ -1530,3 +1530,6 @@ header > nav .mobile-account-link { display: none; }
 .archive-semester { margin:16px 0; border:1px solid var(--border); padding:16px; }
 .archive-semester summary { cursor:pointer; font-weight:700; min-height:32px; }
 .archive-semester .table-wrapper { margin-top:16px; }
+
+.site-links{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 20px;margin-top:12px}.site-links[hidden]{display:none}.site-links a{font-size:12px}
+#cms-home-courses{grid-template-columns:minmax(0,1fr)}

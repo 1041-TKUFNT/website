@@ -31,6 +31,7 @@
   async function call(name,args){
     if(name==='cmsBootstrap')return (await request('bootstrap')).data;
     if(['registrationsList','registrationConfig','registrationReview','registrationEmailRetry'].includes(name))return await request(name,args[0]||{});
+    if(name==='siteSettingsGet'||name==='siteSettingsSave')return await request(name,args[0]||{});
     if(name==='membersList')return (await request('membersList')).members;
     if(name==='memberCreate'||name==='memberReset'||name==='memberRole')return await request(name,args[0]);
     if(name==='announcementRemove')return (await request('attachmentRemove',args[0])).record;
@@ -97,13 +98,14 @@
     let result;try{result=await send({op:'officerExchange',site,memberToken:current.token},controller.signal);}finally{clearTimeout(timeout);}
     if(version!==epoch)throw new Error('登入狀態已變更。');
     if(result.role!=='officer'||!/^\d{9}$/.test(result.studentId||'')||!/^[a-f0-9]{64}$/.test(result.token||'')||!Number.isFinite(result.expiresAt)||result.expiresAt<=Date.now())throw new Error('幹部驗證未通過。');
-    session={token:result.token,expiresAt:Math.min(current.expiresAt,result.expiresAt),role:'officer',name:result.name,studentId:result.studentId};
+    session={token:result.token,expiresAt:Math.min(current.expiresAt,result.expiresAt),role:'officer',canDelete:result.canDelete===true,canRestore:result.canRestore===true,name:result.name,studentId:result.studentId};
     $('identity').textContent='幹部：'+result.name+' · '+result.studentId;$('admin-login').hidden=true;$('admin-workspace').hidden=false;$('admin-logout').hidden=false;
     if($('officer-admin')){$('officer-admin').hidden=false;$('login-main').hidden=true;}
     clearTimeout(timer);timer=setTimeout(()=>end('登入已逾時，請重新登入。'),Math.max(0,session.expiresAt-Date.now()));
     readyResolve({role:'officer'});window.dispatchEvent(new Event('admin-session-started'));
   }
-  window.FntAdmin=Object.freeze({ready,call,identifyMember,useMemberSession,endMemberSession(){if(session?.role==='officer')end();else epoch++;},canDeleteContent:()=>session?.role==='owner'&&session.expiresAt>Date.now(),canManageMembers:()=>session?.role==='owner',isActive:()=>!!session&&session.expiresAt>Date.now()});
+  const allowed=key=>!!session&&session.expiresAt>Date.now()&&(session.role==='owner'||session.role==='officer'&&session[key]===true);
+  window.FntAdmin=Object.freeze({ready,call,identifyMember,useMemberSession,endMemberSession(){if(session?.role==='officer')end();else epoch++;},canDeleteContent:()=>allowed('canDelete'),canRestoreContent:()=>allowed('canRestore'),canViewTrash:()=>allowed('canDelete')||allowed('canRestore'),canManageMembers:()=>session?.role==='owner'&&session.expiresAt>Date.now(),isActive:()=>!!session&&session.expiresAt>Date.now()});
   if(!site){$('google-login').disabled=true;note('請從正式官網開啟管理介面。',true);}
   else if(new URLSearchParams(location.search).get('signin')==='google'&&!new URLSearchParams(location.hash.slice(1)).has('code')&&!new URLSearchParams(location.hash.slice(1)).has('state')) {
     history.replaceState(null,'',location.pathname+location.hash);

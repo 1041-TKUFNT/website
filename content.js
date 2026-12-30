@@ -40,7 +40,7 @@
     const start = Date.parse(startDate + 'T00:00:00+08:00'), end = Date.parse(endDate + 'T00:00:00+08:00') + 86400000;
     return now.getTime() < start ? '尚未開始' : now.getTime() >= end ? '已結束' : '進行中（時間待確認）';
   }
-  function updateCourseStatuses() { if(latestContent&&renderedSemester!==semester.key(semester.current())){render(latestContent);return;} [...statusCells, ...archiveStatusCells].forEach(({ node, course, event }) => { node.textContent = event ? eventStatus(event) : courseStatus(course); }); }
+  function updateCourseStatuses() { if(latestContent&&(home||renderedSemester!==semester.key(semester.current()))){render(latestContent);return;} [...statusCells, ...archiveStatusCells].forEach(({ node, course, event }) => { node.textContent = event ? eventStatus(event) : courseStatus(course); }); }
   setInterval(updateCourseStatuses, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) updateCourseStatuses(); });
   function tableCourses(container, courses, cells = statusCells) {
@@ -105,12 +105,14 @@
     statusCells.length = 0;
     if (home) {
       home.replaceChildren();
-      let featured=courses.filter(d=>bucket(d)==='current'&&courseStatus(d)!=='已結束');
-      if(!featured.length){const future=courses.filter(d=>bucket(d)==='future').sort((a,b)=>semester.key(a.group)-semester.key(b.group));featured=future.filter(d=>d.group===future[0]?.group);}
+      const featured=courses.filter(d=>bucket(d)!=='past'&&courseStatus(d)==='尚未開始').sort((a,b)=>{
+        const key=d=>d.date+'T'+(String(d.time||'').match(/^(\d{1,2}:[0-5]\d)/)?.[1]||'00:00').padStart(5,'0');
+        return key(a).localeCompare(key(b))||(a.order||0)-(b.order||0);
+      }).slice(0,1);
       featured.forEach(d => {
         const card = el('article', undefined, 'mech-card'); card.append(el('span', [semester.label(d.group), d.week ? '第 ' + d.week + ' 週' : '', d.date || '日期待公告'].filter(Boolean).join(' · '), 'module-id'), el('h3', d.title), el('p', d.detail || ''), el('p', [d.time || '時間待公告', d.place || '教室待公告'].join(' · '))); home.append(card);
       });
-      if (!home.childElementCount) home.textContent = '目前沒有公開的社課規劃。';
+      if (!home.childElementCount) home.textContent = '下一堂社課尚未公告，請前往完整課表查看規劃與活動。';
     }
     tableCourses(current, courses.filter(d => bucket(d)!=='past'));
     archivedCourses(archive, courses.filter(d => bucket(d)==='past'));
